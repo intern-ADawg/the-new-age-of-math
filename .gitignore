@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 submissions/
+desk-drafts/
+desk-reviews/
 
 # Env & linked cloud projects
 .env
@@ -31,3 +33,4 @@ submissions/
 *.sw?
 .vercel
 .env*
+!.env.example

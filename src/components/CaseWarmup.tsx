@@ -9,9 +9,10 @@ type Props = {
   caseId: string;
   learnerName: string;
   onDone: () => void;
+  quiet?: boolean;
 };
 
-export function CaseWarmup({ caseId, learnerName, onDone }: Props) {
+export function CaseWarmup({ caseId, learnerName, onDone, quiet = false }: Props) {
   const items = WARMUPS[caseId] || [];
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -36,6 +37,10 @@ export function CaseWarmup({ caseId, learnerName, onDone }: Props) {
   }
 
   function finish(skipped: boolean) {
+    if (quiet) {
+      onDone();
+      return;
+    }
     void syncProgress(caseId, { skill: true });
     logEvent({
       learner: learnerName,
@@ -50,6 +55,7 @@ export function CaseWarmup({ caseId, learnerName, onDone }: Props) {
     if (picked !== null) return;
     setPicked(choiceIndex);
     setAnswers((a) => ({ ...a, [item.id]: choiceIndex }));
+    if (quiet) return;
     logEvent({
       learner: learnerName,
       caseId,

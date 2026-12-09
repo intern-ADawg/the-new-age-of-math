@@ -10,11 +10,14 @@ type Props = {
   caseTitle: string;
   caseId: string;
   learnerName: string;
+  quiet?: boolean;
+  step?: { title: string; goal: string; inputs?: Record<string, unknown> };
 };
 
-export function CoachDrawer({ caseTitle, caseId, learnerName }: Props) {
+export function CoachDrawer({ caseTitle, caseId, learnerName, quiet = false, step }: Props) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [fallback, setFallback] = useState(false);
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
     {
@@ -32,67 +35,81 @@ export function CoachDrawer({ caseTitle, caseId, learnerName }: Props) {
     setMessages(next);
     setInput("");
     setBusy(true);
-    logEvent({
-      learner: learnerName,
-      caseId,
-      type: "coach_message",
-      payload: { text: text.slice(0, 400) },
-    });
+    if (!quiet) {
+      logEvent({
+        learner: learnerName,
+        caseId,
+        type: "coach_message",
+        payload: { text: text.slice(0, 400) },
+      });
+    }
+    setFallback(false);
     try {
-      const data = await api<{ reply?: string }>("/api/coach", {
+      const data = await api<{ reply?: string; via?: string; error?: string }>("/api/coach", {
         method: "POST",
         json: {
           caseId,
           caseTitle,
           messages: next,
-          step: { title: caseTitle, goal: "Defend a binary policy choice with math" },
+          step: step || { title: caseTitle, goal: "Defend a binary policy choice with math" },
         },
       });
-      setMessages((m) => [
-        ...m,
-        { role: "assistant", content: data.reply || "Try walking me through one calculation." },
-      ]);
-    } catch {
-      setMessages((m) => [
-        ...m,
-        {
-          role: "assistant",
-          content:
-            "I couldn't reach the coach service. Name the quantity you're solving for, then which table you need first.",
-        },
-      ]);
+      const reply = data.reply?.trim();
+      if (!reply) {
+        setFallback(true);
+        setMessages((m) => [
+          ...m,
+          {
+            role: "assistant",
+            content: "The coach model returned an empty reply. Try sending your method again.",
+          },
+        ]);
+        return;
+      }
+      setMessages((m) => [...m, { role: "assistant", content: reply }]);
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : "Couldn't reach the coach service. Check your connection and try again.";
+      setFallback(true);
+      setMessages((m) => [...m, { role: "assistant", content: message }]);
     } finally {
       setBusy(false);
     }
   }
 
+  const button = (
+    <motion.button
+      type="button"
+      className={quiet ? styles.fabQuiet : styles.fab}
+      onClick={() => {
+        setOpen(true);
+        if (!quiet) logEvent({ learner: learnerName, caseId, type: "coach_opened" });
+      }}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.97 }}
+    >
+      Ask Coach
+    </motion.button>
+  );
+
   return (
     <>
-      <motion.button
-        type="button"
-        className={styles.fab}
-        onClick={() => {
-          setOpen(true);
-          logEvent({ learner: learnerName, caseId, type: "coach_opened" });
-        }}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        Ask Coach
-      </motion.button>
+      {quiet ? <div className={styles.slot}>{button}</div> : button}
 
       <AnimatePresence>
         {open && (
           <>
             <motion.div
-              className={styles.backdrop}
+              className={quiet ? styles.backdropQuiet : styles.backdrop}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
             />
             <motion.aside
-              className={styles.panel}
+              className={quiet ? styles.panelQuiet : styles.panel}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -111,8 +128,13 @@ export function CoachDrawer({ caseTitle, caseId, learnerName }: Props) {
                 </button>
               </div>
               <p className={styles.hint}>
-                Socratic help only — no answers handed over. Case: {caseTitle}
+                Socratic help only — no answers handed over. You are on {step?.title || caseTitle}.
               </p>
+              {fallback && (
+                <p className={styles.fallback}>
+                  Live coach did not answer. The latest message is the error, not a model solution.
+                </p>
+              )}
               <div className={styles.messages}>
                 {messages.map((m, i) => (
                   <div

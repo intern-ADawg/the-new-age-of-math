@@ -7,12 +7,17 @@ import {
   evaluateTwist,
   near,
 } from "../../cases/driving-age/model";
+import { StudentBars, StudentScatter } from "../../components/Charts";
 import { CaseWarmup } from "../../components/CaseWarmup";
 import { CoachDrawer } from "../../components/CoachDrawer";
 import { StoryVideo } from "../../components/StoryVideo";
+import { COACH_STEPS } from "../../data/drivingAgeCoach";
+import { NOTEBOOK } from "../../data/drivingAgeNotebook";
 import { OVERVIEW_PARAS, TWIST_PARAS } from "../../data/drivingAgeStory";
+import { DataChapter } from "./DataChapter";
+import { DilemmaCards } from "./DilemmaCards";
 import { api } from "../../lib/api";
-import { logEvent } from "../../lib/events";
+import { logEvent as writeEvent } from "../../lib/events";
 import { getProgress, markOpened, markSubmitted, updateProgress } from "../../lib/storage";
 import { syncProgress } from "../../lib/syncProgress";
 import styles from "./CaseWork.module.css";
@@ -29,16 +34,17 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-export function DrivingAgeWork() {
+export function DrivingAgeWork({ review = false }: { review?: boolean }) {
   const { user, isLoaded } = useUser();
   const learnerName =
     user?.fullName ||
     [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
     user?.primaryEmailAddress?.emailAddress ||
     "Hero";
-  const progress = getProgress("driving-age");
+  const progress = review ? { receiptId: null } : getProgress("driving-age");
   const [tab, setTab] = useState<TabId>("overview");
   const [pick, setPick] = useState<"A" | "B" | null>(() => {
+    if (review) return null;
     try {
       const v = localStorage.getItem("driving-age_pick");
       return v === "A" || v === "B" ? v : null;
@@ -49,18 +55,26 @@ export function DrivingAgeWork() {
 
   const [d1, setD1] = useState<Record<number, string>>({});
   const [d1Fb, setD1Fb] = useState<"ok" | "bad" | null>(null);
-  const [d2, setD2] = useState({ m: "", b: "", p155: "", p18: "" });
+  const [d2, setD2] = useState({ m: NOTEBOOK.empty, b: NOTEBOOK.empty, p155: NOTEBOOK.empty, p18: NOTEBOOK.empty });
   const [d2Fb, setD2Fb] = useState<"ok" | "bad" | null>(null);
-  const [d3, setD3] = useState({ x1: "", y1: "", x2: "", y2: "", m: "", b: "" });
+  const [d3, setD3] = useState({
+    x1: NOTEBOOK.empty,
+    y1: NOTEBOOK.empty,
+    x2: NOTEBOOK.empty,
+    y2: NOTEBOOK.empty,
+    m: NOTEBOOK.empty,
+    b: NOTEBOOK.empty,
+  });
   const [d3Fb, setD3Fb] = useState<"ok" | "bad" | null>(null);
   const [miles, setMiles] = useState(6000);
-  const [d4, setD4] = useState({ a: "", b: "" });
+  const [d4, setD4] = useState({ a: NOTEBOOK.empty, b: NOTEBOOK.empty });
   const [d4Fb, setD4Fb] = useState<"ok" | "bad" | null>(null);
   const [twistOpen, setTwistOpen] = useState(false);
   const [twistOn, setTwistOn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
+  const [anchor, setAnchor] = useState<string | null>(null);
 
   const twistNote = useMemo(
     () => (twistOn ? evaluateTwist({}).twist_note : ""),
@@ -70,8 +84,13 @@ export function DrivingAgeWork() {
   if (!isLoaded) return null;
   if (!user) return <Navigate to="/sign-in" replace />;
 
+  function logEvent(event: Parameters<typeof writeEvent>[0]) {
+    if (!review) writeEvent(event);
+  }
+
   function go(id: TabId) {
     setTab(id);
+    if (review) return;
     markOpened("driving-age");
     if (id === "dilemma" || id === "data" || id === "notebook") {
       void syncProgress("driving-age", { read: true });
@@ -79,8 +98,14 @@ export function DrivingAgeWork() {
     if (id === "notebook") void syncProgress("driving-age", { notebook: true });
   }
 
+  function jumpToData(id: string) {
+    setAnchor(id);
+    go("data");
+  }
+
   function choose(side: "A" | "B") {
     setPick(side);
+    if (review) return;
     localStorage.setItem("driving-age_pick", side);
     updateProgress("driving-age", { status: "in-progress" });
     void syncProgress("driving-age", { decision: true, read: true, pick: side });
@@ -170,6 +195,10 @@ export function DrivingAgeWork() {
 
   async function submitWork() {
     setErr("");
+    if (review) {
+      setErr("This review does not submit student work.");
+      return;
+    }
     if (!pick) {
       setErr("Pick AYE or NAY on the Dilemma tab before submitting.");
       setTab("dilemma");
@@ -213,6 +242,13 @@ export function DrivingAgeWork() {
 
   return (
     <div className={styles.page}>
+      <CoachDrawer
+        caseId="driving-age"
+        caseTitle="Driving Age"
+        learnerName={learnerName}
+        quiet={review}
+        step={{ ...COACH_STEPS[tab], inputs: { chapter: tab, pick, miles } }}
+      />
       <header className={styles.top}>
         <div className={styles.wrap}>
           <Link className={styles.back} to="/home">
@@ -252,20 +288,24 @@ export function DrivingAgeWork() {
             <span className={styles.badge}>1</span> The story
           </h2>
           <p className={styles.lede}>
-            Watch the stick-figure story — or read it instead. Same words as the case, acted out.
+            Play the illustrated story. The narration is the same case, read as a floor scene. Or
+            read the words underneath.
           </p>
           <StoryVideo
             seed="driving-age"
             paragraphs={OVERVIEW_PARAS}
-            playLabel="Watch the story"
-            onWatched={() => void syncProgress("driving-age", { story: true })}
+            label="Illustrated story"
+            playLabel="Play the story"
+            onWatched={() => {
+              if (!review) void syncProgress("driving-age", { story: true });
+            }}
           />
           <div className={styles.nextBar}>
             <button
               type="button"
               className={styles.btn}
               onClick={() => {
-                void syncProgress("driving-age", { story: true });
+                if (!review) void syncProgress("driving-age", { story: true });
                 go("warmup");
               }}
             >
@@ -298,25 +338,7 @@ export function DrivingAgeWork() {
           <h2>
             <span className={styles.badge}>3</span> Dilemma
           </h2>
-          <p>You are Congresswoman Olivia Edmunds. Do you:</p>
-          <div className={styles.grid2}>
-            <button
-              type="button"
-              className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}
-              onClick={() => choose("A")}
-            >
-              <h4>A.) Vote AYE</h4>
-              <p>Raise the minimum driving age to 18 under HB 3320.</p>
-            </button>
-            <button
-              type="button"
-              className={`${styles.option} ${pick === "B" ? styles.picked : ""}`}
-              onClick={() => choose("B")}
-            >
-              <h4>B.) Vote NAY</h4>
-              <p>Keep Arizona’s current minimum of 15½.</p>
-            </button>
-          </div>
+          <DilemmaCards pick={pick} onChoose={choose} onJump={jumpToData} />
           <div className={styles.nextBar}>
             <button type="button" className={styles.btnGhost} onClick={() => go("warmup")}>
               ← Warm-up
@@ -329,57 +351,19 @@ export function DrivingAgeWork() {
       )}
 
       {tab === "data" && (
-        <section className={styles.section}>
-          <h2>
-            <span className={styles.badge}>4</span> Data
-          </h2>
-          <details className={styles.details} open>
-            <summary>Appendix B — Fatal crash involvement by driver age</summary>
-            <div className={styles.inner}>
-              <p className={styles.goal}>
-                Deaths per 100,000 people by age (IIHS). Plot ages 14–19 for your scatterplot.
-              </p>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Age</th>
-                    <th className={styles.num}>All drivers</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(APPENDIX_B).map(([age, rate]) => (
-                    <tr key={age}>
-                      <td>{age}</td>
-                      <td className={styles.num}>{rate}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+        <>
+          <DataChapter anchor={anchor} />
+          <div className={styles.section} style={{ paddingTop: 0 }}>
+            <div className={styles.nextBar}>
+              <button type="button" className={styles.btnGhost} onClick={() => go("dilemma")}>
+                ← Dilemma
+              </button>
+              <button type="button" className={styles.btn} onClick={() => go("notebook")}>
+                Next: Notebook →
+              </button>
             </div>
-          </details>
-          <details className={styles.details}>
-            <summary>Appendix C — Two-year cost figures</summary>
-            <div className={styles.inner}>
-              <p>
-                Adding a 16-year-old raises average annual premium by <strong>$4,050</strong>. AAA
-                fully-loaded cost per mile: <strong>$0.6637</strong>. Delay window:{" "}
-                <strong>2 years</strong> (16 → 18).
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                MA1 (modeling assumption): extra chauffeuring miles/year — default{" "}
-                <strong>6,000</strong> (flex in Notebook Step 4).
-              </p>
-            </div>
-          </details>
-          <div className={styles.nextBar}>
-            <button type="button" className={styles.btnGhost} onClick={() => go("dilemma")}>
-              ← Dilemma
-            </button>
-            <button type="button" className={styles.btn} onClick={() => go("notebook")}>
-              Next: Notebook →
-            </button>
           </div>
-        </section>
+        </>
       )}
 
       {tab === "notebook" && (
@@ -393,7 +377,9 @@ export function DrivingAgeWork() {
 
           <div className={styles.stepbox}>
             <h4>Step 1 — Transcribe scatterplot data (D1)</h4>
-            <p className={styles.goal}>Copy Appendix B ages 14–19 into the boxes.</p>
+            <p className={styles.goal}>
+              Copy Appendix B ages 14–19 into the boxes. The scatter plot updates as you type.
+            </p>
             {[14, 15, 16, 17, 18, 19].map((age) => (
               <div className={styles.fields} key={age}>
                 <label>Age {age} rate</label>
@@ -405,12 +391,13 @@ export function DrivingAgeWork() {
                 />
               </div>
             ))}
+            <StudentScatter rates={d1} />
             <button type="button" className={styles.btn} onClick={checkD1}>
               Check
             </button>
             {d1Fb && (
               <span className={`${styles.fb} ${d1Fb === "ok" ? styles.fbOk : styles.fbBad}`}>
-                {d1Fb === "ok" ? "✓" : "try again"}
+                {d1Fb === "ok" ? NOTEBOOK.feedbackOk : NOTEBOOK.feedbackBad}
               </span>
             )}
           </div>
@@ -453,7 +440,7 @@ export function DrivingAgeWork() {
             </button>
             {d2Fb && (
               <span className={`${styles.fb} ${d2Fb === "ok" ? styles.fbOk : styles.fbBad}`}>
-                {d2Fb === "ok" ? "✓" : "try again"}
+                {d2Fb === "ok" ? NOTEBOOK.feedbackOk : NOTEBOOK.feedbackBad}
               </span>
             )}
           </div>
@@ -490,13 +477,13 @@ export function DrivingAgeWork() {
               />
             </div>
             <div className={styles.fields}>
-              <label>Your slope</label>
+              <label>{NOTEBOOK.slopeLabel}</label>
               <input
                 type="number"
                 value={d3.m}
                 onChange={(e) => setD3({ ...d3, m: e.target.value })}
               />
-              <label>Your intercept</label>
+              <label>{NOTEBOOK.interceptLabel}</label>
               <input
                 type="number"
                 value={d3.b}
@@ -508,16 +495,14 @@ export function DrivingAgeWork() {
             </button>
             {d3Fb && (
               <span className={`${styles.fb} ${d3Fb === "ok" ? styles.fbOk : styles.fbBad}`}>
-                {d3Fb === "ok" ? "✓" : "try again"}
+                {d3Fb === "ok" ? NOTEBOOK.feedbackOk : NOTEBOOK.feedbackBad}
               </span>
             )}
           </div>
 
           <div className={styles.stepbox}>
-            <h4>Step 4 — Net two-year cost (D4)</h4>
-            <p className={styles.goal}>
-              Option A = chauffeuring only; Option B = insurance only. Flex MA1 if you challenge it.
-            </p>
+            <h4>{NOTEBOOK.d4Title}</h4>
+            <p className={styles.goal}>{NOTEBOOK.d4Goal}</p>
             <div className={styles.slider}>
               <span>Chauffeuring miles/year (MA1)</span>
               <input
@@ -549,9 +534,10 @@ export function DrivingAgeWork() {
             </button>
             {d4Fb && (
               <span className={`${styles.fb} ${d4Fb === "ok" ? styles.fbOk : styles.fbBad}`}>
-                {d4Fb === "ok" ? "✓" : "try again"}
+                {d4Fb === "ok" ? NOTEBOOK.feedbackOk : NOTEBOOK.feedbackBad}
               </span>
             )}
+            <StudentBars a={d4.a} b={d4.b} />
           </div>
 
           <div className={styles.nextBar}>
@@ -585,8 +571,8 @@ export function DrivingAgeWork() {
                 <StoryVideo
                   seed="driving-age-twist"
                   paragraphs={TWIST_PARAS}
-                  label="The twist, acted out by stick figures"
-                  playLabel="Watch the twist"
+                  label="The twist, illustrated"
+                  playLabel="Play the twist"
                 />
                 <label className={styles.chk}>
                   <input
@@ -682,12 +668,6 @@ export function DrivingAgeWork() {
       <footer className={styles.footer}>
         Driving Age · Heroes Academy Math Builder
       </footer>
-
-      <CoachDrawer
-        caseId="driving-age"
-        caseTitle="Driving Age"
-        learnerName={learnerName}
-      />
     </div>
   );
 }

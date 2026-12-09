@@ -4,6 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { requireAuth } from "./auth.js";
+import { listDrafts, readDraft, saveDraft } from "./deskStore.js";
+import { readReview, saveReview } from "./reviewStore.js";
+import { caseLibraryRoot, readCasePage } from "./casePage.js";
+import { listStoryAudio } from "./storyAudio.js";
 import { coachLabel, runCoach } from "./coach.js";
 import {
   buildStudentState,
@@ -67,6 +71,78 @@ app.get("/api/health", async (_req, res) => {
     coach: coachLabel(),
     clerk: process.env.CLERK_SECRET_KEY ? "ok" : "missing",
   });
+});
+
+app.get("/api/desk/case-page/:id", requireAuth, (req, res) => {
+  try {
+    const html = readCasePage(caseLibraryRoot(), req.params.id);
+    if (!html) {
+      res.status(404).json({ error: "No published page for that case" });
+      return;
+    }
+    res.json({ html });
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "case page failed" });
+  }
+});
+
+app.get("/api/desk/story-audio/:id", requireAuth, (req, res) => {
+  try {
+    res.json({ clips: listStoryAudio(ROOT, req.params.id) });
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "story audio failed" });
+  }
+});
+
+app.get("/api/desk/reviews/:id", requireAuth, (req, res) => {
+  try {
+    const review = readReview(ROOT, req.params.id);
+    if (!review) {
+      res.status(404).json({ error: "No review with that id in this app" });
+      return;
+    }
+    res.json(review);
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "review read failed" });
+  }
+});
+
+app.post("/api/desk/reviews", requireAuth, (req, res) => {
+  try {
+    res.json(saveReview(ROOT, req.body || {}));
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "review save failed" });
+  }
+});
+
+app.get("/api/desk/drafts", requireAuth, (_req, res) => {
+  try {
+    res.json(listDrafts(ROOT));
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "draft list failed" });
+  }
+});
+
+app.get("/api/desk/drafts/:id", requireAuth, (req, res) => {
+  try {
+    const draft = readDraft(ROOT, req.params.id);
+    if (!draft) {
+      res.status(404).json({ error: "No draft with that id in this app" });
+      return;
+    }
+    res.json(draft);
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "draft read failed" });
+  }
+});
+
+app.post("/api/desk/drafts", requireAuth, (req, res) => {
+  try {
+    const stored = saveDraft(ROOT, req.body || {});
+    res.json(stored);
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : "draft save failed" });
+  }
 });
 
 app.post("/api/student/bootstrap", requireAuth, async (req, res) => {
@@ -134,12 +210,20 @@ app.post("/api/events", requireAuth, async (req, res) => {
 });
 
 app.post("/api/coach", requireAuth, async (req, res) => {
-  const { reply, err, via } = await runCoach(req.body || {});
-  const out = { reply, via };
-  if (err && err !== "no_key" && (String(err).includes("402") || /credit|quota|429/i.test(String(err)))) {
-    out.reply += "\n\n(Live model hit a limit — using the next coach fallback.)";
+  try {
+    const out = await runCoach(req.body || {});
+    if (!out.ok) {
+      const status = out.code === "missing_key" ? 503 : 502;
+      res.status(status).json({ error: out.error, via: "openrouter" });
+      return;
+    }
+    res.json({ reply: out.reply, via: out.via, model: out.model });
+  } catch {
+    res.status(502).json({
+      error: "The coach request failed. Try again in a moment.",
+      via: "openrouter",
+    });
   }
-  res.json(out);
 });
 
 app.post("/api/submit", requireAuth, async (req, res) => {

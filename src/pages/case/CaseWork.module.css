@@ -217,13 +217,70 @@
   color: var(--sub);
 }
 
+.choose {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.iconRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.implications {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.implications li {
+  font-size: 0.84rem;
+  color: #33384d;
+  background: var(--tint-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.implications li button {
+  display: inline;
+  margin-left: 6px;
+}
+
+.caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 8px 2px 0;
+  font-size: 0.75rem;
+  color: var(--sub);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.glossary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
 .table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
-  overflow: hidden;
   background: #fff;
   font-size: 0.9rem;
   margin: 12px 0;
@@ -250,6 +307,30 @@
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.plateau td {
+  background: #fff7d6;
+}
+
+.figure {
+  margin: 14px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #0f172a;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--sub);
+  line-height: 1.45;
 }
 
 .details {

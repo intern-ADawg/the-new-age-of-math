@@ -1,0 +1,60 @@
+.term {
+  position: relative;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.term:hover,
+.term:focus-visible {
+  color: var(--navy-dk);
+}
+
+.tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: min(280px, 70vw);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #1e1b4b;
+  color: #f8f5ef;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: var(--shadow-up);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+}
+
+.tipGo {
+  display: block;
+  margin-top: 6px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.term:hover .tip,
+.term:focus-visible .tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jump {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

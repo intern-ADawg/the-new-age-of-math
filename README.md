@@ -13,7 +13,7 @@ npm run dev
 - App: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 - API: [http://127.0.0.1:5174](http://127.0.0.1:5174) (proxied via Vite as `/api/*`)
 
-Optional Coach model: copy `.env.example` → `.env` and set `OPENROUTER_API_KEY`.
+Ask Coach calls OpenRouter. Copy `.env.example` to `.env` (gitignored), set `OPENROUTER_API_KEY` from https://openrouter.ai/keys, then restart `npm run dev`. Open a case and use Ask Coach. A reply from the model means the key worked. If the key is missing, the chat tells you to create one.
 
 ## What’s included (aligned to PRD R4 / R5 / R9 / R12 / R14)
 

@@ -30,6 +30,12 @@ export function Shell() {
                   Desk
                 </NavLink>
                 <NavLink
+                  to="/desk"
+                  className={({ isActive }) => (isActive ? "active" : undefined)}
+                >
+                  Case desk
+                </NavLink>
+                <NavLink
                   to="/catalog"
                   className={({ isActive }) => (isActive ? "active" : undefined)}
                 >

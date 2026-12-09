@@ -1,130 +1,224 @@
 import { useEffect, useRef, useState } from "react";
-import "./story-stage.css";
-
-type StageApi = {
-  el: HTMLElement;
-  play: () => void;
-  stop: () => void;
-};
-
-type MbGlobal = {
-  scenesFromParagraphs: (paras: string[]) => unknown[];
-  stage: (
-    host: HTMLElement,
-    scenes: unknown[],
-    opts: {
-      seed?: string;
-      label?: string;
-      playLabel?: string;
-      textToggle?: () => boolean;
-      onEnd?: () => void;
-    },
-  ) => StageApi;
-};
-
-declare global {
-  interface Window {
-    MB?: MbGlobal;
-  }
-}
-
-let stageScriptPromise: Promise<void> | null = null;
-
-function loadStageScript() {
-  if (window.MB?.stage) return Promise.resolve();
-  if (stageScriptPromise) return stageScriptPromise;
-  stageScriptPromise = new Promise((resolve, reject) => {
-    const existing = document.querySelector('script[data-mb-stage="1"]');
-    if (existing) {
-      existing.addEventListener("load", () => resolve());
-      existing.addEventListener("error", () => reject(new Error("stage script failed")));
-      if (window.MB?.stage) resolve();
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = "/vendor/case-stage.js";
-    s.async = true;
-    s.dataset.mbStage = "1";
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error("stage script failed"));
-    document.head.appendChild(s);
-  });
-  return stageScriptPromise;
-}
+import { SceneArt } from "./film/scenes";
+import styles from "./StoryFilm.module.css";
 
 type Props = {
   paragraphs: string[];
   seed: string;
   label?: string;
   playLabel?: string;
+  film?: "overview" | "twist" | "coach" | "atc" | "atc-twist";
+  /** File prefix inside audioBase. Defaults to the film name. */
+  clip?: string;
+  /** Null plays the illustrated scenes with no audio track. */
+  audioBase?: string | null;
   onWatched?: () => void;
 };
 
 export function StoryVideo({
   paragraphs,
   seed,
-  label = "The story, acted out by stick figures",
+  label = "Illustrated story",
   playLabel = "Watch the story",
+  film: filmProp,
+  clip,
+  audioBase,
   onWatched,
 }: Props) {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const showTextRef = useRef(false);
+  const film = filmProp ?? (seed.includes("twist") ? "twist" : "overview");
+  const clipName = clip ?? film;
+  const audioRoot = audioBase === undefined ? "/audio/driving-age" : audioBase;
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const [showText, setShowText] = useState(false);
-  const [err, setErr] = useState("");
+  const [reduced, setReduced] = useState(false);
+  const [watched, setWatched] = useState(false);
+  const [overlay, setOverlay] = useState(true);
+  const [narration, setNarration] = useState(audioRoot !== null);
+  const [fraction, setFraction] = useState(0);
+  const [speed, setSpeed] = useState(1);
 
   useEffect(() => {
-    let cancelled = false;
-    let player: StageApi | null = null;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener?.("change", apply);
+    return () => mq.removeEventListener?.("change", apply);
+  }, []);
 
-    (async () => {
-      try {
-        await loadStageScript();
-        if (cancelled || !hostRef.current || !window.MB) return;
-        hostRef.current.innerHTML = "";
-        const scenes = window.MB.scenesFromParagraphs(paragraphs);
-        player = window.MB.stage(hostRef.current, scenes, {
-          seed,
-          label,
-          playLabel,
-          textToggle: () => {
-            showTextRef.current = !showTextRef.current;
-            setShowText(showTextRef.current);
-            return showTextRef.current;
-          },
-          onEnd: () => onWatched?.(),
-        });
-      } catch (e) {
-        if (!cancelled) setErr(e instanceof Error ? e.message : "Could not load story video");
+  useEffect(() => {
+    if (!playing || narration) return;
+    const words = paragraphs[index]?.split(/\s+/).length ?? 20;
+    const ms = Math.min(14000, Math.max(7000, words * 320));
+    const timer = window.setTimeout(() => {
+      if (index >= paragraphs.length - 1) {
+        setPlaying(false);
+        if (!watched) {
+          setWatched(true);
+          onWatched?.();
+        }
+      } else {
+        setIndex((n) => n + 1);
       }
-    })();
+    }, ms);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, paragraphs, narration, onWatched, watched]);
 
-    return () => {
-      cancelled = true;
-      try {
-        player?.stop();
-      } catch {
-        /* ignore */
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !narration) return;
+    if (!audioRoot) return;
+    const next = `${audioRoot}/${clipName}-${index}.mp3`;
+    if (audio.dataset.clip !== next) {
+      audio.src = next;
+      audio.dataset.clip = next;
+      setFraction(0);
+    }
+    audio.playbackRate = speed;
+    if (!playing) {
+      audio.pause();
+      return;
+    }
+    void audio.play().catch(() => setNarration(false));
+  }, [playing, index, clipName, narration, audioRoot, speed]);
+
+  function finishOrAdvance() {
+    if (index >= paragraphs.length - 1) {
+      setPlaying(false);
+      setFraction(1);
+      if (!watched) {
+        setWatched(true);
+        onWatched?.();
       }
-      if (hostRef.current) hostRef.current.innerHTML = "";
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seed, paragraphs.join("\n")]);
+    } else {
+      setIndex((n) => n + 1);
+    }
+  }
+
+  function cue(at: number) {
+    const audio = audioRef.current;
+    if (!audio || !narration) return;
+    if (!audioRoot) return;
+    const next = `${audioRoot}/${clipName}-${at}.mp3`;
+    if (audio.dataset.clip !== next) {
+      audio.src = next;
+      audio.dataset.clip = next;
+      setFraction(0);
+    }
+    void audio.play().catch(() => setNarration(false));
+  }
+
+  function play() {
+    setOverlay(false);
+    if (reduced) setShowText(true);
+    const at = index >= paragraphs.length - 1 && !playing ? 0 : index;
+    if (at !== index) {
+      setIndex(0);
+      setFraction(0);
+      if (audioRef.current) audioRef.current.dataset.clip = "";
+    }
+    setPlaying(true);
+    cue(at);
+  }
+
+  function showFrame(at: number) {
+    const next = Math.max(0, Math.min(paragraphs.length - 1, at));
+    setOverlay(false);
+    setFraction(0);
+    if (audioRef.current) audioRef.current.dataset.clip = "";
+    setIndex(next);
+  }
+
+  function replay() {
+    setPlaying(false);
+    setFraction(0);
+    setIndex(0);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+      if (index !== 0) audio.dataset.clip = "";
+    }
+  }
+
+  const caption = paragraphs[index] ?? "";
+  const progress = ((index + (narration ? fraction : playing ? 0.4 : 1)) / paragraphs.length) * 100;
 
   return (
-    <div className="mb-story">
-      <div ref={hostRef} />
-      {err && (
-        <p style={{ color: "var(--bad)", fontWeight: 700 }}>
-          Story video unavailable — read the text below.
-        </p>
-      )}
-      <div style={{ display: showText || err ? "block" : "none" }}>
-        {paragraphs.map((p) => (
-          <p key={p.slice(0, 48)} className="mb-story-text">
-            {p}
-          </p>
-        ))}
+    <div className={styles.film}>
+      <div className={styles.screen}>
+        <SceneArt index={index} film={film} />
+        {overlay && (
+          <button type="button" className={styles.play} onClick={play}>
+            <span className={styles.icon}>▶</span>
+            <span>{reduced ? "Read the story" : playLabel}</span>
+          </button>
+        )}
+        <audio
+          ref={audioRef}
+          preload="none"
+          hidden
+          onEnded={finishOrAdvance}
+          onTimeUpdate={() => {
+            const audio = audioRef.current;
+            if (!audio || !Number.isFinite(audio.duration) || audio.duration === 0) return;
+            setFraction(audio.currentTime / audio.duration);
+          }}
+          onError={() => {
+            if (audioRef.current?.dataset.clip) setNarration(false);
+          }}
+        />
       </div>
+      <div className={styles.caption}>
+        <span className={styles.kicker}>{label}</span>
+        {caption}
+      </div>
+      <div className={styles.controls}>
+        <button type="button" className={styles.ctl} onClick={() => (playing ? setPlaying(false) : play())}>
+          {playing ? "Pause" : "Play"}
+        </button>
+        <button type="button" className={styles.ctl} onClick={() => showFrame(index - 1)} disabled={index === 0}>
+          Previous
+        </button>
+        <button type="button" className={styles.ctl} onClick={() => showFrame(index + 1)} disabled={index >= paragraphs.length - 1}>
+          Next
+        </button>
+        <button type="button" className={styles.ctl} onClick={replay}>
+          Replay
+        </button>
+        {([1, 1.25, 1.5, 2] as const).map((rate) => (
+          <button
+            key={rate}
+            type="button"
+            className={styles.ctl}
+            aria-pressed={speed === rate}
+            onClick={() => setSpeed(rate)}
+          >
+            {rate}×
+          </button>
+        ))}
+        <div className={styles.scrub} aria-hidden="true">
+          <div className={styles.fill} style={{ width: `${progress}%` }} />
+        </div>
+        <span className={styles.count}>
+          {index + 1}/{paragraphs.length}
+        </span>
+        <button
+          type="button"
+          className={styles.ctl}
+          aria-pressed={showText || reduced}
+          onClick={() => setShowText((v) => !v)}
+        >
+          {showText || reduced ? "Hide text" : "Read it instead"}
+        </button>
+      </div>
+      {(showText || reduced) && (
+        <div className={styles.transcript} style={{ padding: "4px 20px 12px" }}>
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 40)}>{p}</p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { Shell } from "./components/Shell";
 import { StudentProvider } from "./lib/StudentContext";
 import { Catalog } from "./pages/Catalog";
+import { CaseDesk } from "./pages/desk/CaseDesk";
+import { DeskHome } from "./pages/desk/DeskHome";
+import { LibraryCase } from "./pages/desk/LibraryCase";
 import { DrivingAgeWork } from "./pages/case/DrivingAgeWork";
 import { Landing } from "./pages/Landing";
 import { Profile } from "./pages/Profile";
@@ -21,6 +24,10 @@ export default function App() {
           <Route path="sign-up/*" element={<SignUpPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="home" element={<StudentHome />} />
+            <Route path="desk" element={<DeskHome />} />
+            <Route path="desk/driving-age" element={<CaseDesk mode="proof" />} />
+            <Route path="desk/draft/:id" element={<CaseDesk mode="draft" />} />
+            <Route path="desk/library/:id" element={<LibraryCase />} />
             <Route path="catalog" element={<Catalog />} />
             <Route path="profile" element={<Profile />} />
             <Route path="warmup/:caseId" element={<Warmup />} />
