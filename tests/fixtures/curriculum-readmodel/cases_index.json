@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "case-a",
+      "title": "Case Alpha",
+      "status": "published",
+      "tier": "T2",
+      "domains_touched": ["Measurement", "Statistics"]
+    },
+    {
+      "id": "case-b",
+      "title": "Case Beta",
+      "status": "published",
+      "tier": "T3",
+      "domains_touched": ["Statistics"],
+      "primary_skill": "s-a"
+    },
+    {
+      "id": "shipped-one",
+      "title": "Shipped One",
+      "status": "published",
+      "tier": "T1",
+      "domains_touched": ["Measurement"]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import { useUser } from "@clerk/react";
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
+import { ConsentR5 } from "../components/ConsentR5";
+import { JourneyInterests } from "../components/JourneyInterests";
 import { getCase } from "../data/cases";
 import { useStudent } from "../lib/StudentContext";
 import styles from "./Profile.module.css";
@@ -110,6 +112,10 @@ export function Profile() {
         </form>
         {flash && <p className={styles.sub}>{flash}</p>}
       </motion.section>
+
+      <ConsentR5 />
+
+      <JourneyInterests />
     </div>
   );
 }

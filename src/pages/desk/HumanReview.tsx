@@ -1,13 +1,28 @@
 import { useEffect, useState } from "react";
-import { blankReview, reviewReady, type HumanReview, type SignAnswer } from "../../desk/humanReview";
+import {
+  blankReview,
+  principalSignOffAllowed,
+  reviewReady,
+  type HumanReview,
+  type SignAnswer,
+} from "../../desk/humanReview";
 import { api } from "../../lib/api";
 import styles from "./CaseDesk.module.css";
 
-export function HumanReviewForm({ caseId, onSignedOff }: { caseId: string; onSignedOff?: () => void }) {
+export function HumanReviewForm({
+  caseId,
+  machineIntakeGaps,
+  onSignedOff,
+}: {
+  caseId: string;
+  machineIntakeGaps: number | null;
+  onSignedOff?: () => void;
+}) {
   const [review, setReview] = useState<HumanReview>(blankReview(caseId));
   const [notice, setNotice] = useState("");
   const [saved, setSaved] = useState(false);
   const ready = reviewReady(review);
+  const machineGreen = principalSignOffAllowed(machineIntakeGaps);
 
   useEffect(() => {
     let live = true;
@@ -34,6 +49,15 @@ export function HumanReviewForm({ caseId, onSignedOff }: { caseId: string; onSig
   }, [caseId]);
 
   async function record() {
+    if (!machineGreen) {
+      setNotice(
+        machineIntakeGaps === null
+          ? "Machine intake is still loading. Sign-off stays off until every intake row is green."
+          : `Machine intake still has ${machineIntakeGaps} gap${machineIntakeGaps === 1 ? "" : "s"}. Rebuild those rows before sign-off (MB2-14).`,
+      );
+      setSaved(false);
+      return;
+    }
     if (!ready) {
       setNotice("Choose Yes or Not yet, then press Sign off.");
       setSaved(false);
@@ -60,9 +84,17 @@ export function HumanReviewForm({ caseId, onSignedOff }: { caseId: string; onSig
     <section className={styles.signoff} aria-label="Sign-off">
       <h2>Sign off</h2>
       <p className={styles.detail}>Have you reviewed these findings? This does not publish the library.</p>
+      {!machineGreen && (
+        <p className={styles.notice} role="status">
+          {machineIntakeGaps === null
+            ? "Checking machine intake… Principal sign-off stays off until every intake row passes (D-056)."
+            : `Not ready for principal review — ${machineIntakeGaps} machine intake gap${machineIntakeGaps === 1 ? "" : "s"} remain. Fix them in Intake above first.`}
+        </p>
+      )}
       <div className={styles.choices}>
         <button
           type="button"
+          disabled={!machineGreen}
           aria-pressed={review.answer === "yes"}
           className={review.answer === "yes" ? styles.stepOn : styles.step}
           onClick={() => {
@@ -75,6 +107,7 @@ export function HumanReviewForm({ caseId, onSignedOff }: { caseId: string; onSig
         </button>
         <button
           type="button"
+          disabled={!machineGreen}
           aria-pressed={review.answer === "not-yet"}
           className={review.answer === "not-yet" ? styles.stepOn : styles.step}
           onClick={() => {
@@ -96,7 +129,7 @@ export function HumanReviewForm({ caseId, onSignedOff }: { caseId: string; onSig
         />
       </label>
       {notice && <p className={saved ? styles.saved : styles.notice}>{notice}</p>}
-      <button type="button" className={styles.primary} onClick={() => void record()}>
+      <button type="button" className={styles.primary} disabled={!machineGreen} onClick={() => void record()}>
         {saved ? "Signed off" : "Sign off"}
       </button>
     </section>

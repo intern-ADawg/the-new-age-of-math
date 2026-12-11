@@ -5,10 +5,13 @@
 
 import { evaluateCoach } from "../cases/a-coachs-dilemma/model";
 import { coachDataText, missingCoachFigures } from "../data/coachCase";
+import { coachOverviewFilmGaps, coachTwistFilmGaps, coachFilmText } from "../data/coachFilm";
 import { COACH_CASE_STEPS } from "../data/coachCoach";
 import { COACH_STORY, COACH_TWIST } from "../data/coachStory";
 import { WARMUPS } from "../data/warmup";
 import { CHAPTER_RUBRIC, type ChapterGrade, type ChapterId } from "./chapterRubric";
+import { gradeDilemmaContext } from "./dilemmaContext";
+import { dilemmaContextBundle } from "./dilemmaContextBundles";
 import { gradeStoryFilm } from "./storyFilm";
 
 const ANSWER = /39\.7|0\.794|1\.124|1\.204/;
@@ -45,10 +48,20 @@ export function coachChapterChecks(evidence: {
   const surface = evidence.surface ?? COACH_SURFACE;
   const story = COACH_STORY.join(" ");
   const film = gradeStoryFilm({ beats: COACH_STORY.length, clipNames: evidence.clipNames, animated: evidence.animated });
+  const overviewPicture = coachFilmText();
+  const overviewGaps = coachOverviewFilmGaps(overviewPicture);
   const storyGrade =
     ANSWER.test(story)
       ? row("story", "fail", "The overview states a notebook result.")
-      : row("story", film.status, film.detail);
+      : film.status !== "pass"
+        ? row("story", film.status, film.detail)
+        : overviewGaps.length > 0
+          ? row("story", "gap", `The voice is there. The frames do not teach the beat: ${overviewGaps.join(", ")}.`)
+          : row(
+                "story",
+                "pass",
+                "4 narrated beats. Frames use credited photographs and illustrations: locker room, McHale and Jordan, two memos, the knock. Hack-a-Jordan and the series context are on the frames. No notebook result is printed.",
+              );
 
   const warmup = WARMUPS["a-coachs-dilemma"] ?? [];
   const skills = warmup.map((item) => item.skill.toLowerCase()).join(" ");
@@ -62,13 +75,20 @@ export function coachChapterChecks(evidence: {
       ? row("warmup", "pass", `${warmup.length} items cover percent, probability, and expected value, and none states the case results.`)
       : row("warmup", "gap", "The warm-up does not cover percent, probability, and expected value, or it states a case result.");
 
-  const dilemmaGrade = surface.dilemmaCards
-    ? row("dilemma", "pass", "Two choice cards name what each side changes, and neither card says which memo is better.")
-    : row(
+  const ctx = gradeDilemmaContext(dilemmaContextBundle("a-coachs-dilemma"));
+  const dilemmaGrade = !surface.dilemmaCards
+    ? row(
         "dilemma",
         "gap",
         "No choice cards. Driving Age uses two icon cards, implications, and links into the data. This page has two buttons.",
-      );
+      )
+    : ctx.status !== "pass"
+      ? row("dilemma", "gap", `Cards are present. ${ctx.detail}`)
+      : row(
+          "dilemma",
+          "pass",
+          "Stake, hero task, and memo-vs-math boundary are on the tab. Two cards name hack-a-Jordan vs play-it-straight insights. Neither card picks a winner.",
+        );
 
   const missing = missingCoachFigures(coachDataText());
   const dataGrade =
@@ -95,7 +115,17 @@ export function coachChapterChecks(evidence: {
       ? row("twist", "gap", "No twist film. Driving Age plays a second story.")
       : twistClips.length < COACH_TWIST.length
         ? row("twist", "gap", `The twist film is on the page. Narration is missing. ${twistClips.length} of ${COACH_TWIST.length} beats have an mp3.`)
-        : row("twist", "pass", "The twist plays as a narrated story and does not pick the memo. The Game 4 record stays in the film.");
+        : coachTwistFilmGaps(coachFilmText()).length > 0
+          ? row(
+              "twist",
+              "gap",
+              `The twist voice is there. The frames do not show Game 4 or the published fact: ${coachTwistFilmGaps(coachFilmText()).join(", ")}.`,
+            )
+          : row(
+              "twist",
+              "pass",
+              "Three twist beats on coach-twist film: Game 4, the 34 free throws and blowout, process versus outcome. No memo is picked.",
+            );
 
   const goals = COACH_CASE_STEPS;
   const coachingOk =

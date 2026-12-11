@@ -5,6 +5,9 @@
  */
 
 import type { ChapterGrade } from "./chapterRubric";
+import { caseUsesPhotoFilmBar, photoFilmIntakeStatus, UAT_STORY_FILM_WALK_BAR } from "./caseStoryFilm";
+import { gradeDilemmaContext } from "./dilemmaContext";
+import { dilemmaContextBundle } from "./dilemmaContextBundles";
 
 export type IntakeStatus = "pass" | "gap" | "not-recorded";
 
@@ -21,6 +24,10 @@ export type UatWalk = {
   note: string;
 };
 
+export function intakeGapCount(rows: IntakeRow[]): number {
+  return rows.filter((row) => row.status === "gap").length;
+}
+
 export function intakeChecklist(input: {
   caseId: string;
   formatBuilt: boolean;
@@ -35,13 +42,21 @@ export function intakeChecklist(input: {
   const clips = input.clipNames.filter((name) => /^overview-\d+\.mp3$/.test(name));
   const chapterGaps = input.chapters.filter((row) => row.status !== "pass");
   const presentation = input.presentation ?? "not-recorded";
-  const film = input.film ?? "not-recorded";
+  const filmResolved = photoFilmIntakeStatus(input.caseId);
+  const film = input.film ?? filmResolved.status;
+  const dilemmaCtx = gradeDilemmaContext(dilemmaContextBundle(input.caseId));
   return [
     {
       id: "source",
       label: "Read the library case",
       status: "pass",
       detail: "The published case is read for the rebuild. This desk does not write the library.",
+    },
+    {
+      id: "dilemmaContext",
+      label: "Dilemma context and importance",
+      status: dilemmaCtx.status,
+      detail: dilemmaCtx.detail,
     },
     {
       id: "format",
@@ -86,10 +101,12 @@ export function intakeChecklist(input: {
       status: film,
       detail:
         film === "pass"
-          ? "The story and the twist show the real places and the published facts."
+          ? filmResolved.detail
           : film === "gap"
-            ? "The story or the twist is still a card. Both films need the real places and the published facts."
-            : "This case already returned. That bar applies to the next named case.",
+            ? filmResolved.status === "gap"
+              ? filmResolved.detail
+              : "The story or the twist is still a card. Both films need the real places and the published facts."
+            : filmResolved.detail,
     },
     {
       id: "chapters",
@@ -108,7 +125,9 @@ export function intakeChecklist(input: {
       status: input.uat?.played ? "pass" : "gap",
       detail: input.uat?.played
         ? input.uat.note
-        : "No browser walk is recorded. A file on disk is not a walk.",
+        : caseUsesPhotoFilmBar(input.caseId)
+          ? `No browser walk is recorded. ${UAT_STORY_FILM_WALK_BAR}`
+          : "No browser walk is recorded. A file on disk is not a walk.",
     },
   ];
 }

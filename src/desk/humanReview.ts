@@ -19,3 +19,8 @@ export function blankReview(id: string): HumanReview {
 export function reviewReady(review: HumanReview): boolean {
   return review.answer === "yes" || review.answer === "not-yet";
 }
+
+/** D-056 / MB2-14: principal sign-off only after machine intake is green. */
+export function principalSignOffAllowed(machineIntakeGaps: number | null): boolean {
+  return machineIntakeGaps !== null && machineIntakeGaps === 0;
+}

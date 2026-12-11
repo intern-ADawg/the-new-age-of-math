@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
+import { ActonBeat, ActonTwistBeat } from "./actonFigures";
 import { AtcBeat, AtcTwistBeat } from "./atcFigures";
+import { CoachBeat, CoachTwistBeat } from "./coachFigures";
+import { CodebreakerBeat, CodebreakerTwistBeat } from "./codebreakerFigures";
+import { ColdChainBeat, ColdChainTwistBeat } from "./coldChainFigures";
+import { NavigationBeat, NavigationTwistBeat } from "./navigationFigures";
 
 function Adult({
   x,
@@ -62,14 +67,39 @@ function Room({ children, sky }: { children: ReactNode; sky: string }) {
   );
 }
 
-export function SceneArt({ index, film }: { index: number; film: "overview" | "twist" | "coach" | "atc" | "atc-twist" }) {
+export function SceneArt({
+  index,
+  film,
+}: {
+  index: number;
+  film:
+    | "overview"
+    | "twist"
+    | "coach"
+    | "coach-twist"
+    | "atc"
+    | "atc-twist"
+    | "acton"
+    | "acton-twist"
+    | "codebreaker"
+    | "codebreaker-twist"
+    | "cold-chain"
+    | "cold-chain-twist"
+    | "navigation"
+    | "navigation-twist";
+}) {
+  if (film === "codebreaker") return <CodebreakerBeat index={index} />;
+  if (film === "codebreaker-twist") return <CodebreakerTwistBeat index={index} />;
+  if (film === "cold-chain") return <ColdChainBeat index={index} />;
+  if (film === "cold-chain-twist") return <ColdChainTwistBeat index={index} />;
+  if (film === "navigation") return <NavigationBeat index={index} />;
+  if (film === "navigation-twist") return <NavigationTwistBeat index={index} />;
+  if (film === "acton") return <ActonBeat index={index} />;
+  if (film === "acton-twist") return <ActonTwistBeat index={index} />;
   if (film === "atc") return <AtcBeat index={index} />;
   if (film === "atc-twist") return <AtcTwistBeat index={index} />;
-  if (film === "coach") {
-    const scenes = [CoachLocker, CoachBoard, TwoMemos, TheKnock];
-    const Scene = scenes[Math.min(index, scenes.length - 1)];
-    return <Scene />;
-  }
+  if (film === "coach") return <CoachBeat index={index} />;
+  if (film === "coach-twist") return <CoachTwistBeat index={index} />;
   if (film === "twist") {
     if (index === 0) return <Denominators />;
     if (index === 1) return <Opposite />;
@@ -323,72 +353,6 @@ function Opposite() {
       <text x="150" y="450" fill="#c7d2fe" fontSize="16" fontFamily="sans-serif">
         Neither band is an exact 15½-versus-18 match.
       </text>
-    </Room>
-  );
-}
-
-function CoachLocker() {
-  return (
-    <Room sky="#1e3a5f">
-      <rect x="0" y="360" width="960" height="180" fill="#243044" />
-      <rect x="70" y="150" width="820" height="220" rx="8" fill="#0f172a" />
-      <g className="film-pulse">
-        <rect x="90" y="180" width="360" height="160" fill="#f8fafc" />
-        <rect x="110" y="200" width="280" height="8" fill="#94a3b8" />
-        <rect x="110" y="220" width="240" height="8" fill="#cbd5e1" />
-        <rect x="110" y="240" width="260" height="8" fill="#cbd5e1" />
-      </g>
-      <text x="500" y="250" fill="#e2e8f0" fontSize="28" fontFamily="sans-serif" fontWeight="800">
-        Two hours to tip-off
-      </text>
-      <g className="film-drift">
-        <Adult x={760} y={250} jacket="#7f1d1d" />
-      </g>
-    </Room>
-  );
-}
-
-function CoachBoard() {
-  return (
-    <Room sky="#172554">
-      <rect x="180" y="70" width="420" height="250" fill="#14532d" />
-      <path className="film-drift" d="M220 110 H560 M220 160 H520 M220 210 H480" stroke="#bbf7d0" strokeWidth="6" />
-      <text x="180" y="380" fill="#fff" fontSize="26" fontFamily="sans-serif" fontWeight="800">
-        The coach is on the board. The memo is not in that room yet.
-      </text>
-      <Adult x={760} y={240} jacket="#1e3a8a" />
-    </Room>
-  );
-}
-
-function TwoMemos() {
-  return (
-    <Room sky="#1e1b4b">
-      <g className="film-pulse">
-        <rect x="180" y="140" width="220" height="280" rx="6" fill="#fef3c7" transform="rotate(-6 290 280)" />
-        <rect x="520" y="140" width="220" height="280" rx="6" fill="#e0f2fe" transform="rotate(6 630 280)" />
-      </g>
-      <text x="210" y="250" fill="#92400e" fontSize="22" fontFamily="sans-serif" fontWeight="800">
-        Hack him
-      </text>
-      <text x="560" y="250" fill="#1e3a8a" fontSize="22" fontFamily="sans-serif" fontWeight="800">
-        Don't
-      </text>
-    </Room>
-  );
-}
-
-function TheKnock() {
-  return (
-    <Room sky="#312e81">
-      <rect x="360" y="80" width="240" height="360" fill="#44403c" />
-      <g className="film-knock">
-        <circle cx="560" cy="260" r="8" fill="#fbbf24" />
-      </g>
-      <text x="140" y="490" fill="#fff" fontSize="26" fontFamily="sans-serif" fontWeight="800">
-        Which folder does she hand over?
-      </text>
-      <Adult x={220} y={250} jacket="#7f1d1d" />
     </Room>
   );
 }

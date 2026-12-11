@@ -1,0 +1,25 @@
+{
+  "_generated_at": "fixture-2026-12-10",
+  "totals": {
+    "corpus_cases": 3,
+    "spine_skills": 3,
+    "spine_skills_uncovered": 1
+  },
+  "by_branch": [
+    {
+      "branch": "alpha",
+      "name": "Alpha Branch",
+      "phase": 1,
+      "n_domains": 2,
+      "domains": ["sports-analytics", "kitchen-science"],
+      "high_priority_domains": ["sports-analytics"],
+      "n_existing_cases_in_those_domains": 2,
+      "existing_cases": ["Case Alpha", "Case Beta"],
+      "n_signature_skills_reachable": 2,
+      "n_uncovered_signature_skills_reachable": 1,
+      "domain_starved": true,
+      "case_starved": true,
+      "starvation_reasons": ["fixture: under case threshold"]
+    }
+  ]
+}

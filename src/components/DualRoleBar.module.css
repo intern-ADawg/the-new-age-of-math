@@ -1,0 +1,23 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #e8eef6;
+  border-bottom: 1px solid #b9c9dd;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  gap: 14px;
+  font-weight: 600;
+}
+
+.links a {
+  color: var(--navy);
+}

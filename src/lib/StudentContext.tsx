@@ -9,6 +9,16 @@ import {
   type ReactNode,
 } from "react";
 import { api, setApiTokenGetter } from "./api";
+import { hydrateEventsFromServer } from "./events";
+import { hydrateProgressFromServer } from "./syncProgress";
+
+export type SelfAssessment = {
+  grade_level?: number | null;
+  current_branch?: string | null;
+  interests?: string[];
+  reviewed_by_guide?: boolean;
+  updated_at?: string;
+};
 
 export type Assignment = {
   case_id: string;
@@ -35,6 +45,7 @@ export type StudentState = {
     display_name: string;
     email?: string | null;
     weekly_goal: string;
+    self_assessment?: SelfAssessment | null;
   };
   assignments: Assignment[];
   stats: {
@@ -51,6 +62,7 @@ type Ctx = {
   state: StudentState | null;
   loading: boolean;
   error: string;
+  isGuide: boolean;
   refresh: () => Promise<void>;
   setGoal: (goal: string) => Promise<void>;
 };
@@ -63,6 +75,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<StudentState | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isGuide, setIsGuide] = useState(false);
 
   useEffect(() => {
     setApiTokenGetter(() => getToken());
@@ -71,6 +84,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     if (!isSignedIn || !user) {
       setState(null);
+      setIsGuide(false);
       setLoading(false);
       return;
     }
@@ -90,8 +104,17 @@ export function StudentProvider({ children }: { children: ReactNode }) {
         },
       });
       setState(next);
+      hydrateProgressFromServer(next.assignments);
+      await hydrateEventsFromServer(next.learner.id);
+      try {
+        const who = await api<{ guide?: boolean; dual?: boolean }>("/api/guide/whoami");
+        setIsGuide(!!who.guide || !!who.dual);
+      } catch {
+        setIsGuide(false);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load dashboard");
+      setIsGuide(false);
     } finally {
       setLoading(false);
     }
@@ -111,8 +134,8 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ state, loading, error, refresh, setGoal }),
-    [state, loading, error, refresh, setGoal],
+    () => ({ state, loading, error, isGuide, refresh, setGoal }),
+    [state, loading, error, isGuide, refresh, setGoal],
   );
 
   return <StudentContext.Provider value={value}>{children}</StudentContext.Provider>;

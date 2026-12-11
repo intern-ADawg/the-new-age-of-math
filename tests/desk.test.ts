@@ -7,10 +7,59 @@ import { atcChapterChecks } from "../src/desk/atcChapters.ts";
 import { COACH_SURFACE, coachChapterChecks } from "../src/desk/coachChapters.ts";
 import { atcEngagementGaps, atcFigureGaps, atcFigureText, atcPlaceGaps, atcTwistGaps, atcTwistText } from "../src/components/film/atcFigures.tsx";
 import { atcDataText, atcPresentationGaps, missingAtcFigures } from "../src/data/atcCase.ts";
+import { actonPhotoFilmGaps } from "../src/data/actonFilm.ts";
+import {
+  codebreakerFilmText,
+  codebreakerOverviewFilmGaps,
+  codebreakerPhotoFilmGaps,
+  codebreakerTwistFilmGaps,
+} from "../src/data/codebreakerFilm.ts";
+import { codebreakerPresentationGaps } from "../src/data/codebreakerCase.ts";
 import { coachDataText, missingCoachFigures } from "../src/data/coachCase.ts";
 import { hasDrivingAgeFormat } from "../src/desk/builtFormat.ts";
-import { intakeChecklist } from "../src/desk/intakeChecklist.ts";
+import { actonChapterChecks } from "../src/desk/actonChapters.ts";
+import { CODEBREAKER_SURFACE, codebreakerChapterChecks } from "../src/desk/codebreakerChapters.ts";
+import { COLD_CHAIN_SURFACE, coldChainChapterChecks } from "../src/desk/coldChainChapters.ts";
+import { NAVIGATION_SURFACE, navigationChapterChecks } from "../src/desk/navigationChapters.ts";
+import { CODEBREAKER_STORY } from "../src/data/codebreakerStory.ts";
+import { COLD_CHAIN_STORY, COLD_CHAIN_TWIST } from "../src/data/coldChainStory.ts";
+import { NAVIGATION_STORY, NAVIGATION_TWIST } from "../src/data/navigationStory.ts";
+import {
+  coldChainFilmText,
+  coldChainOverviewFilmGaps,
+  coldChainPhotoFilmGaps,
+  coldChainTwistFilmGaps,
+} from "../src/data/coldChainFilm.ts";
+import {
+  navigationFilmText,
+  navigationOverviewFilmGaps,
+  navigationPhotoFilmGaps,
+  navigationTwistFilmGaps,
+} from "../src/data/navigationFilm.ts";
+import { coldChainPresentationGaps } from "../src/data/coldChainCase.ts";
+import { navigationPresentationGaps } from "../src/data/navigationCase.ts";
+import { CODEBREAKER_STORY, CODEBREAKER_TWIST } from "../src/data/codebreakerStory.ts";
+import { dilemmaContextMetric } from "../src/desk/caseMetrics.ts";
+import { gradeDilemmaContext } from "../src/desk/dilemmaContext.ts";
+import { dilemmaContextBundle } from "../src/desk/dilemmaContextBundles.ts";
+import { isShippedCaseId } from "../server/shippedCases.js";
+import { evaluateCodebreaker, expectedD4, expectedD7 } from "../src/cases/codebreaker/model.ts";
+import { intakeChecklist, intakeGapCount } from "../src/desk/intakeChecklist.ts";
+import { uatWalk } from "../src/desk/uatWalk.ts";
+import { opsGateRows } from "../src/desk/opsGate.ts";
 import { COACH_MOTION } from "../src/desk/storyFilm.ts";
+import {
+  coachFilmText,
+  coachOverviewFilmGaps,
+  coachPhotoFilmGaps,
+  coachTwistFilmGaps,
+} from "../src/data/coachFilm.ts";
+import {
+  caseUsesPhotoFilmBar,
+  photoFilmIntakeStatus,
+  photoFilmGaps,
+  UAT_STORY_FILM_WALK_BAR,
+} from "../src/desk/caseStoryFilm.ts";
 import { gradeChapters } from "../src/desk/chapterRubric.ts";
 import { drivingAgeEvidence } from "../src/desk/drivingAgeChapterEvidence.ts";
 import { DRIVING_AGE_FINDINGS, DRIVING_AGE_RECORDS } from "../src/desk/findings.ts";
@@ -20,11 +69,19 @@ import {
   gradeFormat,
   tabsFromPublishedHtml,
 } from "../src/desk/formatCheck.ts";
-import { blankReview, reviewReady } from "../src/desk/humanReview.ts";
+import { blankReview, principalSignOffAllowed, reviewReady } from "../src/desk/humanReview.ts";
+import { machineIntakeGapCount } from "../src/desk/machineIntake.ts";
+import { SHIPPED_CASES, PORT_IN_PROGRESS } from "../src/lib/shippedCases.ts";
+import { listStoryAudio } from "../server/storyAudio.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { LIBRARY_BATCH } from "../src/desk/libraryBatch.ts";
 import { libraryProof } from "../src/desk/libraryProofs.ts";
 import { splitDesk } from "../src/desk/deskQueue.ts";
+import { mechanicalAtcP7 } from "../src/desk/atcP7.ts";
+import { ATC_DESK_P7, deskP7Run } from "../src/desk/atcP7Record.ts";
 import { ladder, openStep } from "../src/desk/place.ts";
+import { probeTally } from "../src/desk/probeOverlay.ts";
 import { grade, tally } from "../src/desk/rubric.ts";
 import {
   blankDraft,
@@ -343,8 +400,18 @@ describe("where the case is", () => {
     assert.equal(acton.draft.probes?.P1, "PASS");
     assert.equal(openStep(ladder(coach.draft))?.id, "verified");
     assert.equal(hasDrivingAgeFormat("a-coachs-dilemma"), true);
-    assert.equal(hasDrivingAgeFormat("acton-survey"), false);
-    assert.equal(openStep(ladder(acton.draft))?.id, "format");
+    assert.equal(hasDrivingAgeFormat("acton-survey"), true);
+    assert.equal(hasDrivingAgeFormat("codebreaker"), true);
+    const codebreaker = libraryProof("codebreaker");
+    assert.ok(codebreaker);
+    assert.deepEqual(
+      codebreaker.records.map((record) => record.gaps),
+      [3, 1],
+    );
+    assert.equal(codebreaker.draft.check?.marginPct, 11.1);
+    assert.equal(codebreaker.draft.probes?.P7, "PASS");
+    assert.equal(openStep(ladder(acton.draft))?.id, "verified");
+    assert.equal(deskP7Run("acton-survey")?.verdict, "PASS");
     const silent = coachChapterChecks({ clipNames: [], animated: false });
     assert.equal(silent.find((row) => row.id === "story")?.status, "gap");
     assert.match(silent.find((row) => row.id === "story")?.detail ?? "", /Narration is missing/);
@@ -362,6 +429,8 @@ describe("where the case is", () => {
     const coachPage = readFileSync(new URL("../src/pages/case/CoachWork.tsx", import.meta.url), "utf8");
     const dataPage = readFileSync(new URL("../src/pages/case/CoachData.tsx", import.meta.url), "utf8");
     assert.match(coachPage, /Play the twist/);
+    assert.match(coachPage, /Submit this case/);
+    assert.match(coachPage, /\/api\/submit/);
     assert.match(dataPage, /BarChart/);
     assert.equal(COACH_SURFACE.dataTable, true);
     const built = coachChapterChecks({
@@ -397,13 +466,27 @@ describe("where the case is", () => {
     });
     assert.equal(checklist.find((row) => row.id === "narration")?.status, "gap");
     assert.equal(checklist.find((row) => row.id === "presentation")?.status, "not-recorded");
-    assert.equal(checklist.find((row) => row.id === "film")?.status, "not-recorded");
+    assert.equal(photoFilmIntakeStatus("a-coachs-dilemma").status, "pass");
+    assert.deepEqual(photoFilmGaps("a-coachs-dilemma"), []);
+    assert.equal(checklist.find((row) => row.id === "film")?.status, "pass");
     assert.equal(checklist.find((row) => row.id === "uat")?.status, "gap");
-    const scenes = readFileSync(new URL("../src/components/film/scenes.tsx", import.meta.url), "utf8");
+    const coachFigures = readFileSync(new URL("../src/components/film/coachFigures.tsx", import.meta.url), "utf8");
     const css = readFileSync(new URL("../src/components/StoryFilm.module.css", import.meta.url), "utf8");
     for (const name of COACH_MOTION) {
-      assert.match(scenes, new RegExp(name));
+      assert.match(coachFigures, new RegExp(name));
       assert.match(css, new RegExp(name));
+    }
+    assert.deepEqual(coachPhotoFilmGaps(), []);
+    assert.deepEqual(coachOverviewFilmGaps(coachFilmText()), []);
+    assert.deepEqual(coachTwistFilmGaps(coachFilmText()), []);
+    assert.match(
+      readFileSync(new URL("../src/pages/case/CoachWork.tsx", import.meta.url), "utf8"),
+      /film="coach-twist"/,
+    );
+    assert.ok(UAT_STORY_FILM_WALK_BAR.includes("coach-twist"));
+    for (const file of ["film-locker-room.jpg", "film-arena-door.jpg", "kevin-mchale-2012.jpg", "staples-2015-playoffs.jpg"]) {
+      const img = new URL(`../public/images/a-coachs-dilemma/${file}`, import.meta.url);
+      assert.ok(readFileSync(img).length > 800, file);
     }
     for (let index = 0; index < 4; index += 1) {
       const file = new URL(`../public/audio/a-coachs-dilemma/overview-${index}.mp3`, import.meta.url);
@@ -426,7 +509,12 @@ describe("where the case is", () => {
     assert.equal(atc.draft.probes?.P7, null);
     assert.equal(atc.draft.probes?.P5, "PASS_DISCLOSED");
     assert.equal(hasDrivingAgeFormat("air-traffic-controller"), true);
+    assert.equal(deskP7Run("air-traffic-controller")?.verdict, "FAIL");
+    assert.equal(ATC_DESK_P7.namedConcepts.length, 6);
+    assert.equal(mechanicalAtcP7().status, "PASS");
+    assert.deepEqual(probeTally(atc.draft), { recorded: 7, failed: 1, fails: 1 });
     assert.equal(openStep(ladder(atc.draft))?.id, "probes");
+    assert.match(ladder(atc.draft).find((step) => step.id === "probes")?.detail ?? "", /7 of 7 recorded, 1 FAIL/);
     assert.equal(missingAtcFigures(atcDataText()).length, 0);
     assert.deepEqual(atcPresentationGaps(), []);
     assert.deepEqual(missingAtcFigures(atcDataText().replaceAll("1,214", "")), ["1,214"]);
@@ -452,9 +540,25 @@ describe("where the case is", () => {
     assert.equal(atcIntake.find((row) => row.id === "film")?.status, "pass");
     assert.equal(atcTwistGaps(atcTwistText()).length, 0);
     assert.ok(atcTwistGaps(atcTwistText().replace("sfo-airport.jpg", "")).length > 0);
+    const atcOps = opsGateRows({
+      caseId: "air-traffic-controller",
+      studentRoute: true,
+      inCatalog: true,
+      studentSubmit: true,
+    });
+    assert.equal(atcOps.find((row) => row.id === "ops-shipped")?.status, "pass");
+    const coachOps = opsGateRows({
+      caseId: "a-coachs-dilemma",
+      studentRoute: true,
+      inCatalog: true,
+      studentSubmit: true,
+    });
+    assert.equal(coachOps.find((row) => row.id === "ops-shipped")?.status, "pass");
     const atcPage = readFileSync(new URL("../src/pages/case/AtcWork.tsx", import.meta.url), "utf8");
     const atcData = readFileSync(new URL("../src/pages/case/AtcData.tsx", import.meta.url), "utf8");
     assert.match(atcPage, /Play the twist/);
+    assert.match(atcPage, /Submit this case/);
+    assert.match(atcPage, /\/api\/submit/);
     assert.match(atcData, /styles\.table/);
     assert.match(atcData, /<img /);
     assert.match(atcData, /<Term/);
@@ -479,7 +583,15 @@ describe("where the case is", () => {
       const bytes = readFileSync(file);
       assert.ok(bytes.length > 800, `atc twist-${index}.mp3 is ${bytes.length} bytes`);
     }
-    assert.equal(chapterChecks("acton-survey").every((row) => row.status === "not-recorded"), true);
+    assert.equal(actonPhotoFilmGaps().length, 0);
+    for (let index = 0; index < 8; index += 1) {
+      const file = new URL(`../public/audio/acton-survey/overview-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `acton overview-${index}.mp3`);
+    }
+    for (let index = 0; index < 2; index += 1) {
+      const file = new URL(`../public/audio/acton-survey/twist-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `acton twist-${index}.mp3`);
+    }
     assert.equal(chapterChecks("a-coachs-dilemma").some((row) => row.status === "pass"), false);
   });
 
@@ -507,6 +619,309 @@ describe("where the case is", () => {
     assert.equal(blank.every((row) => row.status === "not-recorded"), true);
   });
 
+  it("grades dilemma context for future intake (MB2-11)", () => {
+    const acton = gradeDilemmaContext(dilemmaContextBundle("acton-survey"));
+    assert.equal(acton.status, "pass");
+    assert.equal(acton.gaps.length, 0);
+    const coach = gradeDilemmaContext(dilemmaContextBundle("a-coachs-dilemma"));
+    assert.equal(coach.status, "pass");
+    assert.equal(coach.gaps.length, 0);
+    const codebreakerCtx = gradeDilemmaContext(dilemmaContextBundle("codebreaker"));
+    assert.equal(codebreakerCtx.status, "pass");
+    assert.equal(codebreakerCtx.gaps.length, 0);
+    assert.equal(dilemmaContextMetric("codebreaker").value, "Pass");
+    assert.equal(dilemmaContextMetric("acton-survey").value, "Pass");
+    assert.equal(dilemmaContextMetric("a-coachs-dilemma").value, "Pass");
+    assert.equal(dilemmaContextMetric("air-traffic-controller").status, "not-recorded");
+    const actonDilemma = actonChapterChecks({
+      clipNames: [],
+      animated: false,
+      surface: { dilemmaCards: true },
+    }).find((row) => row.id === "dilemma");
+    assert.equal(actonDilemma?.status, "pass");
+    const broken = actonChapterChecks({
+      clipNames: [],
+      animated: false,
+      surface: { dilemmaCards: false },
+    }).find((row) => row.id === "dilemma");
+    assert.equal(broken?.status, "gap");
+    const coachDilemma = coachChapterChecks({
+      clipNames: [],
+      animated: false,
+      surface: { dilemmaCards: true },
+    }).find((row) => row.id === "dilemma");
+    assert.equal(coachDilemma?.status, "pass");
+    const coachDilemmaThin = coachChapterChecks({
+      clipNames: [],
+      animated: false,
+      surface: { dilemmaCards: false },
+    }).find((row) => row.id === "dilemma");
+    assert.equal(coachDilemmaThin?.status, "gap");
+    const intake = intakeChecklist({
+      caseId: "acton-survey",
+      formatBuilt: true,
+      beats: 8,
+      clipNames: [],
+      animated: true,
+      chapters: [],
+      uat: null,
+    });
+    assert.equal(intake.find((row) => row.id === "dilemmaContext")?.status, "pass");
+    const coachIntake = intakeChecklist({
+      caseId: "a-coachs-dilemma",
+      formatBuilt: true,
+      beats: 4,
+      clipNames: [],
+      animated: true,
+      chapters: [],
+      uat: null,
+    });
+    assert.equal(coachIntake.find((row) => row.id === "dilemmaContext")?.status, "pass");
+    assert.equal(coachIntake.find((row) => row.id === "presentation")?.status, "not-recorded");
+    const atcIntake = intakeChecklist({
+      caseId: "air-traffic-controller",
+      formatBuilt: true,
+      beats: 4,
+      clipNames: [],
+      animated: true,
+      chapters: [],
+      uat: null,
+    });
+    assert.equal(atcIntake.find((row) => row.id === "dilemmaContext")?.status, "not-recorded");
+    assert.equal(CODEBREAKER_STORY.length, 6);
+    assert.equal(CODEBREAKER_TWIST.length, 2);
+    const codebreakerClips = [
+      ...CODEBREAKER_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...CODEBREAKER_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+    const codebreakerChapters = codebreakerChapterChecks({ clipNames: [], animated: false });
+    assert.equal(codebreakerChapters.find((row) => row.id === "dilemma")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "coaching")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "math")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "data")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "notebook")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "warmup")?.status, "pass");
+    assert.equal(codebreakerChapters.find((row) => row.id === "story")?.status, "gap");
+    assert.match(codebreakerChapters.find((row) => row.id === "story")?.detail ?? "", /Narration is missing/);
+    assert.equal(CODEBREAKER_SURFACE.dataTables, true);
+    assert.deepEqual(codebreakerPhotoFilmGaps(), []);
+    const codebreakerReady = codebreakerChapterChecks({ clipNames: codebreakerClips, animated: true });
+    for (const id of ["story", "warmup", "dilemma", "data", "notebook", "twist", "coaching", "math"] as const) {
+      assert.equal(codebreakerReady.find((row) => row.id === id)?.status, "pass", id);
+    }
+    assert.deepEqual(codebreakerPresentationGaps(), []);
+    assert.deepEqual(codebreakerOverviewFilmGaps(codebreakerFilmText()), []);
+    assert.deepEqual(codebreakerTwistFilmGaps(codebreakerFilmText()), []);
+    assert.equal(photoFilmIntakeStatus("codebreaker").status, "pass");
+    const codebreakerIntake = intakeChecklist({
+      caseId: "codebreaker",
+      formatBuilt: true,
+      beats: CODEBREAKER_STORY.length,
+      clipNames: codebreakerClips,
+      animated: true,
+      chapters: codebreakerReady,
+      uat: uatWalk("codebreaker"),
+      presentation: "pass",
+    });
+    assert.equal(codebreakerIntake.find((row) => row.id === "dilemmaContext")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "format")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "narration")?.status, "pass");
+    assert.match(codebreakerIntake.find((row) => row.id === "narration")?.detail ?? "", /6 story beats have an mp3/);
+    assert.equal(codebreakerIntake.find((row) => row.id === "animation")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "presentation")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "film")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "chapters")?.status, "pass");
+    assert.equal(codebreakerIntake.find((row) => row.id === "uat")?.status, "pass");
+    const codebreakerPage = readFileSync(new URL("../src/pages/case/CodebreakerWork.tsx", import.meta.url), "utf8");
+    assert.match(codebreakerPage, /film="codebreaker"/);
+    assert.match(codebreakerPage, /film="codebreaker-twist"/);
+    assert.match(codebreakerPage, /\/api\/submit/);
+    assert.match(codebreakerPage, /Submit to guide/);
+    const cbFigures = readFileSync(new URL("../src/components/film/codebreakerFigures.tsx", import.meta.url), "utf8");
+    for (const name of COACH_MOTION) {
+      assert.match(cbFigures, new RegExp(name));
+    }
+    for (const file of ["park-bench.jpg", "zurich-lake-night.jpg", "berlin-brandenburg-gate.jpg", "enigma-wikimedia.jpg"]) {
+      const img = new URL(`../public/images/codebreaker/${file}`, import.meta.url);
+      assert.ok(readFileSync(img).length > 800, file);
+    }
+    for (let index = 0; index < CODEBREAKER_STORY.length; index += 1) {
+      const file = new URL(`../public/audio/codebreaker/overview-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `codebreaker overview-${index}.mp3`);
+    }
+    for (let index = 0; index < CODEBREAKER_TWIST.length; index += 1) {
+      const file = new URL(`../public/audio/codebreaker/twist-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `codebreaker twist-${index}.mp3`);
+    }
+    const coldCtx = gradeDilemmaContext(dilemmaContextBundle("cold-chain"));
+    assert.equal(coldCtx.status, "pass");
+    const navCtx = gradeDilemmaContext(dilemmaContextBundle("navigation"));
+    assert.equal(navCtx.status, "pass");
+    assert.equal(isShippedCaseId("cold-chain"), false);
+    assert.equal(isShippedCaseId("navigation"), false);
+    const coldProof = libraryProof("cold-chain");
+    const navProof = libraryProof("navigation");
+    assert.ok(coldProof && navProof);
+    assert.equal(coldProof.draft.check?.marginPct, 17.1);
+    assert.equal(navProof.draft.check?.marginPct, 18.15);
+    assert.equal(coldProof.draft.probes?.P7, null);
+    assert.equal(navProof.draft.probes?.P7, null);
+    assert.deepEqual(probeTally(coldProof.draft), { recorded: 6, failed: 0, fails: 0 });
+    assert.equal(openStep(ladder(coldProof.draft))?.id, "probes");
+    assert.equal(openStep(ladder(coldProof.draft))?.label, "Tier 2 probes");
+    assert.equal(openStep(ladder(navProof.draft))?.id, "probes");
+    assert.deepEqual(coldChainPhotoFilmGaps(), []);
+    assert.deepEqual(navigationPhotoFilmGaps(), []);
+    assert.equal(COLD_CHAIN_SURFACE.dataTables, true);
+    assert.equal(NAVIGATION_SURFACE.dataTables, true);
+
+    const coldClips = [
+      ...COLD_CHAIN_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...COLD_CHAIN_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+    const coldChapters = coldChainChapterChecks({ clipNames: [], animated: false });
+    assert.equal(coldChapters.find((row) => row.id === "story")?.status, "gap");
+    const coldReady = coldChainChapterChecks({ clipNames: coldClips, animated: true });
+    for (const id of ["story", "warmup", "dilemma", "data", "notebook", "twist", "coaching", "math"] as const) {
+      assert.equal(coldReady.find((row) => row.id === id)?.status, "pass", `cold-chain ${id}`);
+    }
+    assert.deepEqual(coldChainPresentationGaps(), []);
+    assert.deepEqual(coldChainOverviewFilmGaps(coldChainFilmText()), []);
+    assert.deepEqual(coldChainTwistFilmGaps(coldChainFilmText()), []);
+    assert.equal(photoFilmIntakeStatus("cold-chain").status, "pass");
+    const coldIntakeBefore = intakeChecklist({
+      caseId: "cold-chain",
+      formatBuilt: true,
+      beats: 1,
+      clipNames: [],
+      animated: false,
+      chapters: coldChapters,
+      uat: null,
+      presentation: "gap",
+    });
+    assert.equal(intakeGapCount(coldIntakeBefore), 5);
+    const coldIntake = intakeChecklist({
+      caseId: "cold-chain",
+      formatBuilt: true,
+      beats: COLD_CHAIN_STORY.length,
+      clipNames: coldClips,
+      animated: true,
+      chapters: coldReady,
+      uat: uatWalk("cold-chain"),
+      presentation: "pass",
+    });
+    assert.equal(intakeGapCount(coldIntake), 0);
+    assert.equal(coldIntake.find((row) => row.id === "narration")?.status, "pass");
+    assert.equal(coldIntake.find((row) => row.id === "chapters")?.status, "pass");
+    const coldPage = readFileSync(new URL("../src/pages/case/ColdChainWork.tsx", import.meta.url), "utf8");
+    assert.match(coldPage, /film="cold-chain"/);
+    assert.match(coldPage, /clip="overview"/);
+    assert.match(coldPage, /film="cold-chain-twist"/);
+    assert.match(coldPage, /clip="twist"/);
+    assert.match(coldPage, /\/api\/submit/);
+    assert.match(coldPage, /Submit to guide/);
+    const ccFigures = readFileSync(new URL("../src/components/film/coldChainFigures.tsx", import.meta.url), "utf8");
+    for (const name of COACH_MOTION) {
+      assert.match(ccFigures, new RegExp(name));
+    }
+    for (const file of [
+      "generator-diesel.jpg",
+      "vaccine-fridge.jpg",
+      "rainy-mud-road.jpg",
+      "cold-box-carriers.jpg",
+      "truck-dirt-road.jpg",
+      "truck-yard-lorries.jpg",
+      "flooded-bridge.jpg",
+      "measles-ethiopia.jpg",
+      "temperature-logger.jpg",
+      "boda-boda-move.jpg",
+    ]) {
+      const img = new URL(`../public/images/cold-chain/${file}`, import.meta.url);
+      assert.ok(readFileSync(img).length > 800, file);
+    }
+    const ccFilmTs = readFileSync(new URL("../src/data/coldChainFilm.ts", import.meta.url), "utf8");
+    assert.match(ccFilmTs, /COLD_CHAIN_BEAT_PHOTO_SRCS/);
+    assert.match(ccFilmTs, /beatPhotoFilmReuseGaps/);
+    for (let index = 0; index < COLD_CHAIN_STORY.length; index += 1) {
+      const file = new URL(`../public/audio/cold-chain/overview-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `cold-chain overview-${index}.mp3`);
+    }
+    for (let index = 0; index < COLD_CHAIN_TWIST.length; index += 1) {
+      const file = new URL(`../public/audio/cold-chain/twist-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `cold-chain twist-${index}.mp3`);
+    }
+
+    const navClips = [
+      ...NAVIGATION_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...NAVIGATION_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+    const navChapters = navigationChapterChecks({ clipNames: [], animated: false });
+    assert.equal(navChapters.find((row) => row.id === "story")?.status, "gap");
+    const navReady = navigationChapterChecks({ clipNames: navClips, animated: true });
+    for (const id of ["story", "warmup", "dilemma", "data", "notebook", "twist", "coaching", "math"] as const) {
+      assert.equal(navReady.find((row) => row.id === id)?.status, "pass", `navigation ${id}`);
+    }
+    assert.deepEqual(navigationPresentationGaps(), []);
+    assert.deepEqual(navigationOverviewFilmGaps(navigationFilmText()), []);
+    assert.deepEqual(navigationTwistFilmGaps(navigationFilmText()), []);
+    assert.equal(photoFilmIntakeStatus("navigation").status, "pass");
+    assert.equal(caseUsesPhotoFilmBar("cold-chain"), true);
+    assert.equal(caseUsesPhotoFilmBar("navigation"), true);
+    const navIntakeBefore = intakeChecklist({
+      caseId: "navigation",
+      formatBuilt: true,
+      beats: 1,
+      clipNames: [],
+      animated: false,
+      chapters: navChapters,
+      uat: null,
+      presentation: "gap",
+    });
+    assert.equal(intakeGapCount(navIntakeBefore), 5);
+    const navIntake = intakeChecklist({
+      caseId: "navigation",
+      formatBuilt: true,
+      beats: NAVIGATION_STORY.length,
+      clipNames: navClips,
+      animated: true,
+      chapters: navReady,
+      uat: uatWalk("navigation"),
+      presentation: "pass",
+    });
+    assert.equal(intakeGapCount(navIntake), 0);
+    assert.equal(navIntake.find((row) => row.id === "narration")?.status, "pass");
+    const navPage = readFileSync(new URL("../src/pages/case/NavigationWork.tsx", import.meta.url), "utf8");
+    assert.match(navPage, /film="navigation"/);
+    assert.match(navPage, /film="navigation-twist"/);
+    assert.match(navPage, /\/api\/submit/);
+    assert.match(navPage, /Submit to guide/);
+    for (const file of [
+      "taxi-curb-hail.jpg",
+      "hospital-labor.jpg",
+      "taxi-veteran-driver.jpg",
+      "taxi-back-seat.jpg",
+      "sunday-empty-street.jpg",
+      "speed-limit-road.jpg",
+      "route-nine-closed.jpg",
+      "twist-detour-clock.jpg",
+      "modus-route-map.jpg",
+    ]) {
+      const img = new URL(`../public/images/navigation/${file}`, import.meta.url);
+      assert.ok(readFileSync(img).length > 800, file);
+    }
+    const navFilmTs = readFileSync(new URL("../src/data/navigationFilm.ts", import.meta.url), "utf8");
+    assert.match(navFilmTs, /NAVIGATION_BEAT_PHOTO_SRCS/);
+    assert.match(navFilmTs, /beatPhotoFilmReuseGaps/);
+    for (let index = 0; index < NAVIGATION_STORY.length; index += 1) {
+      const file = new URL(`../public/audio/navigation/overview-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `navigation overview-${index}.mp3`);
+    }
+    for (let index = 0; index < NAVIGATION_TWIST.length; index += 1) {
+      const file = new URL(`../public/audio/navigation/twist-${index}.mp3`, import.meta.url);
+      assert.ok(readFileSync(file).length > 800, `navigation twist-${index}.mp3`);
+    }
+  });
+
   it("puts an unsigned case in waiting and a yes in signed off", () => {
     const cases = [
       { id: "driving-age", title: "Driving Age", openLabel: "Verified" },
@@ -520,7 +935,34 @@ describe("where the case is", () => {
   });
 });
 
+describe("codebreaker model", () => {
+  it("matches corpus derived totals", () => {
+    const ev = evaluateCodebreaker();
+    assert.equal(expectedD4().totalA, 120);
+    assert.equal(expectedD4().totalB, 50);
+    assert.equal(expectedD7().marginPct, 11.1);
+    assert.ok(ev.probZeroB > ev.probZeroA);
+  });
+});
+
+describe("machine intake gate (MB2-14, D-056)", () => {
+  it("is green for shipped cases and ports in progress when audio on disk", () => {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    for (const row of [...SHIPPED_CASES, ...PORT_IN_PROGRESS]) {
+      const clips = listStoryAudio(repoRoot, row.id);
+      const gaps = machineIntakeGapCount(row.id, clips);
+      assert.equal(gaps, 0, `${row.id} should have machine intake green before principal sign-off`);
+      assert.equal(principalSignOffAllowed(gaps), true, row.id);
+    }
+  });
+});
+
 describe("human review", () => {
+  it("blocks principal sign-off when machine intake has gaps", () => {
+    assert.equal(principalSignOffAllowed(null), false);
+    assert.equal(principalSignOffAllowed(3), false);
+    assert.equal(principalSignOffAllowed(0), true);
+  });
   it("does not treat an unset sign-off as reviewed", () => {
     const review = blankReview("driving-age");
     review.questions = "What about the warm-up?";

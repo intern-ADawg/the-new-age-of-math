@@ -1,5 +1,10 @@
+import { useUser } from "@clerk/react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import { api } from "../../lib/api";
+import { logEvent as writeEvent } from "../../lib/events";
+import { markOpened, markSubmitted, getProgress } from "../../lib/storage";
+import { syncProgress } from "../../lib/syncProgress";
 import { evaluateAtc, nearAtc } from "../../cases/air-traffic-controller/model";
 import { BarChart } from "../../components/Charts";
 import { CaseWarmup } from "../../components/CaseWarmup";
@@ -23,13 +28,85 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 export function AtcWork({ review = false }: { review?: boolean }) {
+  const { user, isLoaded } = useUser();
+  const learnerName =
+    user?.fullName ||
+    [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
+    user?.primaryEmailAddress?.emailAddress ||
+    "Hero";
+  const progress = review ? { receiptId: null } : getProgress("air-traffic-controller");
   const [tab, setTab] = useState<TabId>("overview");
   const [pick, setPick] = useState<"A" | "B" | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [twistOpen, setTwistOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
   const model = evaluateAtc();
   const step = ATC_CASE_STEPS[tab];
+
+  if (!review) {
+    if (!isLoaded) return null;
+    if (!user) return <Navigate to="/sign-in" replace />;
+  }
+
+  function logEvent(event: Parameters<typeof writeEvent>[0]) {
+    if (!review) writeEvent(event);
+  }
+
+  function go(id: TabId) {
+    setTab(id);
+    if (review) return;
+    markOpened("air-traffic-controller");
+    logEvent({ learner: learnerName, caseId: "air-traffic-controller", type: "case_opened", payload: { tab: id } });
+    if (id === "dilemma" || id === "data" || id === "notebook") {
+      void syncProgress("air-traffic-controller", { read: true });
+    }
+    if (id === "notebook") void syncProgress("air-traffic-controller", { notebook: true });
+    if (id === "overview") void syncProgress("air-traffic-controller", { story: true });
+    if (id === "warmup") void syncProgress("air-traffic-controller", { skill: true });
+  }
+
+  async function submitWork() {
+    setErr("");
+    if (review) {
+      setErr("This review does not submit student work.");
+      return;
+    }
+    if (!pick) {
+      setErr("Pick return or divert on the Dilemma tab before submitting.");
+      setTab("dilemma");
+      return;
+    }
+    setBusy(true);
+    try {
+      const work = { pick, fields, marks, twistRevealed: twistOpen };
+      const data = await api<{ id: string }>("/api/submit", {
+        method: "POST",
+        json: { case_id: "air-traffic-controller", pick, work },
+      });
+      markSubmitted("air-traffic-controller", data.id);
+      void syncProgress("air-traffic-controller", { submitted: true, decision: true, pick });
+      logEvent({
+        learner: learnerName,
+        caseId: "air-traffic-controller",
+        type: "submit",
+        payload: { id: data.id, pick },
+      });
+      logEvent({
+        learner: learnerName,
+        caseId: "air-traffic-controller",
+        type: "reflect",
+        payload: { via: "submit_tab" },
+      });
+      setReceipt(data.id);
+    } catch (ex) {
+      setErr(ex instanceof Error ? ex.message : "Submit failed");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function setField(id: string, value: string) {
     setFields((current) => ({ ...current, [id]: value }));
@@ -48,7 +125,7 @@ export function AtcWork({ review = false }: { review?: boolean }) {
       <CoachDrawer
         caseId="air-traffic-controller"
         caseTitle="Air Traffic Controller"
-        learnerName="Review"
+        learnerName={review ? "Review" : learnerName}
         quiet={review}
         step={{ title: step.title, goal: step.goal, inputs: { chapter: tab, pick } }}
       />
@@ -67,7 +144,7 @@ export function AtcWork({ review = false }: { review?: boolean }) {
               key={item.id}
               type="button"
               className={tab === item.id ? styles.tabActive : undefined}
-              onClick={() => setTab(item.id)}
+              onClick={() => go(item.id)}
             >
               {item.label}
             </button>
@@ -91,7 +168,12 @@ export function AtcWork({ review = false }: { review?: boolean }) {
       )}
 
       {tab === "warmup" && (
-        <CaseWarmup caseId="air-traffic-controller" learnerName="Review" quiet={review} onDone={() => setTab("dilemma")} />
+        <CaseWarmup
+          caseId="air-traffic-controller"
+          learnerName={review ? "Review" : learnerName}
+          quiet={review}
+          onDone={() => go("dilemma")}
+        />
       )}
 
       {tab === "dilemma" && (
@@ -288,13 +370,19 @@ export function AtcWork({ review = false }: { review?: boolean }) {
           <p className={styles.lede}>
             {review
               ? "This review does not submit student work."
-              : "Submission for this case is not open yet. The pick and the notebook stay on this page."}
+              : receipt
+                ? `Submitted. Receipt #${receipt}. Your guide will confirm the outcome.`
+                : "Submit your pick and notebook work. Provisional feedback stays guide-only until calibration (PRD R3)."}
           </p>
-          <p>The published case also asks for a researched how-to link, a pitch that uses that source, and the D1–D5 work above.</p>
-          {!review && (
-            <p>
-              <Link to="/desk">Back to the case desk</Link>
-            </p>
+          {!review && !receipt && (
+            <>
+              {err ? (
+                <p style={{ color: "var(--bad)", fontWeight: 700, marginTop: 12 }}>{err}</p>
+              ) : null}
+              <button type="button" className={styles.btnGold} disabled={busy} onClick={() => void submitWork()}>
+                {busy ? "Submitting…" : "Submit this case"}
+              </button>
+            </>
           )}
         </section>
       )}

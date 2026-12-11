@@ -3,14 +3,14 @@ import { glossaryEntry, type GlossaryEntry } from "../data/glossary";
 import styles from "./Term.module.css";
 
 type Props = {
-  id: string;
+  id?: string;
   children?: ReactNode;
   entry?: GlossaryEntry;
 };
 
 /** Hover or keyboard-focus shows the case definition. The link opens the published source. */
 export function Term({ id, children, entry }: Props) {
-  const found = entry ?? glossaryEntry(id);
+  const found = entry ?? (id ? glossaryEntry(id) : undefined);
   if (!found) return <>{children ?? id}</>;
   return (
     <a className={styles.term} href={found.href} target="_blank" rel="noopener noreferrer">

@@ -6,6 +6,7 @@ import path from "node:path";
 const DEFAULT_CASES = "/Users/manan/Documents/Claude/Projects/Math Builder/cases";
 
 export function readCasePage(root, id) {
+  if (!root) return null;
   if (typeof id !== "string" || !/^[a-z0-9-]{1,80}$/.test(id)) {
     throw new Error("Case id is not allowed");
   }
@@ -21,5 +22,7 @@ export function readCasePage(root, id) {
 }
 
 export function caseLibraryRoot() {
-  return process.env.MATH_BUILDER_CASES || DEFAULT_CASES;
+  if (process.env.MATH_BUILDER_CASES) return process.env.MATH_BUILDER_CASES;
+  if (process.env.VERCEL) return null;
+  return DEFAULT_CASES;
 }

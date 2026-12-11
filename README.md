@@ -1,39 +1,78 @@
-# Math Builder (React)
+# Math Builder 2.0
 
-Learner-first React app: brand landing, name-only entry (no passwords), a polished student desk, Driving Age case studio, Coach chat, and PDF submit.
+Learner surface and guide room for Acton Heroes Discovery Studio: Clerk auth, Neon learner records, seven-step case player, Case Desk intake, curriculum suggestions, and Coach.AI.
 
 ## Quick start
 
 ```bash
-cd math-builder-web
 npm install
+cp .env.example .env
+# Fill Clerk, DATABASE_URL, OPENROUTER_API_KEY; optional MATH_BUILDER_READMODEL / MATH_BUILDER_CASES
 npm run dev
 ```
 
-- App: [http://127.0.0.1:5173](http://127.0.0.1:5173)
-- API: [http://127.0.0.1:5174](http://127.0.0.1:5174) (proxied via Vite as `/api/*`)
+- App + API: **http://127.0.0.1:5173** (single process; `/api/*` on the same origin)
 
-Ask Coach calls OpenRouter. Copy `.env.example` to `.env` (gitignored), set `OPENROUTER_API_KEY` from https://openrouter.ai/keys, then restart `npm run dev`. Open a case and use Ask Coach. A reply from the model means the key worked. If the key is missing, the chat tells you to create one.
+## Routes
 
-## What’s included (aligned to PRD R4 / R5 / R9 / R12 / R14)
+| Route | Role |
+|-------|------|
+| `/home`, `/catalog`, `/profile` | Hero desk |
+| `/case/*` | Shipped cases (Driving Age, ATC, Coach, Acton Survey) |
+| `/desk` | Case intake / QA (authors) |
+| `/guide` | Guide exception queue, submissions, curriculum shortlist |
 
-| Route | Purpose |
-|---|---|
-| `/` | Brand landing — vision: real-world math as a Hero |
-| `/enter` | Name only — no passcode |
-| `/home` | Hero desk: primary next step, weekly goal, careers, journey spine |
-| `/warmup/driving-age` | Skippable readiness check (scatter / slope / fit) |
-| `/catalog` | Case list (Driving Age seeded) |
-| `/profile` | Fields, points, still-wondering, weekly goal |
-| `/case/driving-age` | Case studio: open → five-part pitch → submit → reflect |
-| Interactive HTML | `/cases/driving-age/published/Driving Age - Interactive.html` |
+## Guide access
 
-See `PRD.html` for the full R1–R14 product contract.
+Set `GUIDE_USER_IDS` in `.env` to your Clerk user id(s), or set Clerk `publicMetadata.role` to `guide`.
 
-Progress and name live in `localStorage`. Submissions land in `submissions/<case>/<receipt>/`.
+## Corpus (curriculum + suggest)
+
+Read-only JSON from the Math Builder repo:
+
+```bash
+# .env
+MATH_BUILDER_CASES=/path/to/Math Builder/cases
+MATH_BUILDER_READMODEL=/path/to/Math Builder/readmodel
+```
+
+On Vercel, set the same variables for preview/production or suggest/guide curriculum panels will be empty.
+
+Alternatively, bundle readmodel in-repo (cloud deploy):
+
+```bash
+npm run sync:readmodel   # copies from MATH_BUILDER_READMODEL or local Math Builder checkout
+git add content/readmodel/*.json && git commit -m "chore: refresh readmodel snapshot"
+```
+
+Vercel then serves curriculum/suggest without a Mac path. See [decisions/CLOUD_DEPLOY_PLAN.md](decisions/CLOUD_DEPLOY_PLAN.md).
+
+### Deploy to Vercel (checklist)
+
+| Variable | Required |
+|----------|----------|
+| `DATABASE_URL` | Yes |
+| `CLERK_SECRET_KEY`, `VITE_CLERK_PUBLISHABLE_KEY` | Yes |
+| `OPENROUTER_API_KEY` | Yes (Coach) |
+| `APP_URL` | Yes (production site URL) |
+| Bundled `content/readmodel/` **or** `MATH_BUILDER_READMODEL` | Yes for guide curriculum / suggest |
+| `MATH_BUILDER_CASES` | No if Hero routes use React ports only |
+
+After deploy: `GET /api/health` should show `db: ok`, `corpus: ok`, `readmodel_source: bundled` (or `env`).
+
+## R5 consent
+
+Heroes must save parent/guardian consent on **Profile** before Coach.AI calls succeed. For local dev only: `CONSENT_OPTIONAL=1`.
+
+## Tests
+
+```bash
+npm run test:desk
+npm run test:e2e   # installs Playwright browsers on first run: npx playwright install
+```
 
 ## Stack
 
-Vite · React · TypeScript · React Router · Motion · Express (submit + coach)
+Vite · React · TypeScript · Express · Neon · Clerk · OpenRouter
 
-The Python authoring pipeline in `Math Case Study/math-builder` is unchanged — this app is the new learner surface.
+The Math Builder case library is read-only from this app (D-015).

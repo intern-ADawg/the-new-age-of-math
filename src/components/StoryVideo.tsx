@@ -7,13 +7,35 @@ type Props = {
   seed: string;
   label?: string;
   playLabel?: string;
-  film?: "overview" | "twist" | "coach" | "atc" | "atc-twist";
+  film?:
+    | "overview"
+    | "twist"
+    | "coach"
+    | "coach-twist"
+    | "atc"
+    | "atc-twist"
+    | "acton"
+    | "acton-twist"
+    | "codebreaker"
+    | "codebreaker-twist"
+    | "cold-chain"
+    | "cold-chain-twist"
+    | "navigation"
+    | "navigation-twist";
   /** File prefix inside audioBase. Defaults to the film name. */
   clip?: string;
   /** Null plays the illustrated scenes with no audio track. */
   audioBase?: string | null;
   onWatched?: () => void;
 };
+
+/** Photo-film cases use a case slug as `film` but mp3s are named overview-0 / twist-0. */
+function narrationClipName(film: string, seed: string, clip?: string): string {
+  if (clip) return clip;
+  if (film === "overview" || film === "twist") return film;
+  if (seed.includes("twist") || film.endsWith("-twist")) return "twist";
+  return "overview";
+}
 
 export function StoryVideo({
   paragraphs,
@@ -26,7 +48,7 @@ export function StoryVideo({
   onWatched,
 }: Props) {
   const film = filmProp ?? (seed.includes("twist") ? "twist" : "overview");
-  const clipName = clip ?? film;
+  const clipName = narrationClipName(film, seed, clip);
   const audioRoot = audioBase === undefined ? "/audio/driving-age" : audioBase;
   const audioRef = useRef<HTMLAudioElement>(null);
   const [index, setIndex] = useState(0);
@@ -80,7 +102,10 @@ export function StoryVideo({
       audio.pause();
       return;
     }
-    void audio.play().catch(() => setNarration(false));
+    void audio.play().catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setNarration(false);
+    });
   }, [playing, index, clipName, narration, audioRoot, speed]);
 
   function finishOrAdvance() {
@@ -106,7 +131,10 @@ export function StoryVideo({
       audio.dataset.clip = next;
       setFraction(0);
     }
-    void audio.play().catch(() => setNarration(false));
+    void audio.play().catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setNarration(false);
+    });
   }
 
   function play() {

@@ -1,0 +1,15 @@
+{
+  "clusters": [],
+  "domains": [
+    {
+      "id": "sports-analytics",
+      "name": "Sports Analytics",
+      "cluster": "Fixtures"
+    },
+    {
+      "id": "kitchen-science",
+      "name": "Kitchen Science",
+      "cluster": "Fixtures"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
+import { useUser } from "@clerk/react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import { api } from "../../lib/api";
+import { logEvent as writeEvent } from "../../lib/events";
+import { getProgress, markOpened, markSubmitted } from "../../lib/storage";
+import { syncProgress } from "../../lib/syncProgress";
 import { evaluateCoach, nearCoach } from "../../cases/a-coachs-dilemma/model";
 import { BarChart } from "../../components/Charts";
 import { CaseWarmup } from "../../components/CaseWarmup";
@@ -8,6 +13,18 @@ import { StoryVideo } from "../../components/StoryVideo";
 import { Term } from "../../components/Term";
 import termStyles from "../../components/Term.module.css";
 import { COACH_CASE_STEPS } from "../../data/coachCoach";
+import {
+  COACH_APPENDIX_BOUNDARY,
+  COACH_DECISION_QUESTION,
+  COACH_DESIGN_QUESTION,
+  COACH_NOT_DECIDING,
+  COACH_OPTION_A_INSIGHT,
+  COACH_OPTION_B_INSIGHT,
+  COACH_ROLE_CONTEXT,
+  COACH_STAKES_MATH,
+  COACH_TIMELINE_CONTEXT,
+  COACH_WHY_MATH_MATTERS,
+} from "../../data/coachDilemma";
 import type { GlossaryEntry } from "../../data/glossary";
 import { COACH_STORY, COACH_TWIST } from "../../data/coachStory";
 import { CoachData } from "./CoachData";
@@ -77,13 +94,85 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 export function CoachWork({ review = false }: { review?: boolean }) {
+  const { user, isLoaded } = useUser();
+  const learnerName =
+    user?.fullName ||
+    [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
+    user?.primaryEmailAddress?.emailAddress ||
+    "Hero";
+  const progress = review ? { receiptId: null } : getProgress("a-coachs-dilemma");
   const [tab, setTab] = useState<TabId>("overview");
   const [pick, setPick] = useState<"A" | "B" | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [twistOpen, setTwistOpen] = useState(false);
   const [evidenceAnchor, setEvidenceAnchor] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
   const model = evaluateCoach();
+
+  if (!review) {
+    if (!isLoaded) return null;
+    if (!user) return <Navigate to="/sign-in" replace />;
+  }
+
+  function logEvent(event: Parameters<typeof writeEvent>[0]) {
+    if (!review) writeEvent(event);
+  }
+
+  function go(id: TabId) {
+    setTab(id);
+    if (review) return;
+    markOpened("a-coachs-dilemma");
+    logEvent({ learner: learnerName, caseId: "a-coachs-dilemma", type: "case_opened", payload: { tab: id } });
+    if (id === "dilemma" || id === "data" || id === "notebook") {
+      void syncProgress("a-coachs-dilemma", { read: true });
+    }
+    if (id === "notebook") void syncProgress("a-coachs-dilemma", { notebook: true });
+    if (id === "overview") void syncProgress("a-coachs-dilemma", { story: true });
+    if (id === "warmup") void syncProgress("a-coachs-dilemma", { skill: true });
+  }
+
+  async function submitWork() {
+    setErr("");
+    if (review) {
+      setErr("This review does not submit student work.");
+      return;
+    }
+    if (!pick) {
+      setErr("Pick hack-a-Jordan or play it straight on the Dilemma tab before submitting.");
+      go("dilemma");
+      return;
+    }
+    setBusy(true);
+    try {
+      const work = { pick, fields, marks, twistRevealed: twistOpen };
+      const data = await api<{ id: string }>("/api/submit", {
+        method: "POST",
+        json: { case_id: "a-coachs-dilemma", pick, work },
+      });
+      markSubmitted("a-coachs-dilemma", data.id);
+      void syncProgress("a-coachs-dilemma", { submitted: true, decision: true, pick });
+      logEvent({
+        learner: learnerName,
+        caseId: "a-coachs-dilemma",
+        type: "submit",
+        payload: { id: data.id, pick },
+      });
+      logEvent({
+        learner: learnerName,
+        caseId: "a-coachs-dilemma",
+        type: "reflect",
+        payload: { via: "submit_tab" },
+      });
+      setReceipt(data.id);
+    } catch (ex) {
+      setErr(ex instanceof Error ? ex.message : "Submit failed");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (tab !== "data" || !evidenceAnchor) return;
@@ -133,7 +222,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
       <CoachDrawer
         caseId="a-coachs-dilemma"
         caseTitle="A Coach's Dilemma"
-        learnerName="Review"
+        learnerName={review ? "Review" : learnerName}
         quiet={review}
         step={{ title: step.title, goal: step.goal, inputs: { chapter: tab, pick } }}
       />
@@ -157,7 +246,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
               key={item.id}
               type="button"
               className={tab === item.id ? styles.tabActive : undefined}
-              onClick={() => setTab(item.id)}
+              onClick={() => go(item.id)}
             >
               {item.label}
             </button>
@@ -169,7 +258,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>The story</h2>
           <p className={styles.lede}>
-            Play the story. The voice is the locker room, and the scenes move with it.
+            Play the story. The narration is the locker room; each beat pairs photographs, illustrations, and motion.
           </p>
           <StoryVideo
             seed="a-coachs-dilemma"
@@ -186,19 +275,46 @@ export function CoachWork({ review = false }: { review?: boolean }) {
       {tab === "warmup" && (
         <section className={styles.section}>
           <h2>Skill warm-up</h2>
-          <CaseWarmup caseId="a-coachs-dilemma" learnerName="Review" quiet={review} onDone={() => setTab("dilemma")} />
+          <CaseWarmup
+            caseId="a-coachs-dilemma"
+            learnerName={review ? "Review" : learnerName}
+            quiet={review}
+            onDone={() => go("dilemma")}
+          />
         </section>
       )}
 
       {tab === "dilemma" && (
         <section className={styles.section}>
           <h2>The dilemma</h2>
-          <p className={styles.lede}>You are Priya Shah. Neither card says which memo is the better one.</p>
+          <div className={styles.card}>
+            <h3 style={{ margin: "0 0 10px", fontSize: "1.05rem" }}>Locker-room context</h3>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COACH_ROLE_CONTEXT}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COACH_TIMELINE_CONTEXT}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{COACH_APPENDIX_BOUNDARY}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{COACH_NOT_DECIDING}</p>
+            <h3 style={{ margin: "16px 0 8px", fontSize: "1.05rem" }}>McHale&apos;s decision</h3>
+            <p className={styles.lede} style={{ marginBottom: 10 }}>
+              {COACH_DECISION_QUESTION}
+            </p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{COACH_DESIGN_QUESTION}</p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}>{COACH_STAKES_MATH}</p>
+          </div>
+          <h3>Why the notebook depends on the insight you need</h3>
+          <ul className={styles.implications}>
+            {COACH_WHY_MATH_MATTERS.map((line) => (
+              <li key={line.slice(0, 40)}>{line}</li>
+            ))}
+          </ul>
+          <p className={styles.lede}>
+            Pick hack-a-Jordan or play it straight for your submit record. Neither card says which memo is the better one.
+          </p>
           <div className={styles.grid2}>
             <article className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}>
               <button type="button" className={styles.choose} onClick={() => setPick("A")}>
                 <h4>A — Hack-a-Jordan</h4>
-                <p>
+                <p>{COACH_OPTION_A_INSIGHT}</p>
+                <p style={{ marginTop: 8, fontSize: "0.88rem" }}>
                   Instruct Houston’s centers to foul DeAndre Jordan away from the ball, all game, and send him to the line for two free throws instead of letting the Clippers run a possession.
                 </p>
               </button>
@@ -233,7 +349,8 @@ export function CoachWork({ review = false }: { review?: boolean }) {
             <article className={`${styles.option} ${pick === "B" ? styles.picked : ""}`}>
               <button type="button" className={styles.choose} onClick={() => setPick("B")}>
                 <h4>B — Play It Straight</h4>
-                <p>
+                <p>{COACH_OPTION_B_INSIGHT}</p>
+                <p style={{ marginTop: 8, fontSize: "0.88rem" }}>
                   Defend every Clippers possession, contest every shot, and never foul on purpose. Let Houston’s rim protection play as ordinary defense.
                 </p>
               </button>
@@ -386,7 +503,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
           ) : (
             <StoryVideo
               seed="a-coachs-dilemma-twist"
-              film="coach"
+              film="coach-twist"
               clip="twist"
               audioBase="/audio/a-coachs-dilemma"
               paragraphs={COACH_TWIST}
@@ -403,8 +520,20 @@ export function CoachWork({ review = false }: { review?: boolean }) {
           <p className={styles.lede}>
             {review
               ? "This review does not submit student work."
-              : "Submission for this case is not open yet. The pick and the notebook stay on this page."}
+              : receipt
+                ? `Submitted. Receipt #${receipt}. Your guide will confirm the outcome.`
+                : "Submit your pick and notebook work. Provisional feedback stays guide-only until calibration (PRD R3)."}
           </p>
+          {!review && !receipt && (
+            <>
+              {err ? (
+                <p style={{ color: "var(--bad)", fontWeight: 700, marginTop: 12 }}>{err}</p>
+              ) : null}
+              <button type="button" className={styles.btnGold} disabled={busy} onClick={() => void submitWork()}>
+                {busy ? "Submitting…" : "Submit this case"}
+              </button>
+            </>
+          )}
         </section>
       )}
     </div>

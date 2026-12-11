@@ -2,28 +2,35 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DRIVING_AGE_FINDINGS, DRIVING_AGE_RECORDS } from "../../desk/findings";
 import { libraryProof, type CheckRecord } from "../../desk/libraryProofs";
+import { deskP7Run } from "../../desk/atcP7Record";
 import { openStep, ladder } from "../../desk/place";
+import { probeTally } from "../../desk/probeOverlay";
 import { checkState, type DeskDraft } from "../../desk/rules";
+import { deskMetricsForCase } from "../../desk/caseMetrics";
 import { FormatAndChapters } from "./FormatAndChapters";
+import { useMachineIntake } from "../../desk/useMachineIntake";
 import { HumanReviewForm } from "./HumanReview";
 import styles from "./CaseDesk.module.css";
 
-const PROBE_KEYS = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"] as const;
-
 export function ReviewColumn({ draft }: { draft: DeskDraft }) {
   const navigate = useNavigate();
+  const { gapCount: machineIntakeGaps } = useMachineIntake(draft.id);
   const [openId, setOpenId] = useState<string | null>(null);
   const [openMetric, setOpenMetric] = useState<string | null>(null);
   const state = checkState(draft);
   const check = state === "stored" ? draft.check : null;
   const probes = draft.probes;
-  const recorded = probes ? PROBE_KEYS.filter((key) => probes[key] === "PASS" || probes[key] === "PASS_DISCLOSED" || probes[key] === "FAIL").length : 0;
-  const fails = probes ? PROBE_KEYS.filter((key) => probes[key] === "FAIL").length : 0;
+  const probeCounts = probes ? probeTally(draft) : { recorded: 0, fails: 0 };
+  const recorded = probeCounts.recorded;
+  const fails = probeCounts.fails;
+  const deskP7 = deskP7Run(draft.id);
   const steps = ladder(draft);
   const open = openStep(steps);
   const findings = draft.id === "driving-age" ? DRIVING_AGE_FINDINGS : [];
   const records: CheckRecord[] =
     draft.id === "driving-age" ? DRIVING_AGE_RECORDS : (libraryProof(draft.id)?.records ?? []);
+  const deskMetrics = deskMetricsForCase(draft.id);
+
   const definitions: Record<string, { title: string; body: string }> = check
     ? {
         blockers: {
@@ -55,8 +62,11 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
             .map((record) => recordLine(record))
             .join(" ")} This desk does not pick one official count.`,
         },
+        ...Object.fromEntries(
+          deskMetrics.map((m) => [m.id, { title: m.title, body: m.body }]),
+        ),
       }
-    : {};
+    : Object.fromEntries(deskMetrics.map((m) => [m.id, { title: m.title, body: m.body }]));
 
   function toggleMetric(id: string) {
     setOpenMetric((current) => (current === id ? null : id));
@@ -87,7 +97,10 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
       <h2>Case metrics</h2>
       {draft.id === "air-traffic-controller" && (
         <p className={styles.summary}>
-          These counts are the stored library record. This rebuild did not refresh them. The chapter passes are a different check. The pipeline row records 9 gaps and does not name them. The case file from 17 Aug 2026 records 2 gaps, T1-10 and T1-18. P7 was not run. That record is a six-probe gate. P7, the accessibility probe, was added on 3 Sep 2026, and this case was not re-run.
+          These counts are the stored library record. This rebuild did not refresh them. The chapter passes are a different check. The pipeline row records 9 gaps and does not name them. The case file from 17 Aug 2026 records 2 gaps, T1-10 and T1-18 — a six-probe gate; P7 was added on 3 Sep 2026 and is not in that file.
+          {deskP7
+            ? ` Desk P7 re-run ${deskP7.asOf} on this app’s student packet: ${deskP7.verdict}. ${deskP7.coldReadNote} Named concepts: ${deskP7.namedConcepts.join(", ")}.`
+            : ""}
         </p>
       )}
       {check ? (
@@ -122,13 +135,49 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
               <span>verified</span>
             </a>
           </li>
+          {deskMetrics.map((m) => (
+            <li key={m.id}>
+              <a
+                href={`#metric-${m.id}`}
+                title={m.body.slice(0, 120)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  toggleMetric(m.id);
+                }}
+              >
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       ) : (
-        <p className={styles.detail}>
-          {state === "stale"
-            ? "The stored check is stale. These numbers are not shown as current."
-            : "No stored check is on this draft."}
-        </p>
+        <>
+          <p className={styles.detail}>
+            {state === "stale"
+              ? "The stored check is stale. These numbers are not shown as current."
+              : "No stored check is on this draft."}
+          </p>
+          {deskMetrics.length > 0 && (
+            <ul className={styles.metrics}>
+              {deskMetrics.map((m) => (
+                <li key={m.id}>
+                  <a
+                    href={`#metric-${m.id}`}
+                    title={m.body.slice(0, 120)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      toggleMetric(m.id);
+                    }}
+                  >
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
       {records.length > 0 && (
         <ul className={styles.records}>
@@ -183,7 +232,11 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
         </ul>
       )}
 
-      <HumanReviewForm caseId={draft.id} onSignedOff={() => navigate("/desk")} />
+      <HumanReviewForm
+        caseId={draft.id}
+        machineIntakeGaps={machineIntakeGaps}
+        onSignedOff={() => navigate("/desk")}
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /** Where a case sits. Derived from the draft. This does not move the case. */
 
 import { hasDrivingAgeFormat } from "./builtFormat";
+import { probeTally } from "./probeOverlay";
 import type { DeskDraft } from "./rules";
 import { checkState } from "./rules";
 
@@ -13,14 +14,11 @@ export type Step = {
   detail: string;
 };
 
-const PROBE_IDS = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"] as const;
-
 export function ladder(draft: DeskDraft): Step[] {
   const current = checkState(draft) === "stored";
   const blockers = current ? draft.check?.blockers : undefined;
   const probes = current ? draft.probes : null;
-  const recorded = probes ? PROBE_IDS.filter((id) => probes[id] !== null) : [];
-  const failed = probes ? PROBE_IDS.filter((id) => probes[id] === "FAIL") : [];
+  const tally = probes ? probeTally(draft) : { recorded: 0, fails: 0 };
   const started = draft.hook.trim().length > 0;
 
   return [
@@ -52,10 +50,10 @@ export function ladder(draft: DeskDraft): Step[] {
     {
       id: "probes",
       label: "Tier 2 probes",
-      state: !probes ? "not-recorded" : failed.length > 0 || recorded.length < 7 ? "open" : "done",
+      state: !probes ? "not-recorded" : tally.fails > 0 || tally.recorded < 7 ? "open" : "done",
       detail: !probes
         ? "No probes are recorded. A probe that was not run is not a pass."
-        : `${recorded.length} of 7 recorded, ${failed.length} FAIL.`,
+        : `${tally.recorded} of 7 recorded, ${tally.fails} FAIL.`,
     },
     {
       id: "published",

@@ -2,6 +2,10 @@ import { Link, useParams } from "react-router-dom";
 import { LIBRARY_BATCH } from "../../desk/libraryBatch";
 import { libraryProof } from "../../desk/libraryProofs";
 import { hasDrivingAgeFormat } from "../../desk/builtFormat";
+import { ActonWork } from "../case/ActonWork";
+import { CodebreakerWork } from "../case/CodebreakerWork";
+import { ColdChainWork } from "../case/ColdChainWork";
+import { NavigationWork } from "../case/NavigationWork";
 import { AtcWork } from "../case/AtcWork";
 import { CoachWork } from "../case/CoachWork";
 import { FormatAndChapters } from "./FormatAndChapters";
@@ -45,6 +49,14 @@ export function LibraryCase() {
             <CoachWork review />
           ) : id === "air-traffic-controller" ? (
             <AtcWork review />
+          ) : id === "acton-survey" ? (
+            <ActonWork review />
+          ) : id === "codebreaker" ? (
+            <CodebreakerWork review />
+          ) : id === "cold-chain" ? (
+            <ColdChainWork review />
+          ) : id === "navigation" ? (
+            <NavigationWork review />
           ) : (
             <PublishedCase id={id} title={title} />
           )}

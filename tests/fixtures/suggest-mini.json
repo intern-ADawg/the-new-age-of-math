@@ -1,0 +1,45 @@
+{
+  "domains": {
+    "clusters": [{ "id": "movement", "name": "Movement & Logistics" }],
+    "domains": [
+      {
+        "name": "Aviation routing",
+        "cluster": "Movement & Logistics",
+        "authoring_priority": "HIGH",
+        "why_it_engages": "Planes and storms are real stakes.",
+        "existing_cases": ["Air Traffic Controller", "Driving Age"],
+        "careers": [{ "title": "Controller" }]
+      }
+    ]
+  },
+  "cases": {
+    "cases": [
+      {
+        "id": "air-traffic-controller",
+        "title": "Air Traffic Controller",
+        "status": "published",
+        "tier": "T2",
+        "domains_touched": ["Measurement"],
+        "standards_count": 5,
+        "primary_metric": "fuel"
+      },
+      {
+        "id": "driving-age",
+        "title": "Driving Age",
+        "status": "published",
+        "tier": "T2",
+        "domains_touched": ["Statistics"],
+        "standards_count": 4,
+        "primary_metric": "cost"
+      }
+    ]
+  },
+  "tree": {
+    "branches": [
+      {
+        "id": "algebra-1",
+        "acton_domains": ["Statistics", "Measurement"]
+      }
+    ]
+  }
+}

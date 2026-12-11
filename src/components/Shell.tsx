@@ -1,9 +1,12 @@
 import { Show, SignInButton, UserButton } from "@clerk/react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useStudent } from "../lib/StudentContext";
+import { DualRoleBar } from "./DualRoleBar";
 import styles from "./Shell.module.css";
 
 export function Shell() {
   const location = useLocation();
+  const { isGuide: guide } = useStudent();
   const hideTop =
     location.pathname === "/" ||
     location.pathname.startsWith("/case/") ||
@@ -47,6 +50,22 @@ export function Shell() {
                 >
                   Journey
                 </NavLink>
+                {guide && (
+                  <>
+                    <NavLink
+                      to="/guide"
+                      className={({ isActive }) => (isActive ? "active" : undefined)}
+                    >
+                      Guide
+                    </NavLink>
+                    <NavLink
+                      to="/guide/curriculum"
+                      className={({ isActive }) => (isActive ? "active" : undefined)}
+                    >
+                      Curriculum
+                    </NavLink>
+                  </>
+                )}
                 <UserButton />
               </Show>
               <Show when="signed-out">
@@ -60,6 +79,7 @@ export function Shell() {
           </div>
         </header>
       )}
+      {!hideTop && <DualRoleBar />}
       <main className={hideTop ? styles.mainBare : styles.main}>
         <Outlet />
       </main>

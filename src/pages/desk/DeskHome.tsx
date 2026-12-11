@@ -51,8 +51,9 @@ export function DeskHome() {
       <p className={styles.kicker}>Math Builder 2.0</p>
       <h1>Case desk</h1>
       <p className={styles.lede}>
-        Waiting on you means the case is on the desk and has not been signed off yes. A signed-off
-        case stays here. The library is not changed.
+        Waiting on you means the case is on the desk and has not been signed off yes. Sign-off stays
+        off until machine intake is green on that case page (MB2-14). A signed-off case stays here.
+        The library is not changed.
       </p>
 
       <h2>Waiting on you</h2>

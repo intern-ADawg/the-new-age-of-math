@@ -1,0 +1,1854 @@
+{
+  "_schema": {
+    "purpose": "Derived join over domains.json x curriculum_tree.json x standards_spine.json. Answers: which domains feed a branch, which branches are domain-starved, and which uncovered skills sit in a compelling domain.",
+    "generated_by": "app/build_domains.py",
+    "domain_starved": "true if a branch has fewer than 6 of the 40 domains feeding it, OR no HIGH-priority domain feeds it. This is about whether the SPINE reaches the branch.",
+    "case_starved": "true if fewer than 10 of the 56 existing corpus cases sit in the branch's domains. This is about whether the CORPUS reaches the branch, and it is the real authoring signal.",
+    "orphan_uncovered_skills": "spine skills with n==0 that no domain lists as a signature skill — still genuinely unreachable and the residual authoring risk"
+  },
+  "_generated_at": "2026-09-14",
+  "totals": {
+    "domains": 40,
+    "clusters": 12,
+    "branches": 10,
+    "spine_skills": 437,
+    "spine_skills_uncovered": 0,
+    "uncovered_skills_now_reachable_from_a_domain": 0,
+    "uncovered_skills_still_orphaned": 0,
+    "corpus_cases": 56,
+    "corpus_cases_assigned_to_a_domain": 56
+  },
+  "by_branch": [
+    {
+      "branch": "pre-algebra",
+      "name": "Pre-Algebra",
+      "phase": 1,
+      "has_standards_rows": true,
+      "n_domains": 28,
+      "domains": [
+        "epidemiology",
+        "clinical-medicine",
+        "climate-science",
+        "hydrology-water",
+        "wildlife-conservation",
+        "disaster-response",
+        "agriculture-food",
+        "energy-grid",
+        "nuclear-energy",
+        "mining-minerals",
+        "transit-routing",
+        "construction-architecture",
+        "urban-planning",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "media-recommendation",
+        "insurance-actuarial",
+        "markets-investing",
+        "pricing-household-money",
+        "elections-apportionment",
+        "justice-forensics",
+        "education-systems",
+        "music-acoustics",
+        "sports-analytics",
+        "games-and-gambling",
+        "drill-choreography",
+        "archaeology",
+        "linguistics"
+      ],
+      "high_priority_domains": [
+        "wildlife-conservation",
+        "transit-routing",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "music-acoustics",
+        "drill-choreography"
+      ],
+      "n_existing_cases_in_those_domains": 52,
+      "existing_cases": [
+        "A Coach_s Dilemma",
+        "Acton Survey",
+        "AirBnb",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Archery Camp",
+        "Baseball Lineup",
+        "Bathroom Problems",
+        "Biostatician",
+        "Cardiology",
+        "Caribbean Internet Cafe",
+        "Carpenter",
+        "Casino Owner",
+        "Castle Securtiy",
+        "Catering",
+        "Cinema",
+        "Cold Chain",
+        "College Admissions",
+        "College Football Playoff Committee",
+        "Driving Age",
+        "Electoral College",
+        "End Of Life",
+        "Family Trip",
+        "Fast Food",
+        "Food Rationing",
+        "Foreign Travel",
+        "Gerrymandering",
+        "Heist",
+        "House Plans",
+        "Insurance",
+        "Insurance Actuary",
+        "Investing - Stock Market - Options (Jia)",
+        "LeBron Vs. Michael",
+        "Life Insurance",
+        "Medical Statician",
+        "Medical Transport",
+        "Movie Producer",
+        "Nuclear Waste",
+        "Payroll",
+        "Payroll 2.0",
+        "Pets",
+        "Phone Plan",
+        "Phone Plans",
+        "Player Of The Year",
+        "Psychologist",
+        "Rent Vs. Own",
+        "Seton Hall",
+        "Speed Climbing",
+        "Stock Market",
+        "Travel Planner",
+        "Urban Planner",
+        "Wildfire"
+      ],
+      "n_signature_skills_reachable": 191,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    },
+    {
+      "branch": "number-theory",
+      "name": "Number Theory Essentials",
+      "phase": 1,
+      "has_standards_rows": true,
+      "n_domains": 4,
+      "domains": [
+        "transit-routing",
+        "cryptography-security",
+        "music-acoustics",
+        "tiling-pattern-art"
+      ],
+      "high_priority_domains": [
+        "transit-routing",
+        "cryptography-security",
+        "music-acoustics",
+        "tiling-pattern-art"
+      ],
+      "n_existing_cases_in_those_domains": 4,
+      "existing_cases": [
+        "Codebreaker",
+        "Family Trip",
+        "Foreign Travel",
+        "Travel Planner"
+      ],
+      "n_signature_skills_reachable": 64,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": true,
+      "case_starved": true,
+      "starvation_reasons": [
+        "fewer than 6 feeding domains",
+        "fewer than 10 of the 56 existing cases sit in its domains"
+      ]
+    },
+    {
+      "branch": "algebra-1",
+      "name": "Algebra 1",
+      "phase": 2,
+      "has_standards_rows": true,
+      "n_domains": 28,
+      "domains": [
+        "clinical-medicine",
+        "climate-science",
+        "hydrology-water",
+        "disaster-response",
+        "agriculture-food",
+        "energy-grid",
+        "mining-minerals",
+        "aviation",
+        "maritime-shipping",
+        "transit-routing",
+        "surveying-geodesy",
+        "construction-architecture",
+        "urban-planning",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "remote-sensing",
+        "cryptography-security",
+        "network-science",
+        "media-recommendation",
+        "insurance-actuarial",
+        "markets-investing",
+        "pricing-household-money",
+        "elections-apportionment",
+        "justice-forensics",
+        "education-systems",
+        "sports-analytics",
+        "games-and-gambling",
+        "drill-choreography"
+      ],
+      "high_priority_domains": [
+        "aviation",
+        "maritime-shipping",
+        "transit-routing",
+        "surveying-geodesy",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "remote-sensing",
+        "cryptography-security",
+        "network-science",
+        "drill-choreography"
+      ],
+      "n_existing_cases_in_those_domains": 53,
+      "existing_cases": [
+        "A Coach_s Dilemma",
+        "Acton Survey",
+        "Air Traffic Controller",
+        "AirBnb",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Archery Camp",
+        "Baseball Lineup",
+        "Bathroom Problems",
+        "Biostatician",
+        "Cardiology",
+        "Caribbean Internet Cafe",
+        "Carpenter",
+        "Casino Owner",
+        "Castle Securtiy",
+        "Catering",
+        "Cinema",
+        "Codebreaker",
+        "College Admissions",
+        "College Football Playoff Committee",
+        "Driving Age",
+        "Electoral College",
+        "End Of Life",
+        "Family Trip",
+        "Fast Food",
+        "Food Rationing",
+        "Foreign Travel",
+        "Gerrymandering",
+        "Heist",
+        "House Plans",
+        "Insurance",
+        "Insurance Actuary",
+        "Investing - Stock Market - Options (Jia)",
+        "LeBron Vs. Michael",
+        "Life Insurance",
+        "Medical Statician",
+        "Medical Transport",
+        "Movie Producer",
+        "Navigation",
+        "Payroll",
+        "Payroll 2.0",
+        "Pets",
+        "Phone Plan",
+        "Phone Plans",
+        "Player Of The Year",
+        "Psychologist",
+        "Rent Vs. Own",
+        "Seton Hall",
+        "Speed Climbing",
+        "Stock Market",
+        "Travel Planner",
+        "Urban Planner",
+        "Wildfire"
+      ],
+      "n_signature_skills_reachable": 205,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    },
+    {
+      "branch": "geometry",
+      "name": "Geometry",
+      "phase": 2,
+      "has_standards_rows": true,
+      "n_domains": 26,
+      "domains": [
+        "oceanography",
+        "hydrology-water",
+        "wildlife-conservation",
+        "disaster-response",
+        "agriculture-food",
+        "nuclear-energy",
+        "mining-minerals",
+        "aviation",
+        "maritime-shipping",
+        "transit-routing",
+        "surveying-geodesy",
+        "construction-architecture",
+        "urban-planning",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "robotics-automation",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "remote-sensing",
+        "elections-apportionment",
+        "justice-forensics",
+        "music-acoustics",
+        "tiling-pattern-art",
+        "drill-choreography",
+        "archaeology"
+      ],
+      "high_priority_domains": [
+        "oceanography",
+        "wildlife-conservation",
+        "aviation",
+        "maritime-shipping",
+        "transit-routing",
+        "surveying-geodesy",
+        "manufacturing-nesting",
+        "textiles-pattern",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "remote-sensing",
+        "music-acoustics",
+        "tiling-pattern-art",
+        "drill-choreography"
+      ],
+      "n_existing_cases_in_those_domains": 21,
+      "existing_cases": [
+        "Air Traffic Controller",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Bathroom Problems",
+        "Carpenter",
+        "Castle Securtiy",
+        "Catering",
+        "Electoral College",
+        "Family Trip",
+        "Fast Food",
+        "Food Rationing",
+        "Foreign Travel",
+        "Gerrymandering",
+        "Heist",
+        "House Plans",
+        "Navigation",
+        "Nuclear Waste",
+        "Robotics Engineer",
+        "Travel Planner",
+        "Urban Planner",
+        "Wildfire"
+      ],
+      "n_signature_skills_reachable": 187,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    },
+    {
+      "branch": "algebra-2",
+      "name": "Algebra 2",
+      "phase": 2,
+      "has_standards_rows": true,
+      "n_domains": 15,
+      "domains": [
+        "epidemiology",
+        "climate-science",
+        "oceanography",
+        "wildlife-conservation",
+        "energy-grid",
+        "nuclear-energy",
+        "robotics-automation",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "insurance-actuarial",
+        "markets-investing",
+        "music-acoustics",
+        "archaeology",
+        "linguistics"
+      ],
+      "high_priority_domains": [
+        "oceanography",
+        "wildlife-conservation",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "music-acoustics"
+      ],
+      "n_existing_cases_in_those_domains": 12,
+      "existing_cases": [
+        "Cold Chain",
+        "Driving Age",
+        "End Of Life",
+        "Insurance",
+        "Insurance Actuary",
+        "Investing - Stock Market - Options (Jia)",
+        "Life Insurance",
+        "Nuclear Waste",
+        "Payroll",
+        "Payroll 2.0",
+        "Robotics Engineer",
+        "Stock Market"
+      ],
+      "n_signature_skills_reachable": 127,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    },
+    {
+      "branch": "precalc",
+      "name": "Pre-Calculus & Trigonometry",
+      "phase": 2,
+      "has_standards_rows": true,
+      "n_domains": 12,
+      "domains": [
+        "oceanography",
+        "mining-minerals",
+        "aviation",
+        "maritime-shipping",
+        "surveying-geodesy",
+        "construction-architecture",
+        "robotics-automation",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "music-acoustics",
+        "archaeology"
+      ],
+      "high_priority_domains": [
+        "oceanography",
+        "aviation",
+        "maritime-shipping",
+        "surveying-geodesy",
+        "spaceflight",
+        "astronomy",
+        "computer-graphics",
+        "music-acoustics"
+      ],
+      "n_existing_cases_in_those_domains": 8,
+      "existing_cases": [
+        "Air Traffic Controller",
+        "Airplane Manufacturer",
+        "Bathroom Problems",
+        "Carpenter",
+        "Castle Securtiy",
+        "House Plans",
+        "Navigation",
+        "Robotics Engineer"
+      ],
+      "n_signature_skills_reachable": 133,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": true,
+      "starvation_reasons": [
+        "fewer than 10 of the 56 existing cases sit in its domains"
+      ]
+    },
+    {
+      "branch": "calculus",
+      "name": "Calculus (Single Variable)",
+      "phase": 3,
+      "has_standards_rows": true,
+      "n_domains": 8,
+      "domains": [
+        "epidemiology",
+        "climate-science",
+        "oceanography",
+        "hydrology-water",
+        "energy-grid",
+        "nuclear-energy",
+        "spaceflight",
+        "markets-investing"
+      ],
+      "high_priority_domains": [
+        "oceanography",
+        "spaceflight"
+      ],
+      "n_existing_cases_in_those_domains": 6,
+      "existing_cases": [
+        "Cold Chain",
+        "Investing - Stock Market - Options (Jia)",
+        "Nuclear Waste",
+        "Payroll",
+        "Payroll 2.0",
+        "Stock Market"
+      ],
+      "n_signature_skills_reachable": 65,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": true,
+      "starvation_reasons": [
+        "fewer than 10 of the 56 existing cases sit in its domains"
+      ]
+    },
+    {
+      "branch": "prob-stats",
+      "name": "Probability & Statistics",
+      "phase": 3,
+      "has_standards_rows": true,
+      "n_domains": 25,
+      "domains": [
+        "epidemiology",
+        "clinical-medicine",
+        "climate-science",
+        "oceanography",
+        "wildlife-conservation",
+        "disaster-response",
+        "agriculture-food",
+        "energy-grid",
+        "aviation",
+        "urban-planning",
+        "astronomy",
+        "remote-sensing",
+        "cryptography-security",
+        "network-science",
+        "media-recommendation",
+        "insurance-actuarial",
+        "markets-investing",
+        "pricing-household-money",
+        "elections-apportionment",
+        "justice-forensics",
+        "education-systems",
+        "sports-analytics",
+        "games-and-gambling",
+        "archaeology",
+        "linguistics"
+      ],
+      "high_priority_domains": [
+        "oceanography",
+        "wildlife-conservation",
+        "aviation",
+        "astronomy",
+        "remote-sensing",
+        "cryptography-security",
+        "network-science"
+      ],
+      "n_existing_cases_in_those_domains": 46,
+      "existing_cases": [
+        "A Coach_s Dilemma",
+        "Acton Survey",
+        "Air Traffic Controller",
+        "AirBnb",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Archery Camp",
+        "Baseball Lineup",
+        "Biostatician",
+        "Cardiology",
+        "Caribbean Internet Cafe",
+        "Casino Owner",
+        "Catering",
+        "Cinema",
+        "Codebreaker",
+        "Cold Chain",
+        "College Admissions",
+        "College Football Playoff Committee",
+        "Driving Age",
+        "Electoral College",
+        "End Of Life",
+        "Fast Food",
+        "Food Rationing",
+        "Gerrymandering",
+        "Heist",
+        "Insurance",
+        "Insurance Actuary",
+        "Investing - Stock Market - Options (Jia)",
+        "LeBron Vs. Michael",
+        "Life Insurance",
+        "Medical Statician",
+        "Medical Transport",
+        "Movie Producer",
+        "Payroll",
+        "Payroll 2.0",
+        "Pets",
+        "Phone Plan",
+        "Phone Plans",
+        "Player Of The Year",
+        "Psychologist",
+        "Rent Vs. Own",
+        "Seton Hall",
+        "Speed Climbing",
+        "Stock Market",
+        "Urban Planner",
+        "Wildfire"
+      ],
+      "n_signature_skills_reachable": 159,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    },
+    {
+      "branch": "linear-algebra",
+      "name": "Linear Algebra",
+      "phase": 3,
+      "has_standards_rows": true,
+      "n_domains": 9,
+      "domains": [
+        "transit-routing",
+        "surveying-geodesy",
+        "robotics-automation",
+        "spaceflight",
+        "computer-graphics",
+        "remote-sensing",
+        "network-science",
+        "media-recommendation",
+        "drill-choreography"
+      ],
+      "high_priority_domains": [
+        "transit-routing",
+        "surveying-geodesy",
+        "spaceflight",
+        "computer-graphics",
+        "remote-sensing",
+        "network-science",
+        "drill-choreography"
+      ],
+      "n_existing_cases_in_those_domains": 7,
+      "existing_cases": [
+        "Cinema",
+        "Family Trip",
+        "Foreign Travel",
+        "Movie Producer",
+        "Navigation",
+        "Robotics Engineer",
+        "Travel Planner"
+      ],
+      "n_signature_skills_reachable": 87,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": true,
+      "starvation_reasons": [
+        "fewer than 10 of the 56 existing cases sit in its domains"
+      ]
+    },
+    {
+      "branch": "discrete",
+      "name": "Discrete Mathematics",
+      "phase": 3,
+      "has_standards_rows": true,
+      "n_domains": 14,
+      "domains": [
+        "disaster-response",
+        "maritime-shipping",
+        "transit-routing",
+        "urban-planning",
+        "manufacturing-nesting",
+        "robotics-automation",
+        "cryptography-security",
+        "network-science",
+        "elections-apportionment",
+        "education-systems",
+        "tiling-pattern-art",
+        "sports-analytics",
+        "games-and-gambling",
+        "linguistics"
+      ],
+      "high_priority_domains": [
+        "maritime-shipping",
+        "transit-routing",
+        "manufacturing-nesting",
+        "cryptography-security",
+        "network-science",
+        "tiling-pattern-art"
+      ],
+      "n_existing_cases_in_those_domains": 25,
+      "existing_cases": [
+        "A Coach_s Dilemma",
+        "Acton Survey",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Archery Camp",
+        "Baseball Lineup",
+        "Casino Owner",
+        "Codebreaker",
+        "College Admissions",
+        "College Football Playoff Committee",
+        "Electoral College",
+        "Family Trip",
+        "Food Rationing",
+        "Foreign Travel",
+        "Gerrymandering",
+        "LeBron Vs. Michael",
+        "Navigation",
+        "Player Of The Year",
+        "Psychologist",
+        "Robotics Engineer",
+        "Seton Hall",
+        "Speed Climbing",
+        "Travel Planner",
+        "Urban Planner",
+        "Wildfire"
+      ],
+      "n_signature_skills_reachable": 126,
+      "n_uncovered_signature_skills_reachable": 0,
+      "domain_starved": false,
+      "case_starved": false,
+      "starvation_reasons": []
+    }
+  ],
+  "by_domain": [
+    {
+      "domain": "epidemiology",
+      "name": "Epidemiology & Public Health",
+      "cluster": "Health & Life Sciences",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-2",
+        "prob-stats",
+        "calculus"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 8,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "clinical-medicine",
+      "name": "Clinical Medicine, Diagnostics & Trials",
+      "cluster": "Health & Life Sciences",
+      "authoring_priority": "LOW",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats"
+      ],
+      "n_existing_cases": 6,
+      "n_signature_skills": 9,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "climate-science",
+      "name": "Climate & Atmospheric Science",
+      "cluster": "Earth, Climate & Environment",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "algebra-2",
+        "prob-stats",
+        "calculus"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 10,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "oceanography",
+      "name": "Oceans, Tides & Marine Science",
+      "cluster": "Earth, Climate & Environment",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-2",
+        "precalc",
+        "prob-stats",
+        "calculus"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "hydrology-water",
+      "name": "Water Supply & Hydrology",
+      "cluster": "Earth, Climate & Environment",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "calculus"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 9,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "wildlife-conservation",
+      "name": "Wildlife & Biodiversity Conservation",
+      "cluster": "Earth, Climate & Environment",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "prob-stats",
+        "algebra-2"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 9,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "disaster-response",
+      "name": "Disaster Response & Emergency Management",
+      "cluster": "Earth, Climate & Environment",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 3,
+      "n_signature_skills": 8,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "agriculture-food",
+      "name": "Agriculture & Food Systems",
+      "cluster": "Food, Energy & Resources",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "prob-stats"
+      ],
+      "n_existing_cases": 3,
+      "n_signature_skills": 10,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "energy-grid",
+      "name": "Energy Generation & the Grid",
+      "cluster": "Food, Energy & Resources",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "algebra-2",
+        "calculus",
+        "prob-stats"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 8,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "nuclear-energy",
+      "name": "Nuclear Energy & Radioactive Waste",
+      "cluster": "Food, Energy & Resources",
+      "authoring_priority": "LOW",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-2",
+        "calculus"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 9,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "mining-minerals",
+      "name": "Mining & Mineral Extraction",
+      "cluster": "Food, Energy & Resources",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "precalc"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "aviation",
+      "name": "Aviation & Air Traffic",
+      "cluster": "Movement & Logistics",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-1",
+        "precalc",
+        "prob-stats"
+      ],
+      "n_existing_cases": 2,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "maritime-shipping",
+      "name": "Shipping, Ports & Global Trade",
+      "cluster": "Movement & Logistics",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-1",
+        "precalc",
+        "discrete"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "transit-routing",
+      "name": "Transit, Routing & Last-Mile Logistics",
+      "cluster": "Movement & Logistics",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "number-theory",
+        "algebra-1",
+        "geometry",
+        "discrete",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 3,
+      "n_signature_skills": 10,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "surveying-geodesy",
+      "name": "Surveying, Mapping & GPS",
+      "cluster": "Built Environment",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-1",
+        "precalc",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 21,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "construction-architecture",
+      "name": "Construction & Architecture",
+      "cluster": "Built Environment",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "precalc"
+      ],
+      "n_existing_cases": 4,
+      "n_signature_skills": 31,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "urban-planning",
+      "name": "Urban Planning & Zoning",
+      "cluster": "Built Environment",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 11,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "manufacturing-nesting",
+      "name": "Manufacturing, Cutting & Material Nesting",
+      "cluster": "Making & Materials",
+      "authoring_priority": "HIGH",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "discrete"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 16,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "textiles-pattern",
+      "name": "Textiles, Pattern & Garment Design",
+      "cluster": "Making & Materials",
+      "authoring_priority": "HIGH",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 14,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "robotics-automation",
+      "name": "Robotics & Automation",
+      "cluster": "Making & Materials",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "geometry",
+        "algebra-2",
+        "precalc",
+        "linear-algebra",
+        "discrete"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "spaceflight",
+      "name": "Spaceflight & Orbital Mechanics",
+      "cluster": "Space & Sky",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-2",
+        "precalc",
+        "calculus",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "astronomy",
+      "name": "Observational Astronomy",
+      "cluster": "Space & Sky",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-2",
+        "precalc",
+        "prob-stats"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "computer-graphics",
+      "name": "Computer Graphics & Animation",
+      "cluster": "Digital Systems & Information",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-2",
+        "precalc",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 18,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "remote-sensing",
+      "name": "Satellite Imagery & Remote Sensing",
+      "cluster": "Digital Systems & Information",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "geometry",
+        "algebra-1",
+        "linear-algebra",
+        "prob-stats"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 14,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "cryptography-security",
+      "name": "Cryptography & Cybersecurity",
+      "cluster": "Digital Systems & Information",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "number-theory",
+        "algebra-1",
+        "discrete",
+        "prob-stats"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 18,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "network-science",
+      "name": "Networks, Graphs & Social Structure",
+      "cluster": "Digital Systems & Information",
+      "authoring_priority": "HIGH",
+      "data_grade": "HIGH",
+      "branches": [
+        "algebra-1",
+        "discrete",
+        "linear-algebra",
+        "prob-stats"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 16,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "media-recommendation",
+      "name": "Film, Streaming & Recommendation",
+      "cluster": "Digital Systems & Information",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 2,
+      "n_signature_skills": 11,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "insurance-actuarial",
+      "name": "Insurance & Actuarial Risk",
+      "cluster": "Money, Risk & Markets",
+      "authoring_priority": "LOW",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "algebra-2",
+        "prob-stats"
+      ],
+      "n_existing_cases": 5,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "markets-investing",
+      "name": "Markets, Investing & Corporate Finance",
+      "cluster": "Money, Risk & Markets",
+      "authoring_priority": "LOW",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "algebra-2",
+        "prob-stats",
+        "calculus"
+      ],
+      "n_existing_cases": 4,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "pricing-household-money",
+      "name": "Pricing, Retail & Household Money",
+      "cluster": "Money, Risk & Markets",
+      "authoring_priority": "LOW",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats"
+      ],
+      "n_existing_cases": 7,
+      "n_signature_skills": 17,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "elections-apportionment",
+      "name": "Elections, Districting & Apportionment",
+      "cluster": "Civic Life, Law & Learning",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 2,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "justice-forensics",
+      "name": "Law, Forensics & Criminal Justice",
+      "cluster": "Civic Life, Law & Learning",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "geometry",
+        "prob-stats"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "education-systems",
+      "name": "Education Systems & School Design",
+      "cluster": "Civic Life, Law & Learning",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 4,
+      "n_signature_skills": 15,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "music-acoustics",
+      "name": "Music, Sound & Acoustics",
+      "cluster": "Culture, Play & Performance",
+      "authoring_priority": "HIGH",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "number-theory",
+        "geometry",
+        "algebra-2",
+        "precalc"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 18,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "tiling-pattern-art",
+      "name": "Tessellation, Tiling & Pattern Art",
+      "cluster": "Culture, Play & Performance",
+      "authoring_priority": "HIGH",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "geometry",
+        "number-theory",
+        "discrete"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 30,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "sports-analytics",
+      "name": "Sports Analytics & Team Selection",
+      "cluster": "Culture, Play & Performance",
+      "authoring_priority": "LOW",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 7,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "games-and-gambling",
+      "name": "Games, Gambling & Tournament Design",
+      "cluster": "Culture, Play & Performance",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-1",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 1,
+      "n_signature_skills": 13,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "drill-choreography",
+      "name": "Marching Drill & Choreography",
+      "cluster": "Culture, Play & Performance",
+      "authoring_priority": "HIGH",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-1",
+        "linear-algebra"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 18,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "archaeology",
+      "name": "Archaeology & Heritage Science",
+      "cluster": "Deep Time & Language",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "MEDIUM",
+      "branches": [
+        "pre-algebra",
+        "geometry",
+        "algebra-2",
+        "prob-stats",
+        "precalc"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 14,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    },
+    {
+      "domain": "linguistics",
+      "name": "Linguistics & Language Data",
+      "cluster": "Deep Time & Language",
+      "authoring_priority": "MEDIUM",
+      "data_grade": "HIGH",
+      "branches": [
+        "pre-algebra",
+        "algebra-2",
+        "prob-stats",
+        "discrete"
+      ],
+      "n_existing_cases": 0,
+      "n_signature_skills": 12,
+      "n_uncovered_signature_skills": 0,
+      "uncovered_signature_skills": []
+    }
+  ],
+  "by_spine_group": [
+    {
+      "spine_group": "Advanced Numbers / Integers",
+      "n_domains": 1,
+      "domains": [
+        "climate-science"
+      ]
+    },
+    {
+      "spine_group": "Advanced Numbers / Percents",
+      "n_domains": 13,
+      "domains": [
+        "agriculture-food",
+        "disaster-response",
+        "education-systems",
+        "elections-apportionment",
+        "energy-grid",
+        "epidemiology",
+        "insurance-actuarial",
+        "justice-forensics",
+        "linguistics",
+        "markets-investing",
+        "mining-minerals",
+        "pricing-household-money",
+        "sports-analytics"
+      ]
+    },
+    {
+      "spine_group": "Advanced Operations / Exponents",
+      "n_domains": 7,
+      "domains": [
+        "archaeology",
+        "cryptography-security",
+        "epidemiology",
+        "markets-investing",
+        "music-acoustics",
+        "nuclear-energy",
+        "spaceflight"
+      ]
+    },
+    {
+      "spine_group": "Advanced Operations / Scientific Notation, Factorial, Absolute Value",
+      "n_domains": 5,
+      "domains": [
+        "astronomy",
+        "cryptography-security",
+        "games-and-gambling",
+        "nuclear-energy",
+        "spaceflight"
+      ]
+    },
+    {
+      "spine_group": "Advanced Operations / Variables",
+      "n_domains": 3,
+      "domains": [
+        "energy-grid",
+        "pricing-household-money",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Basic Operations / Factoring",
+      "n_domains": 4,
+      "domains": [
+        "cryptography-security",
+        "music-acoustics",
+        "tiling-pattern-art",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Calculus / Derivatives",
+      "n_domains": 1,
+      "domains": [
+        "spaceflight"
+      ]
+    },
+    {
+      "spine_group": "Calculus / Integrals",
+      "n_domains": 1,
+      "domains": [
+        "oceanography"
+      ]
+    },
+    {
+      "spine_group": "Discrete Mathematics / Combinatorics",
+      "n_domains": 2,
+      "domains": [
+        "cryptography-security",
+        "tiling-pattern-art"
+      ]
+    },
+    {
+      "spine_group": "Discrete Mathematics / Formal Logic",
+      "n_domains": 1,
+      "domains": [
+        "cryptography-security"
+      ]
+    },
+    {
+      "spine_group": "Discrete Mathematics / Graph Theory",
+      "n_domains": 3,
+      "domains": [
+        "education-systems",
+        "maritime-shipping",
+        "network-science"
+      ]
+    },
+    {
+      "spine_group": "Fractions / Addition And Subtraction Of Fractions",
+      "n_domains": 2,
+      "domains": [
+        "construction-architecture",
+        "textiles-pattern"
+      ]
+    },
+    {
+      "spine_group": "Fractions / Division Of Fractions",
+      "n_domains": 3,
+      "domains": [
+        "agriculture-food",
+        "construction-architecture",
+        "music-acoustics"
+      ]
+    },
+    {
+      "spine_group": "Fractions / Multiplication Of Fractions",
+      "n_domains": 5,
+      "domains": [
+        "construction-architecture",
+        "games-and-gambling",
+        "music-acoustics",
+        "nuclear-energy",
+        "textiles-pattern"
+      ]
+    },
+    {
+      "spine_group": "Fractions / Understanding Fractions",
+      "n_domains": 1,
+      "domains": [
+        "music-acoustics"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Circles",
+      "n_domains": 1,
+      "domains": [
+        "spaceflight"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Coordinate Plane",
+      "n_domains": 9,
+      "domains": [
+        "archaeology",
+        "aviation",
+        "computer-graphics",
+        "drill-choreography",
+        "maritime-shipping",
+        "remote-sensing",
+        "robotics-automation",
+        "surveying-geodesy",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Fundamentals Of Geometry",
+      "n_domains": 13,
+      "domains": [
+        "astronomy",
+        "aviation",
+        "computer-graphics",
+        "construction-architecture",
+        "drill-choreography",
+        "justice-forensics",
+        "manufacturing-nesting",
+        "mining-minerals",
+        "music-acoustics",
+        "network-science",
+        "robotics-automation",
+        "surveying-geodesy",
+        "tiling-pattern-art"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Perimeter And Area",
+      "n_domains": 11,
+      "domains": [
+        "agriculture-food",
+        "archaeology",
+        "construction-architecture",
+        "disaster-response",
+        "elections-apportionment",
+        "manufacturing-nesting",
+        "remote-sensing",
+        "spaceflight",
+        "tiling-pattern-art",
+        "urban-planning",
+        "wildlife-conservation"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Quadrilaterals And Polygons",
+      "n_domains": 4,
+      "domains": [
+        "construction-architecture",
+        "elections-apportionment",
+        "tiling-pattern-art",
+        "urban-planning"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Surface Area And Volume",
+      "n_domains": 8,
+      "domains": [
+        "archaeology",
+        "astronomy",
+        "construction-architecture",
+        "hydrology-water",
+        "maritime-shipping",
+        "mining-minerals",
+        "nuclear-energy",
+        "oceanography"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Transformations",
+      "n_domains": 11,
+      "domains": [
+        "astronomy",
+        "computer-graphics",
+        "construction-architecture",
+        "drill-choreography",
+        "manufacturing-nesting",
+        "music-acoustics",
+        "remote-sensing",
+        "robotics-automation",
+        "surveying-geodesy",
+        "textiles-pattern",
+        "tiling-pattern-art"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Triangles",
+      "n_domains": 4,
+      "domains": [
+        "aviation",
+        "justice-forensics",
+        "robotics-automation",
+        "surveying-geodesy"
+      ]
+    },
+    {
+      "spine_group": "Geometry / Visual Perceptibility",
+      "n_domains": 6,
+      "domains": [
+        "astronomy",
+        "construction-architecture",
+        "manufacturing-nesting",
+        "maritime-shipping",
+        "mining-minerals",
+        "nuclear-energy"
+      ]
+    },
+    {
+      "spine_group": "Measurement / Estimating Amounts",
+      "n_domains": 1,
+      "domains": [
+        "elections-apportionment"
+      ]
+    },
+    {
+      "spine_group": "Measurement / Ratios And Proportions",
+      "n_domains": 10,
+      "domains": [
+        "agriculture-food",
+        "elections-apportionment",
+        "epidemiology",
+        "hydrology-water",
+        "linguistics",
+        "mining-minerals",
+        "music-acoustics",
+        "sports-analytics",
+        "urban-planning",
+        "wildlife-conservation"
+      ]
+    },
+    {
+      "spine_group": "Measurement / Time",
+      "n_domains": 6,
+      "domains": [
+        "aviation",
+        "disaster-response",
+        "maritime-shipping",
+        "oceanography",
+        "spaceflight",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Measurement / Units",
+      "n_domains": 20,
+      "domains": [
+        "astronomy",
+        "aviation",
+        "disaster-response",
+        "drill-choreography",
+        "education-systems",
+        "energy-grid",
+        "hydrology-water",
+        "insurance-actuarial",
+        "maritime-shipping",
+        "markets-investing",
+        "media-recommendation",
+        "mining-minerals",
+        "music-acoustics",
+        "oceanography",
+        "pricing-household-money",
+        "remote-sensing",
+        "robotics-automation",
+        "spaceflight",
+        "textiles-pattern",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Number Sense / Comparisons",
+      "n_domains": 5,
+      "domains": [
+        "astronomy",
+        "disaster-response",
+        "network-science",
+        "pricing-household-money",
+        "transit-routing"
+      ]
+    },
+    {
+      "spine_group": "Number Sense / Measurement And Data",
+      "n_domains": 4,
+      "domains": [
+        "archaeology",
+        "maritime-shipping",
+        "oceanography",
+        "urban-planning"
+      ]
+    },
+    {
+      "spine_group": "Number Sense / Numbers And Counting",
+      "n_domains": 2,
+      "domains": [
+        "cryptography-security",
+        "mining-minerals"
+      ]
+    },
+    {
+      "spine_group": "Number Sense / Place Value",
+      "n_domains": 2,
+      "domains": [
+        "mining-minerals",
+        "pricing-household-money"
+      ]
+    },
+    {
+      "spine_group": "Pre-Calculus / Matrices",
+      "n_domains": 2,
+      "domains": [
+        "computer-graphics",
+        "surveying-geodesy"
+      ]
+    },
+    {
+      "spine_group": "Pre-Calculus / Trigonometric Functions",
+      "n_domains": 3,
+      "domains": [
+        "astronomy",
+        "music-acoustics",
+        "oceanography"
+      ]
+    },
+    {
+      "spine_group": "Pre-Calculus / Vectors",
+      "n_domains": 3,
+      "domains": [
+        "aviation",
+        "spaceflight",
+        "surveying-geodesy"
+      ]
+    },
+    {
+      "spine_group": "Statistics And Probability / Algebra",
+      "n_domains": 3,
+      "domains": [
+        "climate-science",
+        "epidemiology",
+        "pricing-household-money"
+      ]
+    },
+    {
+      "spine_group": "Statistics And Probability / Data Analysis",
+      "n_domains": 11,
+      "domains": [
+        "agriculture-food",
+        "astronomy",
+        "clinical-medicine",
+        "education-systems",
+        "energy-grid",
+        "insurance-actuarial",
+        "linguistics",
+        "markets-investing",
+        "media-recommendation",
+        "network-science",
+        "sports-analytics"
+      ]
+    },
+    {
+      "spine_group": "Statistics And Probability / Displaying Data",
+      "n_domains": 12,
+      "domains": [
+        "astronomy",
+        "aviation",
+        "climate-science",
+        "clinical-medicine",
+        "education-systems",
+        "energy-grid",
+        "linguistics",
+        "markets-investing",
+        "media-recommendation",
+        "network-science",
+        "oceanography",
+        "sports-analytics"
+      ]
+    },
+    {
+      "spine_group": "Statistics And Probability / Probability",
+      "n_domains": 8,
+      "domains": [
+        "clinical-medicine",
+        "cryptography-security",
+        "disaster-response",
+        "epidemiology",
+        "games-and-gambling",
+        "insurance-actuarial",
+        "justice-forensics",
+        "network-science"
+      ]
+    },
+    {
+      "spine_group": "Statistics And Probability / Sampling And Experiments",
+      "n_domains": 12,
+      "domains": [
+        "archaeology",
+        "clinical-medicine",
+        "education-systems",
+        "elections-apportionment",
+        "epidemiology",
+        "justice-forensics",
+        "linguistics",
+        "markets-investing",
+        "media-recommendation",
+        "sports-analytics",
+        "urban-planning",
+        "wildlife-conservation"
+      ]
+    }
+  ],
+  "orphan_uncovered_skills": [],
+  "unassigned_corpus_cases": []
+}

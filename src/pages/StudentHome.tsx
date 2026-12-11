@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
+import { SuggestedCases } from "../components/SuggestedCases";
 import { getCase } from "../data/cases";
 import { flagsFromProgress, JourneyStrip } from "../components/JourneyStrip";
 import { ProgressRing } from "../components/ProgressRing";
@@ -113,6 +114,8 @@ export function StudentHome() {
           {flash}
         </motion.p>
       )}
+
+      <SuggestedCases />
 
       {featured && featuredFlags && (
         <motion.section

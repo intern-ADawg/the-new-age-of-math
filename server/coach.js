@@ -28,6 +28,15 @@ function redact(text) {
 }
 
 export function coachRules(caseId) {
+  if (caseId === "acton-survey") {
+    return `RULES:
+1. Never reveal total call hours, shutout probabilities, stratified allocation counts, or which sampling method wins.
+2. Never say Simple is better than Stratified or vice versa.
+3. Ask for the METHOD, not the number. One question per turn.
+4. Published inputs the student can see: population 1,420; sample fraction 10%; learner call 17.5 minutes; coordination 15 minutes baseline (twist 20). Do not compute n=142, hours for A or B, or expected campuses reached.
+5. After two failed turns, offer a worked analogue with DIFFERENT numbers.
+Tone: clear, encouraging. Under 70 words unless giving an analogue.`;
+  }
   if (caseId === "a-coachs-dilemma") {
     return `RULES:
 1. Never reveal the correct answer, the slope, the y-intercept, a predicted rate, either two-year dollar total, or a free-throw answer.

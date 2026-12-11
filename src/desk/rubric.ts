@@ -6,6 +6,9 @@
  * and does not grade a student's badge.
  */
 
+import type { DeskP7Run } from "./atcP7";
+import { deskP7Run } from "./atcP7Record";
+import { effectiveProbeCode } from "./probeOverlay";
 import { checkState, numberIssues, type DeskDraft, type ProbeCode, type ScreenId } from "./rules";
 
 export type MarkStatus = "pass" | "not-yet" | "gap" | "not-measured";
@@ -33,7 +36,7 @@ const PROBE_COPY: Record<(typeof PROBES)[number], { label: string; rule: string 
   P7: { label: "P7 Accessibility", rule: "At most one unclear term, and no missing example visuals." },
 };
 
-export function grade(draft: DeskDraft): Mark[] {
+export function grade(draft: DeskDraft, opts?: { includeDeskP7?: boolean }): Mark[] {
   const current = checkState(draft) === "stored";
   const check = current ? draft.check : null;
   const probes = current ? draft.probes : null;
@@ -57,7 +60,12 @@ export function grade(draft: DeskDraft): Mark[] {
     rolledUp("teaching", "Teaching kit", "Facilitator guide, twist, timed plan, and class-size bands are present.", check?.checksRun),
     rolledUp("consistency", "Consistency", "The guide, spreadsheet, and web page agree with the case.", check?.checksRun),
     rolledUp("safety", "Student page safety", "No answers or reference values are exposed, and the page script runs.", check?.checksRun),
-    ...PROBES.map((id) => probeMark(draft, id, probes?.[id] ?? null, probes?.asOf)),
+    ...PROBES.map((id) => {
+      const desk = opts?.includeDeskP7 !== false ? deskP7Run(draft.id) : null;
+      const code = id === "P7" && desk ? desk.verdict : effectiveProbeCode(draft, id);
+      const asOf = id === "P7" && desk ? desk.asOf : probes?.asOf;
+      return probeMark(draft, id, code, asOf, id === "P7" && desk ? desk : null);
+    }),
     {
       id: "tier3",
       group: "Tier 3",
@@ -164,7 +172,13 @@ function rolledUp(id: string, label: string, rule: string, checksRun: number | u
   };
 }
 
-function probeMark(draft: DeskDraft, id: (typeof PROBES)[number], code: ProbeCode | null, asOf: string | undefined): Mark {
+function probeMark(
+  draft: DeskDraft,
+  id: (typeof PROBES)[number],
+  code: ProbeCode | null,
+  asOf: string | undefined,
+  deskP7: DeskP7Run | null = null,
+): Mark {
   const copy = PROBE_COPY[id];
   const base = { id, group: "Tier 2" as const, screen: "check" as const, label: copy.label, rule: copy.rule };
   if (checkState(draft) !== "stored" || !draft.probes || code === null) {
@@ -175,7 +189,19 @@ function probeMark(draft: DeskDraft, id: (typeof PROBES)[number], code: ProbeCod
       detail: stale ? "The case changed after the stored record. A stale probe is not a pass." : "Not recorded. A probe that was not run is not a pass.",
     };
   }
+  if (code === "FAIL" && deskP7) {
+    const gaps = deskP7.namedConcepts.slice(0, 4).join(", ");
+    const suffix = deskP7.namedConcepts.length > 4 ? ", …" : "";
+    return {
+      ...base,
+      status: "not-yet",
+      detail: `FAIL on desk re-run ${asOf}. Cold-read named ${deskP7.namedConcepts.length} unexplained concepts (e.g. ${gaps}${suffix}). Library probes from ${deskP7.libraryProbeAsOf} unchanged.`,
+    };
+  }
   if (code === "FAIL") return { ...base, status: "not-yet", detail: `FAIL on ${asOf}.` };
+  if (deskP7 && id === "P7") {
+    return { ...base, status: "pass", detail: `PASS on desk re-run ${asOf}. Library probes from ${deskP7.libraryProbeAsOf} unchanged.` };
+  }
   if (code === "PASS_DISCLOSED") return { ...base, status: "pass", detail: `PASS_DISCLOSED on ${asOf}. The instability is disclosed. This is not a FAIL.` };
   return { ...base, status: "pass", detail: `PASS on ${asOf}.` };
 }

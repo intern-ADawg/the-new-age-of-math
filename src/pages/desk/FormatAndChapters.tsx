@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react";
 import { hasDrivingAgeFormat } from "../../desk/builtFormat";
 import { chapterChecks } from "../../desk/chapterChecks";
-import { atcFigureText, atcPlaceGaps, atcTwistGaps, atcTwistText } from "../../components/film/atcFigures";
 import { atcPresentationGaps } from "../../data/atcCase";
+import { actonChapterChecks } from "../../desk/actonChapters";
 import { atcChapterChecks } from "../../desk/atcChapters";
 import { coachChapterChecks } from "../../desk/coachChapters";
+import { codebreakerChapterChecks } from "../../desk/codebreakerChapters";
+import { coldChainChapterChecks } from "../../desk/coldChainChapters";
+import { navigationChapterChecks } from "../../desk/navigationChapters";
+import { actonPresentationGaps } from "../../data/actonCase";
+import { codebreakerPresentationGaps } from "../../data/codebreakerCase";
+import { coldChainPresentationGaps } from "../../data/coldChainCase";
+import { navigationPresentationGaps } from "../../data/navigationCase";
 import { intakeChecklist } from "../../desk/intakeChecklist";
 import { ATC_STORY, ATC_TWIST } from "../../data/atcStory";
+import { ACTON_STORY, ACTON_TWIST } from "../../data/actonStory";
 import { COACH_STORY, COACH_TWIST } from "../../data/coachStory";
+import { CODEBREAKER_STORY, CODEBREAKER_TWIST } from "../../data/codebreakerStory";
+import { COLD_CHAIN_STORY, COLD_CHAIN_TWIST } from "../../data/coldChainStory";
+import { NAVIGATION_STORY, NAVIGATION_TWIST } from "../../data/navigationStory";
 import { OVERVIEW_PARAS, TWIST_PARAS } from "../../data/drivingAgeStory";
 import { uatWalk } from "../../desk/uatWalk";
 import {
@@ -82,10 +93,25 @@ export function FormatAndChapters({ caseId }: { caseId: string }) {
       ? COACH_STORY.length
       : caseId === "air-traffic-controller"
         ? ATC_STORY.length
-        : caseId === "driving-age"
-          ? OVERVIEW_PARAS.length
-          : 0;
-  const animated = caseId === "a-coachs-dilemma" || caseId === "air-traffic-controller" || caseId === "driving-age";
+        : caseId === "acton-survey"
+          ? ACTON_STORY.length
+          : caseId === "codebreaker"
+            ? CODEBREAKER_STORY.length
+            : caseId === "cold-chain"
+              ? COLD_CHAIN_STORY.length
+              : caseId === "navigation"
+                ? NAVIGATION_STORY.length
+            : caseId === "driving-age"
+              ? OVERVIEW_PARAS.length
+              : 0;
+  const animated =
+    caseId === "a-coachs-dilemma" ||
+    caseId === "air-traffic-controller" ||
+    caseId === "acton-survey" ||
+    caseId === "codebreaker" ||
+    caseId === "cold-chain" ||
+    caseId === "navigation" ||
+    caseId === "driving-age";
   const clipNames = clips ?? [];
   const chapters =
     caseId === "driving-age"
@@ -94,9 +120,17 @@ export function FormatAndChapters({ caseId }: { caseId: string }) {
         ? coachChapterChecks({ clipNames, animated })
         : caseId === "air-traffic-controller"
           ? atcChapterChecks({ clipNames, animated })
-          : format
-            ? chaptersForFormat(format)
-            : [];
+          : caseId === "acton-survey"
+            ? actonChapterChecks({ clipNames, animated })
+            : caseId === "codebreaker"
+              ? codebreakerChapterChecks({ clipNames, animated })
+              : caseId === "cold-chain"
+                ? coldChainChapterChecks({ clipNames, animated })
+                : caseId === "navigation"
+                  ? navigationChapterChecks({ clipNames, animated })
+                  : format
+                    ? chaptersForFormat(format)
+                    : [];
 
   const intake = intakeChecklist({
     caseId,
@@ -113,15 +147,23 @@ export function FormatAndChapters({ caseId }: { caseId: string }) {
           : "gap"
         : caseId === "driving-age" || caseId === "a-coachs-dilemma"
           ? "not-recorded"
-          : "gap",
-    film:
-      caseId === "air-traffic-controller"
-        ? atcPlaceGaps(atcFigureText()).length === 0 && atcTwistGaps(atcTwistText()).length === 0
-          ? "pass"
-          : "gap"
-        : caseId === "driving-age" || caseId === "a-coachs-dilemma"
-          ? "not-recorded"
-          : "gap",
+          : caseId === "acton-survey"
+            ? actonPresentationGaps().length === 0
+              ? "pass"
+              : "gap"
+            : caseId === "codebreaker"
+              ? codebreakerPresentationGaps().length === 0
+                ? "pass"
+                : "gap"
+              : caseId === "cold-chain"
+                ? coldChainPresentationGaps().length === 0
+                  ? "pass"
+                  : "gap"
+                : caseId === "navigation"
+                  ? navigationPresentationGaps().length === 0
+                    ? "pass"
+                    : "gap"
+                  : "gap",
   });
 
   return (
@@ -191,6 +233,30 @@ function expectedClips(caseId: string): string[] {
     return [
       ...ATC_STORY.map((_, index) => `overview-${index}.mp3`),
       ...ATC_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+  }
+  if (caseId === "acton-survey") {
+    return [
+      ...ACTON_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...ACTON_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+  }
+  if (caseId === "codebreaker") {
+    return [
+      ...CODEBREAKER_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...CODEBREAKER_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+  }
+  if (caseId === "cold-chain") {
+    return [
+      ...COLD_CHAIN_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...COLD_CHAIN_TWIST.map((_, index) => `twist-${index}.mp3`),
+    ];
+  }
+  if (caseId === "navigation") {
+    return [
+      ...NAVIGATION_STORY.map((_, index) => `overview-${index}.mp3`),
+      ...NAVIGATION_TWIST.map((_, index) => `twist-${index}.mp3`),
     ];
   }
   if (caseId === "driving-age") {

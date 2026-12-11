@@ -1,0 +1,19 @@
+{
+  "branches": [
+    {
+      "id": "alpha",
+      "branch": "Alpha Branch",
+      "band": "MS",
+      "phase": 1,
+      "description": "Fixture branch for curriculum map tests.",
+      "acton_domains": ["Measurement", "Statistics"]
+    },
+    {
+      "id": "beta",
+      "branch": "Beta Branch",
+      "band": "HS",
+      "phase": 2,
+      "acton_domains": []
+    }
+  ]
+}

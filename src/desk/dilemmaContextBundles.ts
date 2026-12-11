@@ -1,0 +1,120 @@
+import {
+  ACTON_DECISION_QUESTION,
+  ACTON_DESIGN_QUESTION,
+  ACTON_MASCOT_CONTEXT,
+  ACTON_NICKNAME_CONTEXT,
+  ACTON_OPTION_A_INSIGHT,
+  ACTON_OPTION_B_INSIGHT,
+  ACTON_STAKES_MATH,
+  ACTON_SURVEY_QUESTIONS,
+} from "../data/actonDilemma";
+import {
+  COACH_APPENDIX_BOUNDARY,
+  COACH_DECISION_QUESTION,
+  COACH_DESIGN_QUESTION,
+  COACH_NOT_DECIDING,
+  COACH_OPTION_A_INSIGHT,
+  COACH_OPTION_B_INSIGHT,
+  COACH_ROLE_CONTEXT,
+  COACH_STAKES_MATH,
+  COACH_TIMELINE_CONTEXT,
+} from "../data/coachDilemma";
+import {
+  COLD_CHAIN_ADAEZE_CONTEXT,
+  COLD_CHAIN_DECISION_QUESTION,
+  COLD_CHAIN_DESIGN_QUESTION,
+  COLD_CHAIN_NOT_DECIDING,
+  COLD_CHAIN_OPTION_A_INSIGHT,
+  COLD_CHAIN_OPTION_B_INSIGHT,
+  COLD_CHAIN_PHYSICS_CONTEXT,
+  COLD_CHAIN_STAKES_MATH,
+} from "../data/coldChainDilemma";
+import {
+  NAV_DECISION_QUESTION,
+  NAV_DESIGN_QUESTION,
+  NAV_ENFORCEMENT_CONTEXT,
+  NAV_NOT_DECIDING,
+  NAV_OPTION_A_INSIGHT,
+  NAV_OPTION_B_INSIGHT,
+  NAV_RACHEL_CONTEXT,
+  NAV_STAKES_MATH,
+} from "../data/navigationDilemma";
+import {
+  CODEBREAKER_DECISION_QUESTION,
+  CODEBREAKER_DESIGN_QUESTION,
+  CODEBREAKER_KLAUS_CONTEXT,
+  CODEBREAKER_LONDON_CONTEXT,
+  CODEBREAKER_METRIC_LAYERS,
+  CODEBREAKER_NOT_DECIDING,
+  CODEBREAKER_OPTION_A_INSIGHT,
+  CODEBREAKER_OPTION_B_INSIGHT,
+  CODEBREAKER_STAKES_MATH,
+} from "../data/codebreakerDilemma";
+import type { DilemmaContextBundle } from "./dilemmaContext";
+
+const ACTON_BUNDLE: DilemmaContextBundle = {
+  principalDecision: ACTON_DECISION_QUESTION,
+  heroTask: ACTON_DESIGN_QUESTION,
+  notDeciding: ACTON_SURVEY_QUESTIONS,
+  distinguishesLayers: `${ACTON_NICKNAME_CONTEXT} ${ACTON_MASCOT_CONTEXT}`,
+  optionAInsight: ACTON_OPTION_A_INSIGHT,
+  optionBInsight: ACTON_OPTION_B_INSIGHT,
+  stakesWhyMath: ACTON_STAKES_MATH,
+};
+
+const COLD_CHAIN_BUNDLE: DilemmaContextBundle = {
+  principalDecision: COLD_CHAIN_DECISION_QUESTION,
+  heroTask: COLD_CHAIN_DESIGN_QUESTION,
+  notDeciding: COLD_CHAIN_NOT_DECIDING,
+  distinguishesLayers: `${COLD_CHAIN_ADAEZE_CONTEXT} ${COLD_CHAIN_PHYSICS_CONTEXT}`,
+  optionAInsight: COLD_CHAIN_OPTION_A_INSIGHT,
+  optionBInsight: COLD_CHAIN_OPTION_B_INSIGHT,
+  stakesWhyMath: COLD_CHAIN_STAKES_MATH,
+};
+
+const NAVIGATION_BUNDLE: DilemmaContextBundle = {
+  principalDecision: NAV_DECISION_QUESTION,
+  heroTask: NAV_DESIGN_QUESTION,
+  notDeciding: NAV_NOT_DECIDING,
+  distinguishesLayers: `${NAV_RACHEL_CONTEXT} ${NAV_ENFORCEMENT_CONTEXT}`,
+  optionAInsight: NAV_OPTION_A_INSIGHT,
+  optionBInsight: NAV_OPTION_B_INSIGHT,
+  stakesWhyMath: NAV_STAKES_MATH,
+};
+
+const CODEBREAKER_BUNDLE: DilemmaContextBundle = {
+  principalDecision: CODEBREAKER_DECISION_QUESTION,
+  heroTask: CODEBREAKER_DESIGN_QUESTION,
+  notDeciding: CODEBREAKER_NOT_DECIDING,
+  distinguishesLayers: `${CODEBREAKER_LONDON_CONTEXT} ${CODEBREAKER_KLAUS_CONTEXT} ${CODEBREAKER_METRIC_LAYERS}`,
+  optionAInsight: CODEBREAKER_OPTION_A_INSIGHT,
+  optionBInsight: CODEBREAKER_OPTION_B_INSIGHT,
+  stakesWhyMath: CODEBREAKER_STAKES_MATH,
+};
+
+const COACH_BUNDLE: DilemmaContextBundle = {
+  principalDecision: COACH_DECISION_QUESTION,
+  heroTask: COACH_DESIGN_QUESTION,
+  notDeciding: COACH_NOT_DECIDING,
+  distinguishesLayers: `${COACH_ROLE_CONTEXT} ${COACH_TIMELINE_CONTEXT} ${COACH_APPENDIX_BOUNDARY}`,
+  optionAInsight: COACH_OPTION_A_INSIGHT,
+  optionBInsight: COACH_OPTION_B_INSIGHT,
+  stakesWhyMath: COACH_STAKES_MATH,
+};
+
+const BY_CASE: Record<string, DilemmaContextBundle> = {
+  "acton-survey": ACTON_BUNDLE,
+  "a-coachs-dilemma": COACH_BUNDLE,
+  codebreaker: CODEBREAKER_BUNDLE,
+  "cold-chain": COLD_CHAIN_BUNDLE,
+  navigation: NAVIGATION_BUNDLE,
+};
+
+/** Filed context for intake and case metrics. Add a row when porting a new case. */
+export function dilemmaContextBundle(caseId: string): DilemmaContextBundle | null {
+  return BY_CASE[caseId] ?? null;
+}
+
+export function casesWithDilemmaContextBundle(): string[] {
+  return Object.keys(BY_CASE);
+}

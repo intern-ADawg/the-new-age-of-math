@@ -1,0 +1,7374 @@
+{
+ "source": "Copy of Math Case Study Standards.xlsx",
+ "grade_band": "MS (Acton Discovery/Adventure Studio)",
+ "cases": [
+  "Payroll",
+  "A Coach's Dilemma",
+  "Family Trip",
+  "House Plans",
+  "Baseball Lineup",
+  "Codebreaker",
+  "Archery Camp",
+  "Airstrike",
+  "Seton Hall",
+  "College Admissions",
+  "End Of Life",
+  "Phone Plan",
+  "Nuclear Waste",
+  "Catering",
+  "Castle Security",
+  "Speeding",
+  "Car Purchase",
+  "LeBron Vs. Michael",
+  "Cardiology",
+  "Rent Vs. Own",
+  "Movie Executive",
+  "Airplane Manufacturer",
+  "Health Insurance",
+  "Speed Climbing",
+  "Wildfire",
+  "Investment Portfolio",
+  "Heist",
+  "Cold Chain",
+  "College Football Playoff Committee",
+  "Driving Age",
+  "Fast Food",
+  "Life Insurance Agent",
+  "Medical Statistician",
+  "City Planner",
+  "Robotics Engineer",
+  "Acton Survey",
+  "Biostatician",
+  "Caribbean Internet Cafe",
+  "Electoral College",
+  "Loan Officer",
+  "Medical Transport",
+  "Player Of The Year",
+  "Logic",
+  "Gerrymandering",
+  "Insurance Actuary",
+  "Plaza Pavers",
+  "Company Front",
+  "Vent Cap",
+  "Apron Order",
+  "Survey Corner",
+  "Field Watch",
+  "Key Length",
+  "The Curve's Turn",
+  "Pattern Rights",
+  "The Keyspace Decision",
+  "The One-Pass Route",
+  "The Optimal Can",
+  "Total Flow",
+  "The Sunset Ramp",
+  "Reroute Or Wait",
+  "Tide Window",
+  "Wind Triangle",
+  "Cinema",
+  "Air Traffic Controller",
+  "Casino Owner",
+  "Payroll 2.0",
+  "Life Insurance",
+  "Phone Plans",
+  "Foreign Travel",
+  "Six Degrees of Exposure",
+  "Redrawing Lines",
+  "The Multiplier Recruit",
+  "The Reserve Asymptote",
+  "AirBnb Or Landlord",
+  "Carpenter",
+  "Navigation",
+  "Food Rationing",
+  "Pets",
+  "Insurance",
+  "Urban Planner",
+  "Psychologist",
+  "Bathroom Problems",
+  "Deluge Gun",
+  "Roofline Call",
+  "Feedback",
+  "Travel Planner",
+  "Grant Reach",
+  "Perimeter Protocol",
+  "The Enclosure Call",
+  "The Bioreactor Bid",
+  "Fret Board",
+  "The Placement Test",
+  "The Downbeat Split",
+  "The Compute Lease",
+  "The Cooling Curve",
+  "The Alert Curve",
+  "Crosswind Cut",
+  "The Skin Pack Atlas",
+  "The Late Run",
+  "The Clampband Margin",
+  "Tilt Decision",
+  "Panel Layout",
+  "The Transfer Window",
+  "The Phasing Call",
+  "The Bracket Cliff",
+  "The Repeat Match",
+  "The Irregular Boundary",
+  "The Stake-Out",
+  "The Dosing Curve",
+  "The Contrapositive Claim",
+  "Prove It Scales",
+  "The Trial Size",
+  "The Mainline Margin",
+  "The Qubit Budget",
+  "The Attribution Sample",
+  "The Fee Ladder",
+  "The Cold Start",
+  "The Rig Split",
+  "The Bot Farm",
+  "The Course Correction",
+  "The Plaza Bid",
+  "The Peg Line",
+  "The Rig Budget",
+  "The Two Offers",
+  "The Breakeven Mile",
+  "The Deferred Repair",
+  "The Lease Break",
+  "The Bracket Bet",
+  "The Minimum-Payment Trap",
+  "Deductible Roulette",
+  "Free Money, With Strings",
+  "The Quiet Thief",
+  "How Long Can We Last",
+  "The Correction Window",
+  "The Painted Gallon",
+  "The Marginal Call",
+  "The Deep End",
+  "The Bandstand Angle",
+  "The Overlap Send",
+  "The Custom Die",
+  "The Sightline Vote",
+  "The Mirror Cut",
+  "The Special Order",
+  "The Fee Route",
+  "The Approval Gate",
+  "The Yield Die",
+  "The Setpoint Call",
+  "The Referral Cut",
+  "The Vein-to-Vein Window",
+  "The Equivalent Ledger",
+  "The Interconnection Queue",
+  "Fizzer Order",
+  "Kite Cut",
+  "Pier Wheel",
+  "The Trailer Return",
+  "Creek Span",
+  "Dice Roll",
+  "Boulderfield",
+  "The Weekly Rate",
+  "The Schedule Explosion",
+  "The Sample Plan",
+  "FlowState",
+  "Turbine Channel",
+  "Pixel Snap",
+  "The Point Cloud Match",
+  "The Overlap Call",
+  "The Parity Check",
+  "The Wolf Interval",
+  "Conjunction Call",
+  "The Fold Line",
+  "The Search Box",
+  "The Manifest Split",
+  "The Hundredth",
+  "The Gijon Rule",
+  "The Trophy and the Table",
+  "The Tap Date",
+  "Protein Per Dollar",
+  "Revisit Gap",
+  "The Surge Trigger",
+  "Mooring Choice",
+  "Grade Rule",
+  "The Culling Volume",
+  "The Marginal Detection",
+  "Patrol Triangle"
+ ],
+ "domains": [
+  {
+   "domain": "Number Sense",
+   "groups": [
+    {
+     "group": "Numbers And Counting",
+     "skills": [
+      {
+       "id": "number-sense-number",
+       "label": "Number",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "The Parity Check"
+       ],
+       "n": 26
+      },
+      {
+       "id": "number-sense-numbers-and-counting-digit",
+       "label": "Digit",
+       "kind": "term",
+       "covered_by": [
+        "Key Length",
+        "The Parity Check"
+       ],
+       "n": 2
+      },
+      {
+       "id": "number-sense-even",
+       "label": "Even",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "The Parity Check"
+       ],
+       "n": 2
+      },
+      {
+       "id": "number-sense-odd",
+       "label": "Odd",
+       "kind": "term",
+       "covered_by": [
+        "Key Length",
+        "The Parity Check"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Shapes",
+     "skills": [
+      {
+       "id": "number-sense-shape",
+       "label": "Shape",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 7
+      },
+      {
+       "id": "number-sense-triangle",
+       "label": "Triangle",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Airplane Manufacturer"
+       ],
+       "n": 4
+      },
+      {
+       "id": "number-sense-rectangle",
+       "label": "Rectangle",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 5
+      },
+      {
+       "id": "number-sense-square",
+       "label": "Square",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Rent Vs. Own",
+        "Airplane Manufacturer",
+        "Logic"
+       ],
+       "n": 7
+      },
+      {
+       "id": "number-sense-circle",
+       "label": "Circle",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Measurement And Data",
+     "skills": [
+      {
+       "id": "number-sense-measurement",
+       "label": "Measurement",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain"
+       ],
+       "n": 20
+      },
+      {
+       "id": "number-sense-height",
+       "label": "Height",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Life Insurance Agent"
+       ],
+       "n": 4
+      },
+      {
+       "id": "number-sense-weight",
+       "label": "Weight",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Cold Chain",
+        "Life Insurance Agent",
+        "Air Traffic Controller"
+       ],
+       "n": 4
+      },
+      {
+       "id": "number-sense-distance",
+       "label": "Distance",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Speed Climbing",
+        "Wildfire",
+        "Heist",
+        "Cold Chain",
+        "Air Traffic Controller"
+       ],
+       "n": 13
+      },
+      {
+       "id": "number-sense-length",
+       "label": "Length",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 6
+      },
+      {
+       "id": "number-sense-depth",
+       "label": "Depth",
+       "kind": "term",
+       "covered_by": [
+        "The Deep End",
+        "The Custom Die"
+       ],
+       "n": 2
+      },
+      {
+       "id": "number-sense-width",
+       "label": "Width",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 6
+      },
+      {
+       "id": "number-sense-age",
+       "label": "Age",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Investment Portfolio",
+        "Life Insurance Agent"
+       ],
+       "n": 13
+      },
+      {
+       "id": "number-sense-data",
+       "label": "Data",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Bathroom Problems",
+        "Driving Age"
+       ],
+       "n": 34
+      },
+      {
+       "id": "number-sense-bar-graph",
+       "label": "Bar Graph",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Fast Food",
+        "Casino Owner",
+        "Payroll 2.0",
+        "Life Insurance",
+        "Phone Plans",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Urban Planner",
+        "Psychologist",
+        "Bathroom Problems",
+        "Player Of The Year",
+        "Dice Roll",
+        "Boulderfield",
+        "Driving Age"
+       ],
+       "n": 47
+      }
+     ]
+    },
+    {
+     "group": "Place Value",
+     "skills": [
+      {
+       "id": "number-sense-digit",
+       "label": "Digit",
+       "kind": "term",
+       "covered_by": [
+        "The Deep End"
+       ],
+       "n": 1
+      },
+      {
+       "id": "number-sense-place-value",
+       "label": "Place Value",
+       "kind": "term",
+       "covered_by": [
+        "Cinema",
+        "Air Traffic Controller",
+        "A Coach's Dilemma"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Comparisons",
+     "skills": [
+      {
+       "id": "number-sense-greater-than",
+       "label": "Greater Than",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 26
+      },
+      {
+       "id": "number-sense-less-than",
+       "label": "Less Than",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "City Planner",
+        "Robotics Engineer"
+       ],
+       "n": 28
+      },
+      {
+       "id": "number-sense-equal",
+       "label": "Equal",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 25
+      },
+      {
+       "id": "number-sense-how-to-compare-two-or-more-values",
+       "label": "How to compare two or more values",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Robotics Engineer",
+        "Cinema",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Payroll 2.0",
+        "Life Insurance",
+        "Phone Plans",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Fast Food",
+        "Psychologist",
+        "Bathroom Problems",
+        "Travel Planner",
+        "Player Of The Year",
+        "Fret Board",
+        "The Stake-Out",
+        "The Lease Break",
+        "The Deep End",
+        "Driving Age",
+        "The Hundredth",
+        "The Gijon Rule"
+       ],
+       "n": 55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Basic Operations",
+   "groups": [
+    {
+     "group": "Addition",
+     "skills": [
+      {
+       "id": "basic-operations-addition",
+       "label": "Addition",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Payroll 2.0",
+        "Life Insurance",
+        "Phone Plans",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "Driving Age"
+       ],
+       "n": 41
+      },
+      {
+       "id": "basic-operations-sum",
+       "label": "Sum",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Phone Plans",
+        "Foreign Travel"
+       ],
+       "n": 26
+      },
+      {
+       "id": "basic-operations-how-to-add-single-digit-numbers",
+       "label": "How to add single-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 24
+      },
+      {
+       "id": "basic-operations-how-to-add-2-digit-numbers",
+       "label": "How to add 2-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 24
+      },
+      {
+       "id": "basic-operations-how-to-add-multi-digit-numbers",
+       "label": "How to add multi-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Life Insurance",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Acton Survey",
+        "Urban Planner",
+        "Bathroom Problems",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "Driving Age"
+       ],
+       "n": 35
+      }
+     ]
+    },
+    {
+     "group": "Subtraction",
+     "skills": [
+      {
+       "id": "basic-operations-subtraction",
+       "label": "Subtraction",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Payroll 2.0",
+        "Phone Plans",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Pets",
+        "Medical Statistician",
+        "Boulderfield",
+        "Driving Age"
+       ],
+       "n": 29
+      },
+      {
+       "id": "basic-operations-difference",
+       "label": "Difference",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Payroll 2.0",
+        "Phone Plans"
+       ],
+       "n": 22
+      },
+      {
+       "id": "basic-operations-how-to-subtract-with-single-digit-differences",
+       "label": "How to subtract with single-digit differences",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 20
+      },
+      {
+       "id": "basic-operations-how-to-subtract-2-digit-numbers",
+       "label": "How to subtract 2-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 20
+      },
+      {
+       "id": "basic-operations-how-to-subtract-multi-digit-numbers",
+       "label": "How to subtract multi-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Air Traffic Controller",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Pets",
+        "Boulderfield",
+        "Driving Age"
+       ],
+       "n": 24
+      }
+     ]
+    },
+    {
+     "group": "Multiplication",
+     "skills": [
+      {
+       "id": "basic-operations-multiplication",
+       "label": "Multiplication",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Casino Owner",
+        "Life Insurance",
+        "Phone Plans",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Travel Planner",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "Driving Age"
+       ],
+       "n": 36
+      },
+      {
+       "id": "basic-operations-product",
+       "label": "Product",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Phone Plans"
+       ],
+       "n": 21
+      },
+      {
+       "id": "basic-operations-how-to-multiply-single-digit-numbers",
+       "label": "How to multiply single-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 20
+      },
+      {
+       "id": "basic-operations-how-to-multiply-2-digit-numbers-by-single-digit-numbers",
+       "label": "How to multiply 2-digit numbers by single-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Phone Plans"
+       ],
+       "n": 21
+      },
+      {
+       "id": "basic-operations-how-to-multiply-multi-digit-numbers-by-single-digit-numbers",
+       "label": "How to multiply multi-digit numbers by single-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Life Insurance"
+       ],
+       "n": 19
+      },
+      {
+       "id": "basic-operations-how-to-multiply-2-digit-numbers-by-2-digit-numbers",
+       "label": "How to multiply 2-digit numbers by 2-digit numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 19
+      },
+      {
+       "id": "basic-operations-how-to-multiply-any-two-numbers",
+       "label": "How to multiply any two numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Vent Cap",
+        "Casino Owner",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Acton Survey",
+        "Medical Statistician",
+        "Bathroom Problems",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "Driving Age"
+       ],
+       "n": 32
+      }
+     ]
+    },
+    {
+     "group": "Factoring",
+     "skills": [
+      {
+       "id": "basic-operations-factor",
+       "label": "Factor",
+       "kind": "term",
+       "covered_by": [
+        "Key Length",
+        "Fret Board",
+        "The Equivalent Ledger"
+       ],
+       "n": 3
+      },
+      {
+       "id": "basic-operations-greatest-common-factor",
+       "label": "Greatest Common Factor",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Fret Board",
+        "The Plaza Bid",
+        "The Equivalent Ledger"
+       ],
+       "n": 4
+      },
+      {
+       "id": "basic-operations-prime",
+       "label": "Prime",
+       "kind": "term",
+       "covered_by": [
+        "Key Length",
+        "The Equivalent Ledger",
+        "The Wolf Interval"
+       ],
+       "n": 3
+      },
+      {
+       "id": "basic-operations-composite",
+       "label": "Composite",
+       "kind": "term",
+       "covered_by": [
+        "Player Of The Year",
+        "The Equivalent Ledger",
+        "The Wolf Interval"
+       ],
+       "n": 3
+      },
+      {
+       "id": "basic-operations-how-to-factor-a-number",
+       "label": "How to factor a number",
+       "kind": "how-to",
+       "covered_by": [
+        "Key Length",
+        "The Equivalent Ledger",
+        "The Wolf Interval"
+       ],
+       "n": 3
+      },
+      {
+       "id": "basic-operations-how-to-find-the-greatest-common-factor-of-a-set-of-numbers",
+       "label": "How to find the greatest common factor of a set of numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Plaza Pavers",
+        "Fret Board",
+        "The Plaza Bid",
+        "The Equivalent Ledger"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Division",
+     "skills": [
+      {
+       "id": "basic-operations-division",
+       "label": "Division",
+       "kind": "term",
+       "covered_by": [
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Archery Camp",
+        "Airstrike",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Casino Owner",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Medical Statistician",
+        "The Placement Test",
+        "Boulderfield"
+       ],
+       "n": 31
+      },
+      {
+       "id": "basic-operations-quotient",
+       "label": "Quotient",
+       "kind": "term",
+       "covered_by": [
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Archery Camp",
+        "Airstrike",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 22
+      },
+      {
+       "id": "basic-operations-how-to-divide-with-single-digit-quotients",
+       "label": "How to divide with single-digit quotients",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Archery Camp",
+        "Airstrike",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 21
+      },
+      {
+       "id": "basic-operations-how-to-divide-a-multi-digit-number-by-a-single-digit-number",
+       "label": "How to divide a multi-digit number by a single-digit number",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Bathroom Problems"
+       ],
+       "n": 20
+      },
+      {
+       "id": "basic-operations-how-to-divide-a-multi-digit-number-by-a-2-digit-number",
+       "label": "How to divide a multi-digit number by a 2-digit number",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Casino Owner",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Medical Statistician",
+        "Bathroom Problems"
+       ],
+       "n": 27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Fractions",
+   "groups": [
+    {
+     "group": "Understanding Fractions",
+     "skills": [
+      {
+       "id": "fractions-fractions",
+       "label": "Fractions",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Nuclear Waste",
+        "Catering",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Wildfire"
+       ],
+       "n": 8
+      },
+      {
+       "id": "fractions-numerator",
+       "label": "Numerator",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Catering",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Wildfire"
+       ],
+       "n": 7
+      },
+      {
+       "id": "fractions-denominator",
+       "label": "Denominator",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Catering",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Wildfire"
+       ],
+       "n": 7
+      },
+      {
+       "id": "fractions-equivalent-fractions",
+       "label": "Equivalent Fractions",
+       "kind": "term",
+       "covered_by": [
+        "Catering",
+        "Wildfire",
+        "The Special Order"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-simplify",
+       "label": "Simplify",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "Catering",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "fractions-improper-fraction",
+       "label": "Improper Fraction",
+       "kind": "term",
+       "covered_by": [
+        "Catering",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-mixed-number",
+       "label": "Mixed Number",
+       "kind": "term",
+       "covered_by": [
+        "Catering",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-how-to-find-equivalent-fractions",
+       "label": "How to find equivalent fractions",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "Wildfire",
+        "The Special Order"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-how-to-simplify-a-fraction",
+       "label": "How to simplify a fraction",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "Wildfire",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "fractions-how-to-convert-an-improper-fraction-to-a-mixed-number",
+       "label": "How to convert an improper fraction to a mixed number",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-how-to-convert-a-mixed-number-to-an-improper-fraction",
+       "label": "How to convert a mixed number to an improper fraction",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Special Order",
+        "The Referral Cut"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Addition And Subtraction Of Fractions",
+     "skills": [
+      {
+       "id": "fractions-how-to-add-fractions",
+       "label": "How to add fractions",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Interconnection Queue"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-add-with-mixed-numbers",
+       "label": "How to add with mixed numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Interconnection Queue",
+        "The Fold Line"
+       ],
+       "n": 3
+      },
+      {
+       "id": "fractions-how-to-subtract-fractions",
+       "label": "How to subtract fractions",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Interconnection Queue"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-subtract-with-mixed-numbers",
+       "label": "How to subtract with mixed numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Interconnection Queue"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Multiplication Of Fractions",
+     "skills": [
+      {
+       "id": "fractions-how-to-multiply-a-fraction-and-a-whole-number",
+       "label": "How to multiply a fraction and a whole number",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Referral Cut"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-multiply-two-fractions",
+       "label": "How to multiply two fractions",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "The Referral Cut"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-multiply-a-fraction-and-a-mixed-number",
+       "label": "How to multiply a fraction and a mixed number",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Downbeat Split",
+        "The Referral Cut",
+        "The Fold Line"
+       ],
+       "n": 4
+      },
+      {
+       "id": "fractions-how-to-multiply-two-mixed-numbers",
+       "label": "How to multiply two mixed numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "The Downbeat Split",
+        "The Referral Cut"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Division Of Fractions",
+     "skills": [
+      {
+       "id": "fractions-how-to-divide-a-fraction-by-a-whole-number",
+       "label": "How to divide a fraction by a whole number",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Wolf Interval"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-divide-a-whole-number-by-a-fraction",
+       "label": "How to divide a whole number by a fraction",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Wolf Interval"
+       ],
+       "n": 2
+      },
+      {
+       "id": "fractions-how-to-divide-a-fraction-by-a-fraction",
+       "label": "How to divide a fraction by a fraction",
+       "kind": "how-to",
+       "covered_by": [
+        "The Downbeat Split"
+       ],
+       "n": 1
+      },
+      {
+       "id": "fractions-how-to-divide-fractions-and-mixed-numbers",
+       "label": "How to divide fractions and mixed numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Apron Order",
+        "The Downbeat Split"
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Advanced Numbers",
+   "groups": [
+    {
+     "group": "Decimals",
+     "skills": [
+      {
+       "id": "advanced-numbers-decimal",
+       "label": "Decimal",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Cinema",
+        "Casino Owner",
+        "Life Insurance",
+        "Phone Plans",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Travel Planner",
+        "Driving Age",
+        "The Hundredth"
+       ],
+       "n": 37
+      },
+      {
+       "id": "advanced-numbers-decimal-number",
+       "label": "Decimal Number",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Insurance"
+       ],
+       "n": 25
+      },
+      {
+       "id": "advanced-numbers-how-to-read-decimal-numbers",
+       "label": "How to read decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 22
+      },
+      {
+       "id": "advanced-numbers-how-to-convert-decimal-numbers-to-fractions",
+       "label": "How to convert decimal numbers to fractions",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Catering",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-numbers-how-to-convert-fractions-to-decimal-numbers",
+       "label": "How to convert fractions to decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Catering",
+        "Rent Vs. Own",
+        "Movie Executive"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-numbers-how-to-add-decimal-numbers",
+       "label": "How to add decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Fast Food",
+        "Travel Planner",
+        "The Lease Break",
+        "Driving Age"
+       ],
+       "n": 33
+      },
+      {
+       "id": "advanced-numbers-how-to-subtract-decimal-numbers",
+       "label": "How to subtract decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Air Traffic Controller",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Fast Food",
+        "Travel Planner",
+        "Driving Age",
+        "The Hundredth"
+       ],
+       "n": 33
+      },
+      {
+       "id": "advanced-numbers-how-to-multiply-decimal-numbers",
+       "label": "How to multiply decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Cinema",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Life Insurance",
+        "Wildfire",
+        "AirBnb Or Landlord",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Urban Planner",
+        "Roofline Call",
+        "Travel Planner",
+        "Player Of The Year",
+        "The Bandstand Angle",
+        "The Sightline Vote",
+        "The Mirror Cut",
+        "Kite Cut",
+        "Creek Span",
+        "Driving Age",
+        "The Hundredth"
+       ],
+       "n": 43
+      },
+      {
+       "id": "advanced-numbers-how-to-divide-decimal-numbers",
+       "label": "How to divide decimal numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Baseball Lineup",
+        "Vent Cap",
+        "Casino Owner",
+        "A Coach's Dilemma",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Roofline Call",
+        "Player Of The Year",
+        "The Placement Test",
+        "The Transfer Window",
+        "The Lease Break",
+        "The Bandstand Angle",
+        "The Sightline Vote",
+        "The Mirror Cut",
+        "Kite Cut",
+        "Creek Span",
+        "The Hundredth"
+       ],
+       "n": 38
+      }
+     ]
+    },
+    {
+     "group": "Percents",
+     "skills": [
+      {
+       "id": "advanced-numbers-percent",
+       "label": "Percent",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Baseball Lineup",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Fast Food",
+        "Biostatician",
+        "Caribbean Internet Cafe",
+        "Electoral College",
+        "Medical Transport",
+        "Robotics Engineer",
+        "House Plans",
+        "Nuclear Waste",
+        "Cinema",
+        "Casino Owner",
+        "Payroll 2.0",
+        "Life Insurance",
+        "Phone Plans",
+        "Foreign Travel",
+        "Airplane Manufacturer",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Urban Planner",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Psychologist",
+        "Bathroom Problems",
+        "Travel Planner",
+        "College Football Playoff Committee",
+        "The Enclosure Call",
+        "The Placement Test",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Bracket Cliff",
+        "The Attribution Sample",
+        "The Plaza Bid",
+        "The Lease Break",
+        "The Bracket Bet",
+        "The Minimum-Payment Trap",
+        "Free Money, With Strings",
+        "The Quiet Thief",
+        "How Long Can We Last",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "FlowState",
+        "The Hundredth",
+        "The Gijon Rule"
+       ],
+       "n": 69
+      },
+      {
+       "id": "advanced-numbers-how-to-convert-percents-to-numbers",
+       "label": "How to convert percents to numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Baseball Lineup",
+        "College Admissions",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Casino Owner",
+        "AirBnb Or Landlord",
+        "Insurance",
+        "Free Money, With Strings",
+        "The Quiet Thief"
+       ],
+       "n": 20
+      },
+      {
+       "id": "advanced-numbers-how-to-convert-numbers-to-percents",
+       "label": "How to convert numbers to percents",
+       "kind": "how-to",
+       "covered_by": [
+        "A Coach's Dilemma",
+        "Baseball Lineup",
+        "Seton Hall",
+        "College Admissions",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Payroll 2.0",
+        "Airplane Manufacturer",
+        "Airstrike",
+        "Redrawing Lines",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Food Rationing",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Urban Planner",
+        "Fast Food",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Psychologist",
+        "Bathroom Problems",
+        "Electoral College",
+        "Travel Planner",
+        "College Football Playoff Committee",
+        "How Long Can We Last",
+        "Dice Roll",
+        "The Weekly Rate",
+        "FlowState",
+        "The Hundredth",
+        "The Gijon Rule"
+       ],
+       "n": 44
+      },
+      {
+       "id": "advanced-numbers-how-to-find-the-percent-of-a-number",
+       "label": "How to find the percent of a number",
+       "kind": "how-to",
+       "covered_by": [
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Cold Chain",
+        "Robotics Engineer",
+        "Plaza Pavers",
+        "Company Front",
+        "Vent Cap",
+        "Apron Order",
+        "Survey Corner",
+        "Field Watch",
+        "Key Length",
+        "The Keyspace Decision",
+        "The Optimal Can",
+        "The Sunset Ramp",
+        "Wind Triangle",
+        "Cinema",
+        "Casino Owner",
+        "Payroll 2.0",
+        "Life Insurance",
+        "Phone Plans",
+        "Foreign Travel",
+        "Airplane Manufacturer",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Navigation",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Medical Statistician",
+        "Urban Planner",
+        "Fast Food",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Bathroom Problems",
+        "Electoral College",
+        "Deluge Gun",
+        "Roofline Call",
+        "Travel Planner",
+        "The Enclosure Call",
+        "The Placement Test",
+        "Crosswind Cut",
+        "The Late Run",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Bracket Cliff",
+        "The Stake-Out",
+        "The Attribution Sample",
+        "The Plaza Bid",
+        "The Deferred Repair",
+        "The Lease Break",
+        "The Bracket Bet",
+        "The Minimum-Payment Trap",
+        "Deductible Roulette",
+        "Free Money, With Strings",
+        "The Quiet Thief",
+        "How Long Can We Last",
+        "The Correction Window",
+        "The Painted Gallon",
+        "The Marginal Call",
+        "The Bandstand Angle",
+        "The Custom Die",
+        "The Sightline Vote",
+        "The Mirror Cut",
+        "The Setpoint Call",
+        "The Equivalent Ledger",
+        "Fizzer Order",
+        "Kite Cut",
+        "Creek Span",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "The Sample Plan",
+        "FlowState",
+        "The Point Cloud Match",
+        "The Trophy and the Table",
+        "Protein Per Dollar"
+       ],
+       "n": 91
+      },
+      {
+       "id": "advanced-numbers-how-to-find-a-whole-given-the-percent-and-the-part-of-the-whole",
+       "label": "How to find a whole given the percent and the part of the whole",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "AirBnb Or Landlord",
+        "The Lease Break",
+        "How Long Can We Last"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Integers",
+     "skills": [
+      {
+       "id": "advanced-numbers-integer",
+       "label": "Integer",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Investment Portfolio",
+        "Boulderfield"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-numbers-positive-number",
+       "label": "Positive Number",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Investment Portfolio",
+        "Boulderfield"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-numbers-negative-number",
+       "label": "Negative Number",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Investment Portfolio",
+        "Player Of The Year",
+        "Boulderfield",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "advanced-numbers-how-to-add-with-negative-numbers",
+       "label": "How to add with negative numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Airstrike",
+        "Investment Portfolio",
+        "Boulderfield",
+        "The Gijon Rule"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-numbers-how-to-subtract-with-negative-numbers",
+       "label": "How to subtract with negative numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Airstrike",
+        "Investment Portfolio",
+        "Field Watch",
+        "Player Of The Year",
+        "Boulderfield"
+       ],
+       "n": 5
+      },
+      {
+       "id": "advanced-numbers-how-to-multiply-with-negative-numbers",
+       "label": "How to multiply with negative numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Investment Portfolio",
+        "Player Of The Year"
+       ],
+       "n": 2
+      },
+      {
+       "id": "advanced-numbers-how-to-divide-with-negative-numbers",
+       "label": "How to divide with negative numbers",
+       "kind": "how-to",
+       "covered_by": [
+        "Investment Portfolio",
+        "Player Of The Year"
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Geometry",
+   "groups": [
+    {
+     "group": "Fundamentals Of Geometry",
+     "skills": [
+      {
+       "id": "geometry-2-dimensional",
+       "label": "2-Dimensional",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-point",
+       "label": "Point",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Wildfire",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-line",
+       "label": "Line",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Driving Age"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-line-segment",
+       "label": "Line Segment",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Wildfire",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-ray",
+       "label": "Ray",
+       "kind": "term",
+       "covered_by": [
+        "Roofline Call",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-vertex",
+       "label": "Vertex",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Roofline Call",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-angle",
+       "label": "Angle",
+       "kind": "term",
+       "covered_by": [
+        "Castle Security",
+        "Airplane Manufacturer",
+        "The Late Run"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-degree",
+       "label": "Degree",
+       "kind": "term",
+       "covered_by": [
+        "Castle Security",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-side",
+       "label": "Side",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-acute-angle",
+       "label": "Acute Angle",
+       "kind": "term",
+       "covered_by": [
+        "Roofline Call",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-obtuse-angle",
+       "label": "Obtuse Angle",
+       "kind": "term",
+       "covered_by": [
+        "Roofline Call",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-right-angle",
+       "label": "Right Angle",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-interior",
+       "label": "Interior",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-exterior",
+       "label": "Exterior",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-parallel-lines",
+       "label": "Parallel Lines",
+       "kind": "term",
+       "covered_by": [
+        "Urban Planner",
+        "Roofline Call",
+        "The Sightline Vote",
+        "Kite Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-perpendicular-lines",
+       "label": "Perpendicular Lines",
+       "kind": "term",
+       "covered_by": [
+        "Urban Planner",
+        "Roofline Call",
+        "The Sightline Vote",
+        "Kite Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-transversal-line",
+       "label": "Transversal Line",
+       "kind": "term",
+       "covered_by": [
+        "Survey Corner",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-fundamentals-of-geometry-congruent",
+       "label": "Congruent",
+       "kind": "term",
+       "covered_by": [
+        "Vent Cap",
+        "The Stake-Out",
+        "The Sightline Vote",
+        "Kite Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-supplementary-angles",
+       "label": "Supplementary Angles",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-complementary-angles",
+       "label": "Complementary Angles",
+       "kind": "term",
+       "covered_by": [
+        "Roofline Call",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-vertical-angles",
+       "label": "Vertical Angles",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-adjacent-angles",
+       "label": "Adjacent Angles",
+       "kind": "term",
+       "covered_by": [
+        "Roofline Call",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-find-angle-measures-of-intersecting-lines",
+       "label": "How to find angle measures of intersecting lines",
+       "kind": "how-to",
+       "covered_by": [
+        "Survey Corner",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-find-angle-measures-given-parallel-lines-a-transversal-line-and-at-least-one-an",
+       "label": "How to find angle measures given parallel lines, a transversal line and at least one angle measure",
+       "kind": "how-to",
+       "covered_by": [
+        "Survey Corner",
+        "The Stake-Out",
+        "The Sightline Vote"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Triangles",
+     "skills": [
+      {
+       "id": "geometry-triangle",
+       "label": "Triangle",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "Airplane Manufacturer",
+        "Creek Span"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-acute-triangle",
+       "label": "Acute Triangle",
+       "kind": "term",
+       "covered_by": [
+        "Survey Corner",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-obtuse-triangle",
+       "label": "Obtuse Triangle",
+       "kind": "term",
+       "covered_by": [
+        "Survey Corner",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-right-triangle",
+       "label": "Right Triangle",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Airplane Manufacturer",
+        "Robotics Engineer",
+        "Wind Triangle",
+        "Urban Planner"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-leg",
+       "label": "Leg",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-hypotenuse",
+       "label": "Hypotenuse",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Airplane Manufacturer",
+        "Robotics Engineer",
+        "Urban Planner"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-equilateral-triangle",
+       "label": "Equilateral Triangle",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-scalene-triangle",
+       "label": "Scalene Triangle",
+       "kind": "term",
+       "covered_by": [
+        "Survey Corner",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-triangle-inequality-theorem",
+       "label": "Triangle Inequality Theorem",
+       "kind": "term",
+       "covered_by": [
+        "Robotics Engineer",
+        "Creek Span",
+        "Patrol Triangle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-pythagorean-theorem",
+       "label": "Pythagorean Theorem",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Airplane Manufacturer",
+        "Robotics Engineer",
+        "Wind Triangle",
+        "Urban Planner",
+        "The Bandstand Angle"
+       ],
+       "n": 6
+      }
+     ]
+    },
+    {
+     "group": "Quadrilaterals And Polygons",
+     "skills": [
+      {
+       "id": "geometry-polygon",
+       "label": "Polygon",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-pentagon",
+       "label": "Pentagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-hexagon",
+       "label": "Hexagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Plaza Bid",
+        "The Bandstand Angle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-heptagon",
+       "label": "Heptagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-octagon",
+       "label": "Octagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Plaza Bid",
+        "The Bandstand Angle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-nonagon",
+       "label": "Nonagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-decagon",
+       "label": "Decagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-dodecagon",
+       "label": "Dodecagon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-n-gon",
+       "label": "N-gon",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers"
+       ],
+       "n": 1
+      },
+      {
+       "id": "geometry-convex",
+       "label": "Convex",
+       "kind": "term",
+       "covered_by": [
+        "Urban Planner",
+        "Gerrymandering",
+        "The Irregular Boundary",
+        "The Bandstand Angle"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-concave",
+       "label": "Concave",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "The Irregular Boundary"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-regular-polygon",
+       "label": "Regular Polygon",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Plaza Pavers",
+        "The Plaza Bid",
+        "The Bandstand Angle"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-irregular-polygon",
+       "label": "Irregular Polygon",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "The Irregular Boundary",
+        "The Bandstand Angle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-quadrilateral",
+       "label": "Quadrilateral",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "The Irregular Boundary",
+        "The Bandstand Angle",
+        "Kite Cut"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-parallelogram",
+       "label": "Parallelogram",
+       "kind": "term",
+       "covered_by": [
+        "The Irregular Boundary",
+        "Kite Cut"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-rhombus",
+       "label": "Rhombus",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Kite Cut"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-rectangle",
+       "label": "Rectangle",
+       "kind": "term",
+       "covered_by": [
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-square",
+       "label": "Square",
+       "kind": "term",
+       "covered_by": [
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-trapezoid",
+       "label": "Trapezoid",
+       "kind": "term",
+       "covered_by": [
+        "Archery Camp",
+        "The Bandstand Angle"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-kite",
+       "label": "Kite",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Kite Cut"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-sum-of-the-interior-angles-of-a-polygon-theorem",
+       "label": "Sum of the interior angles of a polygon theorem",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Plaza Bid",
+        "The Bandstand Angle"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-find-the-measure-of-an-interior-angle-of-a-polygon-given-the-other-angles",
+       "label": "How to find the measure of an interior angle of a polygon given the other angles",
+       "kind": "how-to",
+       "covered_by": [
+        "Plaza Pavers",
+        "Survey Corner",
+        "The Plaza Bid",
+        "The Bandstand Angle"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Circles",
+     "skills": [
+      {
+       "id": "geometry-center-of-a-circle",
+       "label": "Center Of A Circle",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-radius",
+       "label": "Radius",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "The Enclosure Call",
+        "The Painted Gallon"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-diameter",
+       "label": "Diameter",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-circumference",
+       "label": "Circumference",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-pi",
+       "label": "Pi",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "The Enclosure Call"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Perimeter And Area",
+     "skills": [
+      {
+       "id": "geometry-perimeter",
+       "label": "Perimeter",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Gerrymandering"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-area",
+       "label": "Area",
+       "kind": "term",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Plaza Pavers",
+        "Carpenter",
+        "Urban Planner",
+        "Gerrymandering",
+        "Kite Cut",
+        "Patrol Triangle"
+       ],
+       "n": 12
+      },
+      {
+       "id": "geometry-how-to-find-the-measure-of-the-perimeter-of-a-polygon",
+       "label": "How to find the measure of the perimeter of a polygon",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Gerrymandering"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-how-to-find-the-measure-of-the-circumference-of-a-circle",
+       "label": "How to find the measure of the circumference of a circle",
+       "kind": "how-to",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-how-to-find-the-area-of-a-rectangle",
+       "label": "How to find the area of a rectangle",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Carpenter",
+        "Urban Planner"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-how-to-find-the-area-of-a-triangle",
+       "label": "How to find the area of a triangle",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Airplane Manufacturer",
+        "Wildfire"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-area-of-a-regular-polygon",
+       "label": "How to find the area of a regular polygon",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "Archery Camp",
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Plaza Pavers"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-how-to-find-the-area-of-a-circle",
+       "label": "How to find the area of a circle",
+       "kind": "how-to",
+       "covered_by": [
+        "Nuclear Waste",
+        "Castle Security",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Gerrymandering"
+       ],
+       "n": 5
+      }
+     ]
+    },
+    {
+     "group": "Visual Perceptibility",
+     "skills": [
+      {
+       "id": "geometry-3-dimensional",
+       "label": "3-Dimensional",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Airplane Manufacturer",
+        "Wildfire",
+        "Vent Cap",
+        "The Enclosure Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-net",
+       "label": "Net",
+       "kind": "term",
+       "covered_by": [
+        "Airplane Manufacturer",
+        "Vent Cap",
+        "The Custom Die"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-face",
+       "label": "Face",
+       "kind": "term",
+       "covered_by": [
+        "Vent Cap",
+        "The Custom Die"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-edge",
+       "label": "Edge",
+       "kind": "term",
+       "covered_by": [
+        "Vent Cap",
+        "The Custom Die"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-pyramid",
+       "label": "Pyramid",
+       "kind": "term",
+       "covered_by": [
+        "Vent Cap",
+        "The Custom Die",
+        "Fizzer Order"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-prism",
+       "label": "Prism",
+       "kind": "term",
+       "covered_by": [
+        "Cold Chain",
+        "Nuclear Waste",
+        "The Custom Die"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-cone",
+       "label": "Cone",
+       "kind": "term",
+       "covered_by": [
+        "The Enclosure Call",
+        "The Custom Die",
+        "Fizzer Order"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-cylinder",
+       "label": "Cylinder",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "The Painted Gallon",
+        "The Custom Die"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-sphere",
+       "label": "Sphere",
+       "kind": "term",
+       "covered_by": [
+        "The Enclosure Call",
+        "The Painted Gallon",
+        "The Custom Die",
+        "Fizzer Order"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-draw-the-net-of-a-3-d-shape",
+       "label": "How to draw the net of a 3-D shape",
+       "kind": "how-to",
+       "covered_by": [
+        "Vent Cap",
+        "The Custom Die"
+       ],
+       "n": 2
+      },
+      {
+       "id": "geometry-how-to-name-a-3-d-shape",
+       "label": "How to name a 3-D shape",
+       "kind": "how-to",
+       "covered_by": [
+        "Vent Cap",
+        "The Enclosure Call",
+        "The Custom Die"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Surface Area And Volume",
+     "skills": [
+      {
+       "id": "geometry-surface-area",
+       "label": "Surface Area",
+       "kind": "term",
+       "covered_by": [
+        "Wildfire",
+        "Cold Chain",
+        "Nuclear Waste",
+        "The Enclosure Call",
+        "The Cooling Curve",
+        "The Painted Gallon",
+        "The Custom Die",
+        "Fizzer Order",
+        "Mooring Choice"
+       ],
+       "n": 9
+      },
+      {
+       "id": "geometry-volume",
+       "label": "Volume",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Cold Chain",
+        "The Painted Gallon",
+        "The Custom Die",
+        "Fizzer Order",
+        "Mooring Choice"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-how-to-find-the-surface-area-of-a-prism",
+       "label": "How to find the surface area of a prism",
+       "kind": "how-to",
+       "covered_by": [
+        "Wildfire",
+        "Cold Chain",
+        "The Custom Die"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-find-the-surface-area-of-a-pyramid",
+       "label": "How to find the surface area of a pyramid",
+       "kind": "how-to",
+       "covered_by": [
+        "Wildfire",
+        "Fizzer Order",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-surface-area-of-a-cylinder",
+       "label": "How to find the surface area of a cylinder",
+       "kind": "how-to",
+       "covered_by": [
+        "Nuclear Waste",
+        "The Painted Gallon",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-volume-of-a-prism",
+       "label": "How to find the volume of a prism",
+       "kind": "how-to",
+       "covered_by": [
+        "Nuclear Waste",
+        "Cold Chain",
+        "The Custom Die"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-find-the-volume-of-a-pyramid",
+       "label": "How to find the volume of a pyramid",
+       "kind": "how-to",
+       "covered_by": [
+        "The Cooling Curve",
+        "Fizzer Order",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-volume-of-a-cylinder",
+       "label": "How to find the volume of a cylinder",
+       "kind": "how-to",
+       "covered_by": [
+        "Nuclear Waste",
+        "The Painted Gallon",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-volume-of-a-cone",
+       "label": "How to find the volume of a cone",
+       "kind": "how-to",
+       "covered_by": [
+        "The Cooling Curve",
+        "Fizzer Order",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-find-the-volume-of-a-sphere",
+       "label": "How to find the volume of a sphere",
+       "kind": "how-to",
+       "covered_by": [
+        "The Painted Gallon",
+        "Fizzer Order",
+        "Mooring Choice",
+        "The Culling Volume"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Coordinate Plane",
+     "skills": [
+      {
+       "id": "geometry-coordinate-plane",
+       "label": "Coordinate Plane",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Robotics Engineer",
+        "Urban Planner",
+        "Pixel Snap"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-x-axis",
+       "label": "X-Axis",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Urban Planner"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-y-axis",
+       "label": "Y-Axis",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Urban Planner"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-origin",
+       "label": "Origin",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Urban Planner",
+        "Pixel Snap"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-quadrant",
+       "label": "Quadrant",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Urban Planner",
+        "Pixel Snap",
+        "The Point Cloud Match"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-coordinate-pair-also-ordered-pair",
+       "label": "Coordinate Pair (also Ordered Pair)",
+       "kind": "term",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Robotics Engineer",
+        "Urban Planner",
+        "The Point Cloud Match"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-how-to-graph-a-coordinate-pair-on-the-coordinate-plane",
+       "label": "How to graph a coordinate pair on the coordinate plane",
+       "kind": "how-to",
+       "covered_by": [
+        "Airstrike",
+        "Seton Hall",
+        "Movie Executive",
+        "Investment Portfolio",
+        "Robotics Engineer",
+        "Carpenter",
+        "Urban Planner"
+       ],
+       "n": 7
+      },
+      {
+       "id": "geometry-how-to-find-the-distance-between-two-coordinate-pairs-on-a-coordinate-plane",
+       "label": "How to find the distance between two coordinate pairs on a coordinate plane",
+       "kind": "how-to",
+       "covered_by": [
+        "Airstrike",
+        "Robotics Engineer",
+        "Urban Planner",
+        "The Point Cloud Match"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Transformations",
+     "skills": [
+      {
+       "id": "geometry-transformation",
+       "label": "Transformation",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Company Front",
+        "The Repeat Match",
+        "Pixel Snap",
+        "The Point Cloud Match"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-congruent",
+       "label": "Congruent",
+       "kind": "term",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "Pixel Snap",
+        "The Point Cloud Match",
+        "The Fold Line",
+        "Grade Rule"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-similar",
+       "label": "Similar",
+       "kind": "term",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "Pixel Snap",
+        "The Point Cloud Match",
+        "Grade Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-translation",
+       "label": "Translation",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Pixel Snap",
+        "The Point Cloud Match"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-symmetry",
+       "label": "Symmetry",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "The Fold Line"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-line-of-symmetry",
+       "label": "Line Of Symmetry",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "The Fold Line"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-reflection",
+       "label": "Reflection",
+       "kind": "term",
+       "covered_by": [
+        "Logic",
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "The Point Cloud Match",
+        "The Fold Line"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-rotation",
+       "label": "Rotation",
+       "kind": "term",
+       "covered_by": [
+        "Logic",
+        "Plaza Pavers",
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "The Point Cloud Match"
+       ],
+       "n": 6
+      },
+      {
+       "id": "geometry-clockwise",
+       "label": "Clockwise",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Company Front",
+        "The Repeat Match"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-counter-clockwise",
+       "label": "Counter-Clockwise",
+       "kind": "term",
+       "covered_by": [
+        "Plaza Pavers",
+        "Company Front",
+        "The Repeat Match"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-dilation",
+       "label": "Dilation",
+       "kind": "term",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Pixel Snap",
+        "Grade Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-scale-factor",
+       "label": "Scale Factor",
+       "kind": "term",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Pixel Snap",
+        "Grade Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-how-to-translate-a-figure-on-the-coordinate-plane",
+       "label": "How to translate a figure on the coordinate plane",
+       "kind": "how-to",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Pixel Snap"
+       ],
+       "n": 4
+      },
+      {
+       "id": "geometry-how-to-reflect-a-figure-across-the-x-axis",
+       "label": "How to reflect a figure across the X-Axis",
+       "kind": "how-to",
+       "covered_by": [
+        "Plaza Pavers",
+        "The Repeat Match",
+        "The Mirror Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-reflect-a-figure-across-the-y-axis",
+       "label": "How to reflect a figure across the Y-Axis",
+       "kind": "how-to",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "Pixel Snap",
+        "The Point Cloud Match",
+        "The Fold Line"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-how-to-rotate-a-figure-on-the-coordinate-plane-90-degrees-clockwise",
+       "label": "How to rotate a figure on the coordinate plane 90 degrees clockwise",
+       "kind": "how-to",
+       "covered_by": [
+        "Plaza Pavers",
+        "Company Front",
+        "The Repeat Match"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-rotate-a-figure-on-the-coordinate-plane-90-degrees-counterclockwise",
+       "label": "How to rotate a figure on the coordinate plane 90 degrees counterclockwise",
+       "kind": "how-to",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-rotate-a-figure-on-the-coordinate-plane-180-degrees",
+       "label": "How to rotate a figure on the coordinate plane 180 degrees",
+       "kind": "how-to",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut"
+       ],
+       "n": 3
+      },
+      {
+       "id": "geometry-how-to-dilate-a-figure-on-the-coordinate-plane-given-a-scale-factor",
+       "label": "How to dilate a figure on the coordinate plane given a scale factor",
+       "kind": "how-to",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Pixel Snap",
+        "Grade Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "geometry-how-to-find-the-scale-factor-of-a-dilation",
+       "label": "How to find the scale factor of a dilation",
+       "kind": "how-to",
+       "covered_by": [
+        "Company Front",
+        "The Repeat Match",
+        "The Mirror Cut",
+        "Grade Rule"
+       ],
+       "n": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Measurement",
+   "groups": [
+    {
+     "group": "Estimating Amounts",
+     "skills": [
+      {
+       "id": "measurement-rounding",
+       "label": "Rounding",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Air Traffic Controller",
+        "Life Insurance",
+        "Phone Plans",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Player Of The Year",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "The Hundredth"
+       ],
+       "n": 40
+      },
+      {
+       "id": "measurement-estimating",
+       "label": "Estimating",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "The Hundredth"
+       ],
+       "n": 26
+      },
+      {
+       "id": "measurement-how-to-round-a-number-to-a-specified-place-value",
+       "label": "How to round a number to a specified place value",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "A Coach's Dilemma",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Air Traffic Controller",
+        "Life Insurance",
+        "Phone Plans",
+        "AirBnb Or Landlord",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Urban Planner",
+        "Player Of The Year",
+        "Dice Roll",
+        "Boulderfield",
+        "The Weekly Rate",
+        "The Hundredth"
+       ],
+       "n": 40
+      }
+     ]
+    },
+    {
+     "group": "Ratios And Proportions",
+     "skills": [
+      {
+       "id": "measurement-ratio",
+       "label": "Ratio",
+       "kind": "term",
+       "covered_by": [
+        "College Admissions",
+        "Catering",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Cold Chain",
+        "Payroll 2.0",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Navigation",
+        "Food Rationing",
+        "Medical Transport",
+        "Acton Survey",
+        "Urban Planner",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Psychologist",
+        "Bathroom Problems",
+        "Electoral College",
+        "Fret Board",
+        "The Lease Break",
+        "How Long Can We Last",
+        "FlowState",
+        "The Point Cloud Match",
+        "The Hundredth",
+        "Protein Per Dollar"
+       ],
+       "n": 31
+      },
+      {
+       "id": "measurement-proportion",
+       "label": "Proportion",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Wildfire",
+        "Investment Portfolio",
+        "Fast Food",
+        "Air Traffic Controller",
+        "Payroll 2.0",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Food Rationing",
+        "Medical Transport",
+        "Acton Survey",
+        "Urban Planner",
+        "Gerrymandering",
+        "Bathroom Problems",
+        "Electoral College",
+        "The Lease Break",
+        "How Long Can We Last",
+        "Dice Roll",
+        "FlowState"
+       ],
+       "n": 21
+      },
+      {
+       "id": "measurement-how-to-find-equivalent-ratios",
+       "label": "How to find equivalent ratios",
+       "kind": "how-to",
+       "covered_by": [
+        "Catering",
+        "Wildfire",
+        "Cold Chain",
+        "Payroll 2.0",
+        "Food Rationing",
+        "Bathroom Problems",
+        "Fret Board",
+        "Protein Per Dollar"
+       ],
+       "n": 8
+      },
+      {
+       "id": "measurement-how-to-find-a-missing-amount-in-a-proportion",
+       "label": "How to find a missing amount in a proportion",
+       "kind": "how-to",
+       "covered_by": [
+        "Wildfire",
+        "Catering",
+        "Air Traffic Controller",
+        "AirBnb Or Landlord",
+        "Navigation",
+        "Acton Survey",
+        "Urban Planner",
+        "Gerrymandering",
+        "Bathroom Problems",
+        "Electoral College",
+        "How Long Can We Last",
+        "Dice Roll",
+        "FlowState",
+        "Patrol Triangle"
+       ],
+       "n": 14
+      }
+     ]
+    },
+    {
+     "group": "Units",
+     "skills": [
+      {
+       "id": "measurement-unit",
+       "label": "Unit",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "Airstrike",
+        "College Admissions",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Cold Chain",
+        "Robotics Engineer",
+        "Air Traffic Controller",
+        "Phone Plans",
+        "Navigation",
+        "Food Rationing",
+        "Medical Transport",
+        "Bathroom Problems",
+        "Driving Age",
+        "The Hundredth"
+       ],
+       "n": 29
+      },
+      {
+       "id": "measurement-currency",
+       "label": "Currency",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Archery Camp",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Investment Portfolio",
+        "Fast Food",
+        "Insurance Actuary",
+        "Phone Plans",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Carpenter",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Medical Statistician",
+        "Driving Age"
+       ],
+       "n": 27
+      },
+      {
+       "id": "measurement-volume",
+       "label": "Volume",
+       "kind": "term",
+       "covered_by": [
+        "Nuclear Waste",
+        "Cold Chain"
+       ],
+       "n": 2
+      },
+      {
+       "id": "measurement-weight",
+       "label": "Weight",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Cold Chain",
+        "Life Insurance Agent",
+        "Air Traffic Controller"
+       ],
+       "n": 4
+      },
+      {
+       "id": "measurement-distance",
+       "label": "Distance",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "Archery Camp",
+        "Airstrike",
+        "Nuclear Waste",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Wildfire",
+        "Heist",
+        "Cold Chain",
+        "Air Traffic Controller",
+        "Navigation",
+        "Urban Planner",
+        "The Fold Line"
+       ],
+       "n": 15
+      },
+      {
+       "id": "measurement-time",
+       "label": "Time",
+       "kind": "term",
+       "covered_by": [
+        "Family Trip",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Investment Portfolio",
+        "Heist",
+        "Cinema",
+        "Foreign Travel",
+        "Navigation",
+        "Acton Survey",
+        "Bathroom Problems",
+        "Driving Age"
+       ],
+       "n": 21
+      },
+      {
+       "id": "measurement-how-to-convert-between-units-of-time",
+       "label": "How to convert between units of time",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "Speeding",
+        "Heist",
+        "Cold Chain",
+        "Reroute Or Wait",
+        "Cinema",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Foreign Travel",
+        "Navigation",
+        "Food Rationing",
+        "Medical Transport",
+        "Acton Survey"
+       ],
+       "n": 15
+      },
+      {
+       "id": "measurement-how-to-convert-an-amount-from-one-unit-to-another-unit",
+       "label": "How to convert an amount from one unit to another unit",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "House Plans",
+        "Airstrike",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Cold Chain",
+        "Robotics Engineer",
+        "Air Traffic Controller",
+        "Foreign Travel",
+        "Carpenter",
+        "Navigation",
+        "Food Rationing",
+        "Medical Transport",
+        "Urban Planner",
+        "Bathroom Problems",
+        "The Stake-Out",
+        "The Fold Line",
+        "Driving Age",
+        "Revisit Gap",
+        "Grade Rule"
+       ],
+       "n": 21
+      },
+      {
+       "id": "measurement-how-to-convert-an-amount-with-compound-units",
+       "label": "How to convert an amount with compound units",
+       "kind": "how-to",
+       "covered_by": [
+        "House Plans",
+        "Airstrike",
+        "Wildfire",
+        "Heist",
+        "Cold Chain",
+        "The Keyspace Decision",
+        "The Optimal Can",
+        "The Sunset Ramp",
+        "Wind Triangle",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Food Rationing",
+        "Urban Planner",
+        "Bathroom Problems",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Correction Window",
+        "The Painted Gallon",
+        "Turbine Channel",
+        "Conjunction Call",
+        "The Hundredth"
+       ],
+       "n": 21
+      }
+     ]
+    },
+    {
+     "group": "Time",
+     "skills": [
+      {
+       "id": "measurement-how-to-add-and-subtract-time",
+       "label": "How to add and subtract time",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Airstrike",
+        "End Of Life",
+        "Catering",
+        "Castle Security",
+        "Speeding",
+        "Car Purchase",
+        "Airplane Manufacturer",
+        "Speed Climbing",
+        "Heist",
+        "Cinema",
+        "Air Traffic Controller",
+        "Foreign Travel",
+        "Navigation",
+        "Bathroom Problems",
+        "Travel Planner"
+       ],
+       "n": 16
+      },
+      {
+       "id": "measurement-how-to-multiply-and-divide-time",
+       "label": "How to multiply and divide time",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Airstrike",
+        "Catering",
+        "Castle Security",
+        "Speed Climbing",
+        "Cinema"
+       ],
+       "n": 6
+      },
+      {
+       "id": "measurement-how-to-find-elapsed-time",
+       "label": "How to find elapsed time",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Airstrike",
+        "End Of Life",
+        "Airplane Manufacturer",
+        "Heist",
+        "Cold Chain",
+        "Reroute Or Wait",
+        "Cinema",
+        "Foreign Travel",
+        "Navigation",
+        "Medical Transport",
+        "Bathroom Problems",
+        "Patrol Triangle"
+       ],
+       "n": 13
+      },
+      {
+       "id": "measurement-how-to-find-the-start-or-end-time-given-the-start-or-end-and-the-elapsed-time",
+       "label": "How to find the start or end time given the start or end and the elapsed time",
+       "kind": "how-to",
+       "covered_by": [
+        "Family Trip",
+        "Foreign Travel",
+        "Bathroom Problems"
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Advanced Operations",
+   "groups": [
+    {
+     "group": "Order Of Operations",
+     "skills": [
+      {
+       "id": "advanced-operations-operation",
+       "label": "Operation",
+       "kind": "term",
+       "covered_by": [
+        "Seton Hall",
+        "Phone Plan",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Boulderfield"
+       ],
+       "n": 7
+      },
+      {
+       "id": "advanced-operations-expression",
+       "label": "Expression",
+       "kind": "term",
+       "covered_by": [
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Insurance",
+        "Boulderfield"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-operations-equation",
+       "label": "Equation",
+       "kind": "term",
+       "covered_by": [
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Phone Plan",
+        "Fast Food",
+        "Boulderfield"
+       ],
+       "n": 7
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-an-expression-with-multiple-operations-without-exponents-or",
+       "label": "How to evaluate an expression with multiple operations without exponents (Order of Operations)",
+       "kind": "how-to",
+       "covered_by": [
+        "Seton Hall",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Electoral College",
+        "Travel Planner",
+        "Player Of The Year",
+        "Boulderfield"
+       ],
+       "n": 9
+      }
+     ]
+    },
+    {
+     "group": "Variables",
+     "skills": [
+      {
+       "id": "advanced-operations-variable",
+       "label": "Variable",
+       "kind": "term",
+       "covered_by": [
+        "Seton Hall",
+        "Car Purchase",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Health Insurance",
+        "Caribbean Internet Cafe",
+        "Phone Plan",
+        "Insurance",
+        "Fast Food",
+        "Crosswind Cut",
+        "The Mainline Margin",
+        "Boulderfield",
+        "The Weekly Rate"
+       ],
+       "n": 13
+      },
+      {
+       "id": "advanced-operations-constant",
+       "label": "Constant",
+       "kind": "term",
+       "covered_by": [
+        "Seton Hall",
+        "Car Purchase",
+        "Health Insurance",
+        "Insurance",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-operations-coefficient",
+       "label": "Coefficient",
+       "kind": "term",
+       "covered_by": [
+        "Seton Hall",
+        "Car Purchase",
+        "Health Insurance",
+        "Insurance",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-operations-term",
+       "label": "Term",
+       "kind": "term",
+       "covered_by": [
+        "Health Insurance",
+        "Insurance",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-operations-like-terms",
+       "label": "Like Terms",
+       "kind": "term",
+       "covered_by": [
+        "Field Watch",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-a-variable-expression-substitution-property",
+       "label": "How to evaluate a variable expression (Substitution Property)",
+       "kind": "how-to",
+       "covered_by": [
+        "Seton Hall",
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Health Insurance",
+        "Insurance",
+        "The Mainline Margin",
+        "Boulderfield",
+        "The Weekly Rate",
+        "The Hundredth",
+        "The Trophy and the Table"
+       ],
+       "n": 10
+      },
+      {
+       "id": "advanced-operations-how-to-add-and-subtract-an-expression-with-variables",
+       "label": "How to add and subtract an expression with variables",
+       "kind": "how-to",
+       "covered_by": [
+        "Field Watch",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-how-to-solve-a-one-step-equation",
+       "label": "How to solve a one-step equation",
+       "kind": "how-to",
+       "covered_by": [
+        "Fast Food",
+        "Electoral College",
+        "The Mainline Margin",
+        "Boulderfield",
+        "The Trophy and the Table"
+       ],
+       "n": 5
+      },
+      {
+       "id": "advanced-operations-distributive-property",
+       "label": "Distributive property",
+       "kind": "term",
+       "covered_by": [
+        "Field Watch",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-how-to-solve-a-multi-step-equation-with-a-variable-on-one-side",
+       "label": "How to solve a multi-step equation with a variable on one side",
+       "kind": "how-to",
+       "covered_by": [
+        "Field Watch",
+        "The Mainline Margin",
+        "Boulderfield",
+        "The Weekly Rate"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-operations-how-to-solve-a-multi-step-equation-with-a-variable-on-both-sides",
+       "label": "How to solve a multi-step equation with a variable on both sides",
+       "kind": "how-to",
+       "covered_by": [
+        "Fast Food",
+        "The Mainline Margin",
+        "The Weekly Rate"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Exponents",
+     "skills": [
+      {
+       "id": "advanced-operations-exponent-also-power",
+       "label": "Exponent (also Power)",
+       "kind": "term",
+       "covered_by": [
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Life Insurance",
+        "Fret Board",
+        "The Qubit Budget",
+        "The Bracket Bet",
+        "Free Money, With Strings",
+        "The Quiet Thief"
+       ],
+       "n": 8
+      },
+      {
+       "id": "advanced-operations-base",
+       "label": "Base",
+       "kind": "term",
+       "covered_by": [
+        "Car Purchase",
+        "The Qubit Budget",
+        "The Bracket Bet",
+        "The Quiet Thief"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-an-exponential-expression",
+       "label": "How to evaluate an exponential expression",
+       "kind": "how-to",
+       "covered_by": [
+        "Car Purchase",
+        "Rent Vs. Own",
+        "Life Insurance",
+        "Fret Board",
+        "The Qubit Budget",
+        "The Bracket Bet",
+        "Free Money, With Strings",
+        "The Quiet Thief"
+       ],
+       "n": 8
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-an-expression-with-multiple-operations-with-exponents-order",
+       "label": "How to evaluate an expression with multiple operations with exponents (Order Of Operations)",
+       "kind": "how-to",
+       "covered_by": [
+        "Rent Vs. Own",
+        "The Qubit Budget",
+        "The Bracket Bet",
+        "The Quiet Thief"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Scientific Notation, Factorial, Absolute Value",
+     "skills": [
+      {
+       "id": "advanced-operations-standard-notation",
+       "label": "Standard Notation",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "The Yield Die",
+        "Conjunction Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-scientific-notation",
+       "label": "Scientific Notation",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "Cold Chain",
+        "The Peg Line",
+        "The Yield Die",
+        "The Point Cloud Match",
+        "Conjunction Call"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-operations-factorial",
+       "label": "Factorial",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "The Schedule Explosion",
+        "Conjunction Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-absolute-value",
+       "label": "Absolute Value",
+       "kind": "term",
+       "covered_by": [
+        "Cold Chain",
+        "The Peg Line",
+        "Conjunction Call",
+        "The Hundredth"
+       ],
+       "n": 4
+      },
+      {
+       "id": "advanced-operations-how-to-write-a-number-in-standard-notation-given-its-scientific-notation",
+       "label": "How to write a number in standard notation given its scientific notation",
+       "kind": "how-to",
+       "covered_by": [
+        "Codebreaker",
+        "The Yield Die",
+        "Conjunction Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-how-to-write-a-number-in-scientific-notation-given-its-standard-notation",
+       "label": "How to write a number in scientific notation given its standard notation",
+       "kind": "how-to",
+       "covered_by": [
+        "Codebreaker",
+        "Cold Chain",
+        "The Peg Line",
+        "The Yield Die",
+        "The Point Cloud Match",
+        "Conjunction Call"
+       ],
+       "n": 6
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-a-factorial-expression",
+       "label": "How to evaluate a factorial expression",
+       "kind": "how-to",
+       "covered_by": [
+        "Codebreaker",
+        "The Schedule Explosion",
+        "Conjunction Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "advanced-operations-how-to-evaluate-an-absolute-value-expression",
+       "label": "How to evaluate an absolute value expression",
+       "kind": "how-to",
+       "covered_by": [
+        "Cold Chain",
+        "Survey Corner",
+        "Key Length",
+        "The Peg Line",
+        "The Hundredth"
+       ],
+       "n": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Statistics And Probability",
+   "groups": [
+    {
+     "group": "Sampling And Experiments",
+     "skills": [
+      {
+       "id": "statistics-and-probability-sample",
+       "label": "Sample",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "Acton Survey",
+        "Medical Statistician",
+        "The Attribution Sample",
+        "Dice Roll",
+        "The Sample Plan"
+       ],
+       "n": 9
+      },
+      {
+       "id": "statistics-and-probability-individual",
+       "label": "Individual",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "College Football Playoff Committee",
+        "The Sample Plan"
+       ],
+       "n": 6
+      },
+      {
+       "id": "statistics-and-probability-population",
+       "label": "Population",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "Acton Survey",
+        "Loan Officer",
+        "Gerrymandering",
+        "Medical Statistician",
+        "The Attribution Sample",
+        "Dice Roll",
+        "The Sample Plan"
+       ],
+       "n": 11
+      },
+      {
+       "id": "statistics-and-probability-sample-size",
+       "label": "Sample Size",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "Medical Statistician",
+        "Acton Survey",
+        "The Attribution Sample",
+        "Dice Roll",
+        "The Sample Plan",
+        "The Trophy and the Table"
+       ],
+       "n": 10
+      },
+      {
+       "id": "statistics-and-probability-experiment",
+       "label": "Experiment",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "The Sample Plan"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-variability",
+       "label": "Variability",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Movie Executive",
+        "Speed Climbing",
+        "The Sample Plan",
+        "The Trophy and the Table"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-random",
+       "label": "Random",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Movie Executive",
+        "Acton Survey",
+        "Medical Statistician",
+        "Dice Roll",
+        "The Sample Plan",
+        "The Trophy and the Table"
+       ],
+       "n": 7
+      },
+      {
+       "id": "statistics-and-probability-simple-random-sampling",
+       "label": "Simple Random Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Movie Executive",
+        "Medical Statistician",
+        "Acton Survey",
+        "The Attribution Sample",
+        "Dice Roll"
+       ],
+       "n": 6
+      },
+      {
+       "id": "statistics-and-probability-stratified-sampling",
+       "label": "Stratified Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Medical Statistician",
+        "Acton Survey",
+        "The Attribution Sample"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-cluster-sampling",
+       "label": "Cluster Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Medical Statistician",
+        "Dice Roll"
+       ],
+       "n": 3
+      },
+      {
+       "id": "statistics-and-probability-systematic-sampling",
+       "label": "Systematic Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Medical Statistician",
+        "Dice Roll",
+        "The Sample Plan"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-convenience-sampling",
+       "label": "Convenience Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Medical Statistician",
+        "Dice Roll"
+       ],
+       "n": 3
+      },
+      {
+       "id": "statistics-and-probability-multistage-sampling",
+       "label": "Multistage Sampling",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Dice Roll"
+       ],
+       "n": 2
+      },
+      {
+       "id": "statistics-and-probability-dot-plot",
+       "label": "Dot Plot",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "The Sample Plan"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Probability",
+     "skills": [
+      {
+       "id": "statistics-and-probability-event",
+       "label": "Event",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "Airstrike",
+        "End Of Life",
+        "Cardiology",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "Medical Transport",
+        "Insurance",
+        "The Deferred Repair",
+        "Deductible Roulette",
+        "The Sample Plan",
+        "The Gijon Rule"
+       ],
+       "n": 15
+      },
+      {
+       "id": "statistics-and-probability-outcome",
+       "label": "Outcome",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "Airstrike",
+        "End Of Life",
+        "Cardiology",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "Medical Transport",
+        "Insurance",
+        "The Deferred Repair",
+        "Deductible Roulette",
+        "The Sample Plan",
+        "The Gijon Rule"
+       ],
+       "n": 15
+      },
+      {
+       "id": "statistics-and-probability-probability",
+       "label": "Probability",
+       "kind": "term",
+       "covered_by": [
+        "A Coach's Dilemma",
+        "House Plans",
+        "Codebreaker",
+        "Airstrike",
+        "End Of Life",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Heist",
+        "Medical Statistician",
+        "Casino Owner",
+        "Medical Transport",
+        "Insurance",
+        "The Deferred Repair",
+        "Deductible Roulette",
+        "Dice Roll",
+        "The Sample Plan",
+        "The Parity Check",
+        "The Hundredth"
+       ],
+       "n": 19
+      },
+      {
+       "id": "statistics-and-probability-theoretical-probability",
+       "label": "Theoretical Probability",
+       "kind": "term",
+       "covered_by": [
+        "Health Insurance",
+        "Wildfire",
+        "Heist",
+        "Insurance"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-experimental-probability",
+       "label": "Experimental Probability",
+       "kind": "term",
+       "covered_by": [
+        "Health Insurance",
+        "Wildfire",
+        "Heist",
+        "Insurance"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-dependent-event",
+       "label": "Dependent Event",
+       "kind": "term",
+       "covered_by": [
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "The Deferred Repair",
+        "Deductible Roulette"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-independent-event",
+       "label": "Independent Event",
+       "kind": "term",
+       "covered_by": [
+        "Wildfire",
+        "Heist"
+       ],
+       "n": 2
+      },
+      {
+       "id": "statistics-and-probability-conditional-probability",
+       "label": "Conditional Probability",
+       "kind": "term",
+       "covered_by": [
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "The Deferred Repair",
+        "Deductible Roulette"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-permutation",
+       "label": "Permutation",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "The Placement Test"
+       ],
+       "n": 2
+      },
+      {
+       "id": "statistics-and-probability-combination",
+       "label": "Combination",
+       "kind": "term",
+       "covered_by": [
+        "Codebreaker",
+        "Acton Survey",
+        "Player Of The Year",
+        "Archery Camp"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-how-to-determine-the-probability-of-a-single-event",
+       "label": "How to determine the probability of a single event",
+       "kind": "how-to",
+       "covered_by": [
+        "Baseball Lineup",
+        "Codebreaker",
+        "Airstrike",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Heist",
+        "Casino Owner",
+        "Medical Transport",
+        "Insurance",
+        "The Deferred Repair",
+        "Deductible Roulette",
+        "Dice Roll",
+        "The Sample Plan",
+        "The Hundredth"
+       ],
+       "n": 15
+      },
+      {
+       "id": "statistics-and-probability-how-to-determine-the-probability-of-a-compound-event",
+       "label": "How to determine the probability of a compound event",
+       "kind": "how-to",
+       "covered_by": [
+        "Health Insurance",
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "The Deferred Repair",
+        "Deductible Roulette",
+        "The Sample Plan"
+       ],
+       "n": 7
+      },
+      {
+       "id": "statistics-and-probability-how-to-determine-the-probability-of-conditional-events",
+       "label": "How to determine the probability of conditional events",
+       "kind": "how-to",
+       "covered_by": [
+        "Wildfire",
+        "Heist",
+        "A Coach's Dilemma",
+        "The Deferred Repair",
+        "Deductible Roulette"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-how-to-determine-the-number-of-outcomes-of-a-permutation",
+       "label": "How to determine the number of outcomes of a permutation",
+       "kind": "how-to",
+       "covered_by": [
+        "Codebreaker",
+        "The Placement Test"
+       ],
+       "n": 2
+      },
+      {
+       "id": "statistics-and-probability-how-to-determine-the-number-of-outcomes-of-a-combination",
+       "label": "How to determine the number of outcomes of a combination",
+       "kind": "how-to",
+       "covered_by": [
+        "Codebreaker",
+        "Archery Camp"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Data Analysis",
+     "skills": [
+      {
+       "id": "statistics-and-probability-mean",
+       "label": "Mean",
+       "kind": "term",
+       "covered_by": [
+        "Baseball Lineup",
+        "Airstrike",
+        "Seton Hall",
+        "College Admissions",
+        "Catering",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Cinema",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Redrawing Lines",
+        "Medical Transport",
+        "Insurance",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Psychologist",
+        "College Football Playoff Committee",
+        "Player Of The Year",
+        "FlowState",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 29
+      },
+      {
+       "id": "statistics-and-probability-median",
+       "label": "Median",
+       "kind": "term",
+       "covered_by": [
+        "College Admissions",
+        "LeBron Vs. Michael",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Speed Climbing",
+        "Fast Food",
+        "Biostatician",
+        "Loan Officer"
+       ],
+       "n": 8
+      },
+      {
+       "id": "statistics-and-probability-mode",
+       "label": "Mode",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Movie Executive",
+        "Speed Climbing",
+        "Fast Food"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-range",
+       "label": "Range",
+       "kind": "term",
+       "covered_by": [
+        "College Admissions",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "The Hundredth"
+       ],
+       "n": 9
+      },
+      {
+       "id": "statistics-and-probability-quartiles",
+       "label": "Quartiles",
+       "kind": "term",
+       "covered_by": [
+        "College Admissions",
+        "LeBron Vs. Michael",
+        "Speed Climbing",
+        "The Marginal Detection"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-outlier",
+       "label": "Outlier",
+       "kind": "term",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Movie Executive",
+        "Speed Climbing",
+        "The Overlap Call",
+        "The Trophy and the Table",
+        "The Marginal Detection"
+       ],
+       "n": 6
+      },
+      {
+       "id": "statistics-and-probability-how-to-find-the-mean-of-a-set-of-data",
+       "label": "How to find the mean of a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Baseball Lineup",
+        "Seton Hall",
+        "Catering",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Cold Chain",
+        "Cinema",
+        "Air Traffic Controller",
+        "Casino Owner",
+        "Medical Transport",
+        "Insurance",
+        "Gerrymandering",
+        "Insurance Actuary",
+        "Movie Executive",
+        "Psychologist",
+        "College Football Playoff Committee",
+        "Player Of The Year",
+        "FlowState",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 27
+      },
+      {
+       "id": "statistics-and-probability-how-to-find-a-missing-data-element-given-the-mean-and-the-remaining-",
+       "label": "How to find a missing data element given the mean and the remaining elements of its set",
+       "kind": "how-to",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Revisit Gap"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Displaying Data",
+     "skills": [
+      {
+       "id": "statistics-and-probability-box-and-whisker-plot",
+       "label": "Box And Whisker Plot",
+       "kind": "term",
+       "covered_by": [
+        "College Admissions",
+        "LeBron Vs. Michael",
+        "Speed Climbing"
+       ],
+       "n": 3
+      },
+      {
+       "id": "statistics-and-probability-histogram",
+       "label": "Histogram",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Fast Food",
+        "Biostatician"
+       ],
+       "n": 25
+      },
+      {
+       "id": "statistics-and-probability-pie-chart",
+       "label": "Pie Chart",
+       "kind": "term",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "House Plans",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Speed Climbing",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Fast Food",
+        "Foreign Travel",
+        "AirBnb Or Landlord",
+        "Food Rationing",
+        "Pets",
+        "Medical Transport",
+        "Insurance",
+        "Acton Survey",
+        "Bathroom Problems",
+        "Dice Roll"
+       ],
+       "n": 33
+      },
+      {
+       "id": "statistics-and-probability-scatter-plot",
+       "label": "Scatter Plot",
+       "kind": "term",
+       "covered_by": [
+        "Seton Hall",
+        "College Admissions",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date",
+        "The Marginal Detection"
+       ],
+       "n": 12
+      },
+      {
+       "id": "statistics-and-probability-correlation",
+       "label": "Correlation",
+       "kind": "term",
+       "covered_by": [
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date",
+        "The Marginal Detection"
+       ],
+       "n": 7
+      },
+      {
+       "id": "statistics-and-probability-line-of-best-fit",
+       "label": "Line Of Best Fit",
+       "kind": "term",
+       "covered_by": [
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-linear",
+       "label": "Linear",
+       "kind": "term",
+       "covered_by": [
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Payroll 2.0",
+        "Insurance Actuary",
+        "The Trophy and the Table"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-non-linear",
+       "label": "Non-linear",
+       "kind": "term",
+       "covered_by": [
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Revisit Gap",
+        "The Marginal Detection"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-how-to-create-a-box-and-whisker-plot-given-a-set-of-data",
+       "label": "How to create a box and whisker plot given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "LeBron Vs. Michael",
+        "Revisit Gap",
+        "The Marginal Detection"
+       ],
+       "n": 3
+      },
+      {
+       "id": "statistics-and-probability-how-to-create-a-histogram-given-a-set-of-data",
+       "label": "How to create a histogram given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist"
+       ],
+       "n": 19
+      },
+      {
+       "id": "statistics-and-probability-how-to-create-a-pie-chart-given-a-set-of-data",
+       "label": "How to create a pie chart given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll",
+        "Family Trip",
+        "Baseball Lineup",
+        "Codebreaker",
+        "Archery Camp",
+        "Airstrike",
+        "End Of Life",
+        "Phone Plan",
+        "Nuclear Waste",
+        "Catering",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Airplane Manufacturer",
+        "Health Insurance",
+        "Wildfire",
+        "Investment Portfolio",
+        "Heist",
+        "Foreign Travel",
+        "Food Rationing",
+        "Medical Transport",
+        "Bathroom Problems",
+        "Dice Roll"
+       ],
+       "n": 24
+      },
+      {
+       "id": "statistics-and-probability-how-to-create-a-scatter-plot-given-a-set-of-data",
+       "label": "How to create a scatter plot given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Seton Hall",
+        "College Admissions",
+        "Speeding",
+        "Car Purchase",
+        "LeBron Vs. Michael",
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Player Of The Year",
+        "Turbine Channel",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date",
+        "The Marginal Detection"
+       ],
+       "n": 14
+      },
+      {
+       "id": "statistics-and-probability-how-to-identify-correlation-given-a-scatter-plot-or-set-of-data",
+       "label": "How to identify correlation given a scatter plot or set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Cardiology",
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date",
+        "The Marginal Detection"
+       ],
+       "n": 7
+      },
+      {
+       "id": "statistics-and-probability-how-to-draw-a-line-of-best-fit-given-a-set-of-data",
+       "label": "How to draw a line of best fit given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Rent Vs. Own",
+        "Movie Executive",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date",
+        "Revisit Gap",
+        "The Marginal Detection"
+       ],
+       "n": 7
+      }
+     ]
+    },
+    {
+     "group": "Algebra",
+     "skills": [
+      {
+       "id": "statistics-and-probability-x-intercept",
+       "label": "X-Intercept",
+       "kind": "term",
+       "covered_by": [
+        "Investment Portfolio",
+        "The Trial Size",
+        "The Weekly Rate",
+        "FlowState"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-y-intercept",
+       "label": "Y-Intercept",
+       "kind": "term",
+       "covered_by": [
+        "Investment Portfolio",
+        "Phone Plan",
+        "The Trial Size",
+        "The Two Offers",
+        "The Weekly Rate"
+       ],
+       "n": 5
+      },
+      {
+       "id": "statistics-and-probability-slope",
+       "label": "Slope",
+       "kind": "term",
+       "covered_by": [
+        "Movie Executive",
+        "Investment Portfolio",
+        "Phone Plan",
+        "Cardiology",
+        "Payroll 2.0",
+        "The Trial Size",
+        "The Two Offers",
+        "The Weekly Rate",
+        "FlowState",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 12
+      },
+      {
+       "id": "statistics-and-probability-system-of-equations",
+       "label": "System Of Equations",
+       "kind": "term",
+       "covered_by": [
+        "Phone Plan",
+        "The Trial Size",
+        "The Two Offers",
+        "The Breakeven Mile",
+        "The Weekly Rate",
+        "FlowState",
+        "The Point Cloud Match",
+        "The Tap Date"
+       ],
+       "n": 8
+      },
+      {
+       "id": "statistics-and-probability-how-to-identify-the-slope-of-a-line-given-a-set-of-data-or-a-graph-o",
+       "label": "How to identify the slope of a line given a set of data, or a graph of a line of a set of data, or its linear equation",
+       "kind": "how-to",
+       "covered_by": [
+        "Cardiology",
+        "Payroll 2.0",
+        "The Trial Size",
+        "The Two Offers",
+        "The Weekly Rate",
+        "Driving Age",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 8
+      },
+      {
+       "id": "statistics-and-probability-how-to-write-a-linear-equation-given-a-set-of-data",
+       "label": "How to write a linear equation given a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Seton Hall",
+        "Movie Executive",
+        "Driving Age",
+        "Phone Plan",
+        "Payroll 2.0",
+        "Insurance Actuary",
+        "The Trial Size",
+        "The Two Offers",
+        "The Weekly Rate",
+        "FlowState",
+        "The Trophy and the Table",
+        "The Tap Date"
+       ],
+       "n": 12
+      },
+      {
+       "id": "statistics-and-probability-how-to-write-a-linear-equation-given-a-graph-of-a-line-of-a-set-of-d",
+       "label": "How to write a linear equation given a graph of a line of a set of data",
+       "kind": "how-to",
+       "covered_by": [
+        "Driving Age",
+        "The Trial Size",
+        "The Weekly Rate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "statistics-and-probability-how-to-draw-a-line-of-a-set-of-data-given-its-linear-equation",
+       "label": "How to draw a line of a set of data given its linear equation",
+       "kind": "how-to",
+       "covered_by": [
+        "Payroll 2.0",
+        "The Trial Size",
+        "The Two Offers",
+        "The Weekly Rate"
+       ],
+       "n": 4
+      },
+      {
+       "id": "statistics-and-probability-how-to-solve-a-system-of-linear-equations",
+       "label": "How to solve a system of linear equations",
+       "kind": "how-to",
+       "covered_by": [
+        "Phone Plan",
+        "The Trial Size",
+        "The Two Offers",
+        "The Breakeven Mile",
+        "The Weekly Rate",
+        "FlowState",
+        "The Tap Date"
+       ],
+       "n": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Pre-Calculus",
+   "groups": [
+    {
+     "group": "Trigonometric Functions",
+     "skills": [
+      {
+       "id": "pre-calculus-radian",
+       "label": "Radian",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Deluge Gun",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 4
+      },
+      {
+       "id": "pre-calculus-unit-circle",
+       "label": "Unit Circle",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-sine-function",
+       "label": "Sine Function",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Deluge Gun",
+        "Tilt Decision"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-cosine-function",
+       "label": "Cosine Function",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Deluge Gun",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 4
+      },
+      {
+       "id": "pre-calculus-tangent-function",
+       "label": "Tangent Function",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-amplitude",
+       "label": "Amplitude",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-period-of-a-function",
+       "label": "Period (Of A Function)",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-reference-angle",
+       "label": "Reference Angle",
+       "kind": "term",
+       "covered_by": [
+        "Tide Window",
+        "Deluge Gun",
+        "Tilt Decision"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-convert-between-degrees-and-radians",
+       "label": "How to convert between degrees and radians",
+       "kind": "how-to",
+       "covered_by": [
+        "Tide Window",
+        "Deluge Gun",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 4
+      },
+      {
+       "id": "pre-calculus-how-to-find-the-sine-cosine-and-tangent-of-an-angle-using-the-unit-circle",
+       "label": "How to find the sine, cosine, and tangent of an angle using the unit circle",
+       "kind": "how-to",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-how-to-find-the-amplitude-and-period-of-a-sine-or-cosine-function",
+       "label": "How to find the amplitude and period of a sine or cosine function",
+       "kind": "how-to",
+       "covered_by": [
+        "Tide Window",
+        "Tilt Decision",
+        "Pier Wheel"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Trigonometric Identities",
+     "skills": [
+      {
+       "id": "pre-calculus-pythagorean-identity",
+       "label": "Pythagorean Identity",
+       "kind": "term",
+       "covered_by": [
+        "Deluge Gun",
+        "The Late Run"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-inverse-trigonometric-function",
+       "label": "Inverse Trigonometric Function",
+       "kind": "term",
+       "covered_by": [
+        "Deluge Gun",
+        "The Late Run",
+        "Pier Wheel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-verify-a-trigonometric-identity",
+       "label": "How to verify a trigonometric identity",
+       "kind": "how-to",
+       "covered_by": [
+        "Deluge Gun",
+        "The Late Run"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-how-to-solve-a-trigonometric-equation-over-a-given-interval",
+       "label": "How to solve a trigonometric equation over a given interval",
+       "kind": "how-to",
+       "covered_by": [
+        "Deluge Gun",
+        "The Late Run",
+        "Pier Wheel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-evaluate-an-inverse-trigonometric-function",
+       "label": "How to evaluate an inverse trigonometric function",
+       "kind": "how-to",
+       "covered_by": [
+        "Deluge Gun",
+        "The Late Run",
+        "Pier Wheel"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Polar And Parametric",
+     "skills": [
+      {
+       "id": "pre-calculus-polar-coordinate",
+       "label": "Polar Coordinate",
+       "kind": "term",
+       "covered_by": [
+        "Feedback",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-parametric-equation",
+       "label": "Parametric Equation",
+       "kind": "term",
+       "covered_by": [
+        "Feedback",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 4
+      },
+      {
+       "id": "pre-calculus-parameter",
+       "label": "Parameter",
+       "kind": "term",
+       "covered_by": [
+        "Feedback",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 4
+      },
+      {
+       "id": "pre-calculus-how-to-convert-a-point-between-rectangular-and-polar-coordinates",
+       "label": "How to convert a point between rectangular and polar coordinates",
+       "kind": "how-to",
+       "covered_by": [
+        "Feedback",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-graph-a-polar-equation",
+       "label": "How to graph a polar equation",
+       "kind": "how-to",
+       "covered_by": [
+        "Feedback",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-eliminate-the-parameter-to-find-a-rectangular-equation",
+       "label": "How to eliminate the parameter to find a rectangular equation",
+       "kind": "how-to",
+       "covered_by": [
+        "Feedback",
+        "The Transfer Window",
+        "The Phasing Call",
+        "The Search Box"
+       ],
+       "n": 4
+      }
+     ]
+    },
+    {
+     "group": "Vectors",
+     "skills": [
+      {
+       "id": "pre-calculus-vector",
+       "label": "Vector",
+       "kind": "term",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-magnitude-of-a-vector",
+       "label": "Magnitude (Of A Vector)",
+       "kind": "term",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-unit-vector",
+       "label": "Unit Vector",
+       "kind": "term",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-dot-product",
+       "label": "Dot Product",
+       "kind": "term",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-find-the-magnitude-and-direction-of-a-vector",
+       "label": "How to find the magnitude and direction of a vector",
+       "kind": "how-to",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-add-and-subtract-vectors",
+       "label": "How to add and subtract vectors",
+       "kind": "how-to",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      },
+      {
+       "id": "pre-calculus-how-to-find-the-dot-product-of-two-vectors",
+       "label": "How to find the dot product of two vectors",
+       "kind": "how-to",
+       "covered_by": [
+        "Wind Triangle",
+        "Crosswind Cut",
+        "The Course Correction"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Matrices",
+     "skills": [
+      {
+       "id": "pre-calculus-matrix",
+       "label": "Matrix",
+       "kind": "term",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Bot Farm",
+        "The Rig Budget"
+       ],
+       "n": 6
+      },
+      {
+       "id": "pre-calculus-matrix-dimension",
+       "label": "Matrix Dimension",
+       "kind": "term",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Bot Farm",
+        "The Rig Budget"
+       ],
+       "n": 6
+      },
+      {
+       "id": "pre-calculus-determinant",
+       "label": "Determinant",
+       "kind": "term",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Rig Budget"
+       ],
+       "n": 5
+      },
+      {
+       "id": "pre-calculus-identity-matrix",
+       "label": "Identity Matrix",
+       "kind": "term",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Rig Budget"
+       ],
+       "n": 5
+      },
+      {
+       "id": "pre-calculus-how-to-add-and-multiply-matrices",
+       "label": "How to add and multiply matrices",
+       "kind": "how-to",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Bot Farm",
+        "The Rig Budget"
+       ],
+       "n": 6
+      },
+      {
+       "id": "pre-calculus-how-to-find-the-determinant-of-a-2x2-matrix",
+       "label": "How to find the determinant of a 2x2 matrix",
+       "kind": "how-to",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Rig Budget"
+       ],
+       "n": 5
+      },
+      {
+       "id": "pre-calculus-how-to-solve-a-system-of-equations-using-a-matrix",
+       "label": "How to solve a system of equations using a matrix",
+       "kind": "how-to",
+       "covered_by": [
+        "The Multiplier Recruit",
+        "The Skin Pack Atlas",
+        "The Cold Start",
+        "The Rig Split",
+        "The Rig Budget"
+       ],
+       "n": 5
+      }
+     ]
+    },
+    {
+     "group": "Introduction To Limits",
+     "skills": [
+      {
+       "id": "pre-calculus-limit",
+       "label": "Limit",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Clampband Margin"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-asymptote",
+       "label": "Asymptote",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Clampband Margin"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-continuity-informal",
+       "label": "Continuity (Informal)",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Clampband Margin"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-how-to-estimate-a-limit-from-a-table-or-graph",
+       "label": "How to estimate a limit from a table or graph",
+       "kind": "how-to",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Clampband Margin"
+       ],
+       "n": 2
+      },
+      {
+       "id": "pre-calculus-how-to-identify-a-vertical-or-horizontal-asymptote-from-a-function-s-equation",
+       "label": "How to identify a vertical or horizontal asymptote from a function's equation",
+       "kind": "how-to",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Clampband Margin"
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Calculus",
+   "groups": [
+    {
+     "group": "Limits And Continuity",
+     "skills": [
+      {
+       "id": "calculus-limit",
+       "label": "Limit",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-one-sided-limit",
+       "label": "One-Sided Limit",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-continuity",
+       "label": "Continuity",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-discontinuity",
+       "label": "Discontinuity",
+       "kind": "term",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-evaluate-a-limit-algebraically",
+       "label": "How to evaluate a limit algebraically",
+       "kind": "how-to",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-determine-whether-a-function-is-continuous-at-a-point",
+       "label": "How to determine whether a function is continuous at a point",
+       "kind": "how-to",
+       "covered_by": [
+        "The Reserve Asymptote",
+        "The Bracket Cliff",
+        "The Vein-to-Vein Window"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Derivatives",
+     "skills": [
+      {
+       "id": "calculus-derivative",
+       "label": "Derivative",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Sunset Ramp",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "calculus-instantaneous-rate-of-change",
+       "label": "Instantaneous Rate Of Change",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Sunset Ramp",
+        "Free Money, With Strings"
+       ],
+       "n": 4
+      },
+      {
+       "id": "calculus-tangent-line",
+       "label": "Tangent Line",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Sunset Ramp",
+        "The Alert Curve"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-differentiable",
+       "label": "Differentiable",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Sunset Ramp",
+        "The Alert Curve"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-find-a-derivative-using-the-power-rule",
+       "label": "How to find a derivative using the power rule",
+       "kind": "how-to",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Sunset Ramp",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "calculus-how-to-find-the-equation-of-a-tangent-line-at-a-point",
+       "label": "How to find the equation of a tangent line at a point",
+       "kind": "how-to",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Sunset Ramp",
+        "The Surge Trigger"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-use-the-chain-rule-to-differentiate-a-composite-function",
+       "label": "How to use the chain rule to differentiate a composite function",
+       "kind": "how-to",
+       "covered_by": [
+        "The Alert Curve",
+        "The Surge Trigger"
+       ],
+       "n": 2
+      },
+      {
+       "id": "calculus-how-to-use-the-product-rule-to-differentiate-a-product-of-functions",
+       "label": "How to use the product rule to differentiate a product of functions",
+       "kind": "how-to",
+       "covered_by": [
+        "The Alert Curve",
+        "The Setpoint Call",
+        "The Surge Trigger"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-use-the-quotient-rule-to-differentiate-a-quotient-of-functions",
+       "label": "How to use the quotient rule to differentiate a quotient of functions",
+       "kind": "how-to",
+       "covered_by": [
+        "The Marginal Call",
+        "The Surge Trigger"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Applications Of Derivatives",
+     "skills": [
+      {
+       "id": "calculus-critical-point",
+       "label": "Critical Point",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "Panel Layout",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "calculus-local-maximum",
+       "label": "Local Maximum",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Surge Trigger"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-local-minimum",
+       "label": "Local Minimum",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Marginal Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-concavity",
+       "label": "Concavity",
+       "kind": "term",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "The Setpoint Call"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-find-critical-points-of-a-function",
+       "label": "How to find critical points of a function",
+       "kind": "how-to",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "Panel Layout",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "calculus-how-to-use-the-first-derivative-test-to-classify-a-critical-point",
+       "label": "How to use the first derivative test to classify a critical point",
+       "kind": "how-to",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "Panel Layout",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "calculus-how-to-solve-an-optimization-problem-using-derivatives",
+       "label": "How to solve an optimization problem using derivatives",
+       "kind": "how-to",
+       "covered_by": [
+        "The Curve's Turn",
+        "The Optimal Can",
+        "Panel Layout",
+        "The Marginal Call",
+        "The Setpoint Call"
+       ],
+       "n": 5
+      }
+     ]
+    },
+    {
+     "group": "Integrals",
+     "skills": [
+      {
+       "id": "calculus-antiderivative",
+       "label": "Antiderivative",
+       "kind": "term",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-definite-integral",
+       "label": "Definite Integral",
+       "kind": "term",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-indefinite-integral",
+       "label": "Indefinite Integral",
+       "kind": "term",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-riemann-sum",
+       "label": "Riemann Sum",
+       "kind": "term",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-find-an-antiderivative-using-the-power-rule",
+       "label": "How to find an antiderivative using the power rule",
+       "kind": "how-to",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-evaluate-a-definite-integral-using-the-fundamental-theorem-of-calculus",
+       "label": "How to evaluate a definite integral using the Fundamental Theorem of Calculus",
+       "kind": "how-to",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-how-to-approximate-area-under-a-curve-using-a-riemann-sum",
+       "label": "How to approximate area under a curve using a Riemann sum",
+       "kind": "how-to",
+       "covered_by": [
+        "Total Flow",
+        "The Dosing Curve",
+        "Turbine Channel"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Applications Of Integrals",
+     "skills": [
+      {
+       "id": "calculus-area-between-two-curves",
+       "label": "Area Between Two Curves",
+       "kind": "term",
+       "covered_by": [
+        "Total Flow",
+        "The Bioreactor Bid"
+       ],
+       "n": 2
+      },
+      {
+       "id": "calculus-volume-of-revolution",
+       "label": "Volume Of Revolution",
+       "kind": "term",
+       "covered_by": [
+        "The Bioreactor Bid"
+       ],
+       "n": 1
+      },
+      {
+       "id": "calculus-how-to-find-the-area-between-two-curves",
+       "label": "How to find the area between two curves",
+       "kind": "how-to",
+       "covered_by": [
+        "Total Flow",
+        "The Bioreactor Bid"
+       ],
+       "n": 2
+      },
+      {
+       "id": "calculus-how-to-find-the-volume-of-a-solid-of-revolution-using-the-disk-method",
+       "label": "How to find the volume of a solid of revolution using the disk method",
+       "kind": "how-to",
+       "covered_by": [
+        "The Bioreactor Bid"
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "group": "Series",
+     "skills": [
+      {
+       "id": "calculus-sequence",
+       "label": "Sequence",
+       "kind": "term",
+       "covered_by": [
+        "Life Insurance",
+        "The Compute Lease",
+        "The Correction Window"
+       ],
+       "n": 3
+      },
+      {
+       "id": "calculus-series",
+       "label": "Series",
+       "kind": "term",
+       "covered_by": [
+        "The Compute Lease",
+        "The Correction Window"
+       ],
+       "n": 2
+      },
+      {
+       "id": "calculus-taylor-series",
+       "label": "Taylor Series",
+       "kind": "term",
+       "covered_by": [
+        "The Correction Window"
+       ],
+       "n": 1
+      },
+      {
+       "id": "calculus-how-to-determine-whether-a-series-converges-or-diverges",
+       "label": "How to determine whether a series converges or diverges",
+       "kind": "how-to",
+       "covered_by": [
+        "The Compute Lease",
+        "The Correction Window"
+       ],
+       "n": 2
+      },
+      {
+       "id": "calculus-how-to-find-the-taylor-series-of-a-function-at-a-point",
+       "label": "How to find the Taylor series of a function at a point",
+       "kind": "how-to",
+       "covered_by": [
+        "The Correction Window"
+       ],
+       "n": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "Discrete Mathematics",
+   "groups": [
+    {
+     "group": "Set Theory",
+     "skills": [
+      {
+       "id": "discrete-mathematics-set",
+       "label": "Set",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-subset",
+       "label": "Subset",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-union",
+       "label": "Union",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-intersection",
+       "label": "Intersection",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-empty-set",
+       "label": "Empty Set",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-venn-diagram",
+       "label": "Venn Diagram",
+       "kind": "term",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-how-to-find-the-union-and-intersection-of-two-sets",
+       "label": "How to find the union and intersection of two sets",
+       "kind": "how-to",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-how-to-represent-a-set-relationship-using-a-venn-diagram",
+       "label": "How to represent a set relationship using a Venn diagram",
+       "kind": "how-to",
+       "covered_by": [
+        "Grant Reach",
+        "The Overlap Send",
+        "The Overlap Call",
+        "The Manifest Split",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      }
+     ]
+    },
+    {
+     "group": "Formal Logic",
+     "skills": [
+      {
+       "id": "discrete-mathematics-logical-statement",
+       "label": "Logical Statement",
+       "kind": "term",
+       "covered_by": [
+        "Key Length",
+        "Perimeter Protocol",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-conjunction",
+       "label": "Conjunction",
+       "kind": "term",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-disjunction",
+       "label": "Disjunction",
+       "kind": "term",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-negation",
+       "label": "Negation",
+       "kind": "term",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-conditional-statement",
+       "label": "Conditional Statement",
+       "kind": "term",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-truth-table",
+       "label": "Truth Table",
+       "kind": "term",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-how-to-construct-a-truth-table-for-a-compound-statement",
+       "label": "How to construct a truth table for a compound statement",
+       "kind": "how-to",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-how-to-determine-the-converse-inverse-and-contrapositive-of-a-conditional-statement",
+       "label": "How to determine the converse, inverse, and contrapositive of a conditional statement",
+       "kind": "how-to",
+       "covered_by": [
+        "Perimeter Protocol",
+        "The Contrapositive Claim",
+        "The Approval Gate"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Graph Theory",
+     "skills": [
+      {
+       "id": "discrete-mathematics-graph-vertices-and-edges",
+       "label": "Graph (Vertices And Edges)",
+       "kind": "term",
+       "covered_by": [
+        "Reroute Or Wait",
+        "Six Degrees of Exposure",
+        "The Fee Route",
+        "The Trailer Return",
+        "The Overlap Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-vertex",
+       "label": "Vertex",
+       "kind": "term",
+       "covered_by": [
+        "The One-Pass Route",
+        "Reroute Or Wait",
+        "Six Degrees of Exposure",
+        "The Fee Route",
+        "The Trailer Return",
+        "The Overlap Call"
+       ],
+       "n": 6
+      },
+      {
+       "id": "discrete-mathematics-edge",
+       "label": "Edge",
+       "kind": "term",
+       "covered_by": [
+        "Reroute Or Wait",
+        "Six Degrees of Exposure",
+        "The Fee Route",
+        "The Trailer Return",
+        "The Overlap Call"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-path",
+       "label": "Path",
+       "kind": "term",
+       "covered_by": [
+        "The One-Pass Route",
+        "Reroute Or Wait",
+        "The Fee Route",
+        "The Trailer Return"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-cycle",
+       "label": "Cycle",
+       "kind": "term",
+       "covered_by": [
+        "The One-Pass Route",
+        "Reroute Or Wait",
+        "The Fee Route",
+        "The Trailer Return"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-weighted-graph",
+       "label": "Weighted Graph",
+       "kind": "term",
+       "covered_by": [
+        "Reroute Or Wait",
+        "Six Degrees of Exposure",
+        "The Fee Route",
+        "The Trailer Return"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-how-to-find-the-shortest-path-between-two-vertices-in-a-weighted-graph",
+       "label": "How to find the shortest path between two vertices in a weighted graph",
+       "kind": "how-to",
+       "covered_by": [
+        "Reroute Or Wait",
+        "Six Degrees of Exposure",
+        "The Fee Route",
+        "The Trailer Return"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-how-to-determine-whether-a-graph-has-an-euler-path-or-circuit",
+       "label": "How to determine whether a graph has an Euler path or circuit",
+       "kind": "how-to",
+       "covered_by": [
+        "The One-Pass Route",
+        "The Fee Route",
+        "The Trailer Return"
+       ],
+       "n": 3
+      }
+     ]
+    },
+    {
+     "group": "Combinatorics",
+     "skills": [
+      {
+       "id": "discrete-mathematics-fundamental-counting-principle",
+       "label": "Fundamental Counting Principle",
+       "kind": "term",
+       "covered_by": [
+        "Baseball Lineup",
+        "Pattern Rights",
+        "The Keyspace Decision",
+        "Redrawing Lines",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-binomial-coefficient",
+       "label": "Binomial Coefficient",
+       "kind": "term",
+       "covered_by": [
+        "Pattern Rights",
+        "Redrawing Lines"
+       ],
+       "n": 2
+      },
+      {
+       "id": "discrete-mathematics-pigeonhole-principle",
+       "label": "Pigeonhole Principle",
+       "kind": "term",
+       "covered_by": [
+        "Pattern Rights",
+        "The Keyspace Decision",
+        "Codebreaker",
+        "Redrawing Lines"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-how-to-apply-the-fundamental-counting-principle-to-count-outcomes",
+       "label": "How to apply the Fundamental Counting Principle to count outcomes",
+       "kind": "how-to",
+       "covered_by": [
+        "Baseball Lineup",
+        "Pattern Rights",
+        "The Keyspace Decision",
+        "Redrawing Lines",
+        "The Gijon Rule"
+       ],
+       "n": 5
+      },
+      {
+       "id": "discrete-mathematics-how-to-compute-a-binomial-coefficient",
+       "label": "How to compute a binomial coefficient",
+       "kind": "how-to",
+       "covered_by": [
+        "Pattern Rights",
+        "Redrawing Lines"
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "group": "Proof And Recursion",
+     "skills": [
+      {
+       "id": "discrete-mathematics-mathematical-induction",
+       "label": "Mathematical Induction",
+       "kind": "term",
+       "covered_by": [
+        "Redrawing Lines",
+        "Prove It Scales"
+       ],
+       "n": 2
+      },
+      {
+       "id": "discrete-mathematics-recursive-formula",
+       "label": "Recursive Formula",
+       "kind": "term",
+       "covered_by": [
+        "Life Insurance",
+        "Redrawing Lines",
+        "The Fee Ladder",
+        "The Minimum-Payment Trap"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-base-case",
+       "label": "Base Case",
+       "kind": "term",
+       "covered_by": [
+        "Redrawing Lines",
+        "Prove It Scales",
+        "The Minimum-Payment Trap"
+       ],
+       "n": 3
+      },
+      {
+       "id": "discrete-mathematics-inductive-step",
+       "label": "Inductive Step",
+       "kind": "term",
+       "covered_by": [
+        "Redrawing Lines",
+        "Prove It Scales"
+       ],
+       "n": 2
+      },
+      {
+       "id": "discrete-mathematics-how-to-prove-a-statement-using-mathematical-induction",
+       "label": "How to prove a statement using mathematical induction",
+       "kind": "how-to",
+       "covered_by": [
+        "Redrawing Lines",
+        "Prove It Scales"
+       ],
+       "n": 2
+      },
+      {
+       "id": "discrete-mathematics-how-to-write-a-recursive-formula-for-a-sequence",
+       "label": "How to write a recursive formula for a sequence",
+       "kind": "how-to",
+       "covered_by": [
+        "Life Insurance",
+        "Redrawing Lines",
+        "The Fee Ladder",
+        "The Minimum-Payment Trap"
+       ],
+       "n": 4
+      },
+      {
+       "id": "discrete-mathematics-how-to-convert-a-recursive-formula-to-an-explicit-formula",
+       "label": "How to convert a recursive formula to an explicit formula",
+       "kind": "how-to",
+       "covered_by": [
+        "Life Insurance",
+        "Redrawing Lines",
+        "The Fee Ladder"
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "skills": 437,
+  "cases": 184,
+  "uncovered": 0,
+  "thin_1_2": 64
+ }
+}

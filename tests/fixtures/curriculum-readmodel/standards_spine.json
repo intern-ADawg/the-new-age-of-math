@@ -1,0 +1,25 @@
+{
+  "domains": [
+    {
+      "domain": "Measurement",
+      "groups": [
+        {
+          "group": "Ratios",
+          "skills": [
+            { "id": "m-a", "label": "Measure A", "covered_by": ["case-a"] },
+            { "id": "m-b", "label": "Measure B", "covered_by": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "Statistics",
+      "groups": [
+        {
+          "group": "Samples",
+          "skills": [{ "id": "s-a", "label": "Stats A", "covered_by": ["case-b", "case-c"] }]
+        }
+      ]
+    }
+  ]
+}
