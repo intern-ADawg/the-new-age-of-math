@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { api } from "../../lib/api";
 import { logEvent as writeEvent } from "../../lib/events";
@@ -28,6 +28,9 @@ import { ActonNotebook } from "./ActonNotebook";
 import styles from "./CaseWork.module.css";
 import { CaseTerms } from "../../components/TermText";
 import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
+import { NotebookWorkflowBar } from "../../components/NotebookWorkflowBar";
+import { useNotebookDraft } from "../../hooks/useNotebookDraft";
+import { summarizeNotebookMarks } from "../../lib/notebookWorkflow";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -62,6 +65,21 @@ export function ActonWork({ review = false }: { review?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
+  const notebookDraft = useMemo(() => ({ fields, marks }), [fields, marks]);
+  const onHydrate = useCallback((draft: Record<string, unknown>) => {
+    if (draft.fields && typeof draft.fields === "object") {
+      setFields(draft.fields as Record<string, string>);
+    }
+    if (draft.marks && typeof draft.marks === "object") {
+      setMarks(draft.marks as Record<string, string>);
+    }
+  }, []);
+  const { saveState, savedAt } = useNotebookDraft("acton-survey", notebookDraft, {
+    enabled: !review,
+    onHydrate,
+  });
+  const checkSummary = useMemo(() => summarizeNotebookMarks(marks), [marks]);
+
   const step = ACTON_CASE_STEPS[tab === "overview" ? "overview" : tab];
 
   if (!review) {
@@ -284,6 +302,14 @@ export function ActonWork({ review = false }: { review?: boolean }) {
       {tab === "data" && <ActonData />}
 
       {tab === "notebook" && (
+        <>
+          <NotebookWorkflowBar
+            caseId="acton-survey"
+            saveState={saveState}
+            savedAt={savedAt}
+            checks={checkSummary}
+            pick={pick}
+          />
         <ActonNotebook
           fields={fields}
           marks={marks}
@@ -291,6 +317,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
           onField={setField}
           onMark={markField}
         />
+        </>
       )}
 
       {tab === "twist" && (
@@ -336,6 +363,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
           err={err}
           onSubmit={() => void submitWork()}
           onClearReceipt={() => setReceipt(null)}
+          checksSummary={checkSummary}
         />
       )}
     </div>

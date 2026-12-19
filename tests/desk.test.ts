@@ -455,7 +455,9 @@ describe("where the case is", () => {
     const coachPage = readFileSync(new URL("../src/pages/case/CoachWork.tsx", import.meta.url), "utf8");
     const dataPage = readFileSync(new URL("../src/pages/case/CoachData.tsx", import.meta.url), "utf8");
     assert.match(coachPage, /Play the twist/);
-    assert.match(coachPage, /Submit this case/);
+    assert.match(coachPage, /CaseSubmitPanel/);
+    assert.match(coachPage, /NotebookWorkflowBar/);
+    assert.match(coachPage, /useNotebookDraft/);
     assert.match(coachPage, /\/api\/submit/);
     assert.match(dataPage, /BarChart/);
     assert.equal(COACH_SURFACE.dataTable, true);
@@ -581,7 +583,9 @@ describe("where the case is", () => {
     const atcPage = readFileSync(new URL("../src/pages/case/AtcWork.tsx", import.meta.url), "utf8");
     const atcData = readFileSync(new URL("../src/pages/case/AtcData.tsx", import.meta.url), "utf8");
     assert.match(atcPage, /Play the twist/);
-    assert.match(atcPage, /Submit this case/);
+    assert.match(atcPage, /CaseSubmitPanel/);
+    assert.match(atcPage, /NotebookWorkflowBar/);
+    assert.match(atcPage, /useNotebookDraft/);
     assert.match(atcPage, /\/api\/submit/);
     assert.match(atcData, /styles\.table/);
     assert.match(atcData, /<img /);
@@ -779,7 +783,8 @@ describe("where the case is", () => {
     assert.match(codebreakerPage, /film="codebreaker"/);
     assert.match(codebreakerPage, /film="codebreaker-twist"/);
     assert.match(codebreakerPage, /\/api\/submit/);
-    assert.match(codebreakerPage, /Submit to guide/);
+    assert.match(codebreakerPage, /CaseSubmitPanel/);
+    assert.match(codebreakerPage, /NotebookWorkflowBar/);
     const cbFigures = readFileSync(new URL("../src/components/film/codebreakerFigures.tsx", import.meta.url), "utf8");
     for (const name of COACH_MOTION) {
       assert.match(cbFigures, new RegExp(name));
@@ -857,7 +862,8 @@ describe("where the case is", () => {
     assert.match(coldPage, /film="cold-chain-twist"/);
     assert.match(coldPage, /clip="twist"/);
     assert.match(coldPage, /\/api\/submit/);
-    assert.match(coldPage, /Submit to guide/);
+    assert.match(coldPage, /CaseSubmitPanel/);
+    assert.match(coldPage, /NotebookWorkflowBar/);
     const ccFigures = readFileSync(new URL("../src/components/film/coldChainFigures.tsx", import.meta.url), "utf8");
     for (const name of COACH_MOTION) {
       assert.match(ccFigures, new RegExp(name));
@@ -946,7 +952,8 @@ describe("where the case is", () => {
     assert.match(navPage, /film="navigation"/);
     assert.match(navPage, /film="navigation-twist"/);
     assert.match(navPage, /\/api\/submit/);
-    assert.match(navPage, /Submit to guide/);
+    assert.match(navPage, /CaseSubmitPanel/);
+    assert.match(navPage, /NotebookWorkflowBar/);
     for (const file of [
       "taxi-curb-hail.jpg",
       "hospital-labor.jpg",
@@ -1118,7 +1125,9 @@ function assertPortWorkBuilt(caseId: string, pageFile: string, film: string) {
   assert.match(page, new RegExp(`film="${film}"`));
   assert.match(page, new RegExp(`film="${film}-twist"`));
   assert.match(page, /\/api\/submit/);
-  assert.match(page, /Submit to guide/);
+  assert.match(page, /CaseSubmitPanel/);
+  assert.match(page, /NotebookWorkflowBar/);
+  assert.match(page, /useNotebookDraft/);
   assert.doesNotMatch(page, /Port in progress \(MB2-12\)/);
   assert.equal(hasDrivingAgeFormat(caseId), true);
   assert.equal(isShippedCaseId(caseId), true);
@@ -1168,7 +1177,9 @@ function assertBalanceBuilt(caseId: string, pageFile: string, film: string) {
   assert.match(page, new RegExp(`film="${film}"`));
   assert.match(page, new RegExp(`film="${film}-twist"`));
   assert.match(page, /\/api\/submit/);
-  assert.match(page, /Submit to guide/);
+  assert.match(page, /CaseSubmitPanel/);
+  assert.match(page, /NotebookWorkflowBar/);
+  assert.match(page, /useNotebookDraft/);
   assert.doesNotMatch(page, /Port in progress \(MB2-12\)/);
   assert.doesNotMatch(page, /not wired yet/);
   assert.doesNotMatch(page, /Wave 3\+/);

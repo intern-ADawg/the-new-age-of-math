@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { api } from "../../lib/api";
 import { logEvent as writeEvent } from "../../lib/events";
@@ -12,6 +12,9 @@ import { CoachDrawer } from "../../components/CoachDrawer";
 import { CaseTermGlossary } from "../../components/CaseTermGlossary";
 import { CaseTerms } from "../../components/TermText";
 import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
+import { NotebookWorkflowBar } from "../../components/NotebookWorkflowBar";
+import { useNotebookDraft } from "../../hooks/useNotebookDraft";
+import { summarizeNotebookMarks } from "../../lib/notebookWorkflow";
 import { StoryVideo } from "../../components/StoryVideo";
 import { ATC_CASE_STEPS } from "../../data/atcCoach";
 import { ATC_STORY, ATC_TWIST } from "../../data/atcStory";
@@ -46,6 +49,21 @@ export function AtcWork({ review = false }: { review?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
+  const notebookDraft = useMemo(() => ({ fields, marks }), [fields, marks]);
+  const onHydrate = useCallback((draft: Record<string, unknown>) => {
+    if (draft.fields && typeof draft.fields === "object") {
+      setFields(draft.fields as Record<string, string>);
+    }
+    if (draft.marks && typeof draft.marks === "object") {
+      setMarks(draft.marks as Record<string, string>);
+    }
+  }, []);
+  const { saveState, savedAt } = useNotebookDraft("air-traffic-controller", notebookDraft, {
+    enabled: !review,
+    onHydrate,
+  });
+  const checkSummary = useMemo(() => summarizeNotebookMarks(marks), [marks]);
+
   const model = evaluateAtc();
   const step = ATC_CASE_STEPS[tab];
 
@@ -233,6 +251,14 @@ export function AtcWork({ review = false }: { review?: boolean }) {
       {tab === "data" && <AtcData />}
 
       {tab === "notebook" && (
+        <>
+          <NotebookWorkflowBar
+            caseId="air-traffic-controller"
+            saveState={saveState}
+            savedAt={savedAt}
+            checks={checkSummary}
+            pick={pick}
+          />
         <section className={styles.section}>
           <h2>Notebook</h2>
           <CaseTermGlossary caseId="air-traffic-controller" />
@@ -381,6 +407,7 @@ export function AtcWork({ review = false }: { review?: boolean }) {
             />
           </div>
         </section>
+        </>
       )}
 
       {tab === "twist" && (
@@ -415,6 +442,7 @@ export function AtcWork({ review = false }: { review?: boolean }) {
           err={err}
           onSubmit={() => void submitWork()}
           onClearReceipt={() => setReceipt(null)}
+          checksSummary={checkSummary}
         />
       )}
     </div>

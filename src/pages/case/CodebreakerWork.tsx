@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CodebreakerData } from "./CodebreakerData";
 import { CodebreakerNotebook } from "./CodebreakerNotebook";
 import { Link, Navigate } from "react-router-dom";
@@ -27,6 +27,9 @@ import { CODEBREAKER_STORY, CODEBREAKER_TWIST } from "../../data/codebreakerStor
 import styles from "./CaseWork.module.css";
 import { CaseTerms } from "../../components/TermText";
 import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
+import { NotebookWorkflowBar } from "../../components/NotebookWorkflowBar";
+import { useNotebookDraft } from "../../hooks/useNotebookDraft";
+import { summarizeNotebookMarks } from "../../lib/notebookWorkflow";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -56,6 +59,21 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
+  const notebookDraft = useMemo(() => ({ fields, marks }), [fields, marks]);
+  const onHydrate = useCallback((draft: Record<string, unknown>) => {
+    if (draft.fields && typeof draft.fields === "object") {
+      setFields(draft.fields as Record<string, string>);
+    }
+    if (draft.marks && typeof draft.marks === "object") {
+      setMarks(draft.marks as Record<string, string>);
+    }
+  }, []);
+  const { saveState, savedAt } = useNotebookDraft("codebreaker", notebookDraft, {
+    enabled: !review,
+    onHydrate,
+  });
+  const checkSummary = useMemo(() => summarizeNotebookMarks(marks), [marks]);
+
   const step = CODEBREAKER_CASE_STEPS[tab === "overview" ? "overview" : tab];
 
   function onField(id: string, value: string) {
@@ -240,7 +258,16 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
       {tab === "data" && <CodebreakerData />}
 
       {tab === "notebook" && (
+        <>
+          <NotebookWorkflowBar
+            caseId="codebreaker"
+            saveState={saveState}
+            savedAt={savedAt}
+            checks={checkSummary}
+            pick={pick}
+          />
         <CodebreakerNotebook fields={fields} marks={marks} onField={onField} onMark={markField} />
+        </>
       )}
 
       {tab === "twist" && (
@@ -275,6 +302,7 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
           err={err}
           onSubmit={() => void submitWork()}
           onClearReceipt={() => setReceipt(null)}
+          checksSummary={checkSummary}
         />
       )}
     </div>
