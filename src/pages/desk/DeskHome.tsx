@@ -5,8 +5,12 @@ import { DRIVING_AGE_PROOF } from "../../desk/drivingAgeProof";
 import { LIBRARY_BATCH } from "../../desk/libraryBatch";
 import { LIBRARY_PROOFS } from "../../desk/libraryProofs";
 import { ladder, openStep } from "../../desk/place";
+import { sevenCaseDeskTestRows } from "../../desk/sevenCaseQa";
+import { PortQueueTable } from "../../components/desk/PortQueueTable";
 import { api } from "../../lib/api";
 import styles from "./CaseDesk.module.css";
+
+const SEVEN_CASE_QA = sevenCaseDeskTestRows();
 
 type DraftRow = { id: string; title: string };
 type SavedReview = { answer?: string };
@@ -56,6 +60,43 @@ export function DeskHome() {
         The library is not changed.
       </p>
 
+      <h2>Port queue</h2>
+      <p className={styles.lede}>
+        Ordered Hero rebuild list from <code>src/desk/portBacklog.ts</code> (mirrors{" "}
+        <code>decisions/CASE_PORT_BACKLOG.md</code>). Status is <strong>Shipped</strong> only when machine intake is
+        green and principal sign-off is yes. Machine-green registry rows without that yes read{" "}
+        <strong>Awaiting sign-off</strong>. Intake gaps read <strong>In registry</strong>. Shipped and awaiting rows
+        open desk intake; in-progress opens the student scaffold; queued opens corpus desk or guide ops. Lanes, gates,
+        and the full status table: <code>decisions/PORT_RUNBOOK.md</code>.
+      </p>
+      <PortQueueTable variant="desk" />
+
+      <h2>Seven-case machine QA (tests)</h2>
+      <p className={styles.lede}>
+        Counts are tagged <code>it()</code> cases in <code>tests/desk.test.ts</code> per case id (manifest in{" "}
+        <code>sevenCaseQa.ts</code>). Pass equals Tests while <code>npm run test:desk</code> is green.
+      </p>
+      <table className={styles.qaTable}>
+        <thead>
+          <tr>
+            <th scope="col">Case</th>
+            <th scope="col">Tests</th>
+            <th scope="col">Pass</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SEVEN_CASE_QA.map((row) => (
+            <tr key={row.id}>
+              <td>
+                <Link to={row.id === "driving-age" ? "/desk/driving-age" : `/desk/library/${row.id}`}>{row.id}</Link>
+              </td>
+              <td>{row.tests}</td>
+              <td>{row.pass}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
       <h2>Waiting on you</h2>
       <CaseList rows={groups.waiting} empty="Nothing is waiting." />
 
@@ -79,7 +120,11 @@ export function DeskHome() {
 
       <h2>Not opened</h2>
       <p className={styles.lede}>
-        Counts only. These cases are not on the desk. Named gaps are not in this list. None are verified.
+        Counts only. First ten corpus cases by id (A→…), not the human port backlog. Named Hero rebuild order lives in{" "}
+        <code>decisions/CASE_PORT_BACKLOG.md</code> (Phase 4 balance scaffolds in flight — payroll-2-0, nuclear-waste,
+        house-plans, travel-planner, cinema).{" "}
+        <Link to="/guide/curriculum?view=ops">Guide curriculum → Operations table</Link> explains port backlog vs branch
+        rebuild queues. None here are verified.
       </p>
       <ul className={styles.queue}>
         {closed.map((row) => (

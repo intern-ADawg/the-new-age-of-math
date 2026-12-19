@@ -1,13 +1,11 @@
 # Progress waves — Math Builder 2.0
 
-**As-of:** 2026-12-10 · **Cycle 23** primary = Codebreaker **Wave 3** (data/notebook) + Cold Chain / Navigation Wave 0–1 scaffolds.  
+**As-of:** 2026-12-12 · Phase 4 balance scaffolds started (Wave 0–2). Phase 0–3 registry remains **13** ids in `shippedCases`; desk Status is **Shipped** only after principal sign-off yes.  
 **Maps:** [`STATE.md`](../STATE.md) · [`CASE_PORT_BACKLOG.md`](./CASE_PORT_BACKLOG.md) · [`CASE_PORT_TEMPLATE.md`](./CASE_PORT_TEMPLATE.md) · [`CASE_LIFECYCLE.md`](./CASE_LIFECYCLE.md) (conversation→UAT→ship, **D-051**) · **D-046** decided (three-layer docs + lifecycle companion).
 
 **Hard line:** D-015 — no writes to the Math Builder case library.
 
-**Concurrency (D-058):** up to **5** `PORT_IN_PROGRESS` at Waves **0–2**; at most **3** at Waves **3–4+** (current trio: codebreaker, cold-chain, navigation). See [PROCESS.md](./PROCESS.md) §7.
-
-**Codebreaker honesty (Wave 3–4):** Corpus pipeline passes ≠ student ship (**MB2-12**). `/case/codebreaker` has data + notebook + **Wave 4** story/twist film, warm-up, and narration mp3s. **`PORT_IN_PROGRESS` stays** until Wave 5 ops gate (UAT walk filed, submit, shippedCases — not Verified).
+**Concurrency (D-058):** up to **5** `PORT_IN_PROGRESS` at Waves **0–2**; at most **3** at Waves **3–4+**. **D-069 six-pack:** Wave **3–4** built cycle 28; **Wave 5 shipped** cycle 30 (D-071 parallel flip — overrides D-070 one-by-one wait). `PORT_IN_PROGRESS` now **empty** for backlog Phase 0–3. See [PROCESS.md](./PROCESS.md) §7 and [PORT_RUNBOOK.md](./PORT_RUNBOOK.md).
 
 ---
 
@@ -68,10 +66,10 @@ Corpus read-only; desk records only in this repo.
 ## Wave 5 — Desk intake green + ops gate → `shippedCases`
 
 - [x] Machine intake **0 gaps** + chapters **8/8** green on desk (all seven targets; MB2-14 + `desk.test.ts` 2026-12-11)
-- [ ] Principal desk sign-off at `/desk/library/codebreaker`
-- [x] Neon submit path verified for `codebreaker` (client `/api/submit` + syncProgress; dev UAT — ops-shipped row still gap)
-- [ ] Update `shippedCases` + `CASE_PORT_BACKLOG` ✅; remove from `PORT_IN_PROGRESS`
-- [ ] Guide assign + curriculum hero gap decrement (still **case_starved** branch until more corps ships)
+- [x] Principal verbal sign-off cycle 27 (codebreaker, cold-chain, navigation)
+- [x] Neon submit path verified for `codebreaker` (client `/api/submit` + syncProgress; dev UAT)
+- [x] Update `shippedCases` + `CASE_PORT_BACKLOG` ✅; remove from `PORT_IN_PROGRESS`
+- [x] Guide assign enabled (`server/db.js` ops gate); curriculum hero gap updates per branch ship
 
 ---
 
@@ -117,7 +115,7 @@ Wave factory: [`COLD_CHAIN_PORT_BRIEF.md`](./COLD_CHAIN_PORT_BRIEF.md).
 
 - [x] Machine intake **0 gaps** + chapters **8/8** (c26 QA)
 - [x] Neon submit wired (`ColdChainWork` → `/api/submit` + syncProgress; dev UAT)
-- [ ] P7 probe; `shippedCases`; remove `PORT_IN_PROGRESS` banner
+- [x] `shippedCases`; port banner removed (library P7 ladder may stay open — not faked)
 
 ---
 
@@ -157,7 +155,7 @@ Wave factory: [`NAVIGATION_PORT_BRIEF.md`](./NAVIGATION_PORT_BRIEF.md).
 
 - [x] Machine intake **0 gaps** + chapters **8/8** (c26 QA)
 - [x] Neon submit wired (`NavigationWork` → `/api/submit` + syncProgress; dev UAT)
-- [ ] P7 + `shippedCases` + ship
+- [x] `shippedCases` + ship (library P7 not recorded — ladder honest)
 
 ---
 
@@ -188,6 +186,18 @@ See **[FEEDBACK_ASSESSMENT_SPEC.md](./FEEDBACK_ASSESSMENT_SPEC.md)** (D-060–D-
 
 - [x] Principal decision: **modified B** — `DOCTRINE.md` + `PROCESS.md` + DECISION_LOG + STATE + `CASE_LIFECYCLE.md`; [`CASE_PORT_TEMPLATE.md`](./CASE_PORT_TEMPLATE.md) for wave factory
 - [ ] MB2 enforcement pointers in tests over time (no MCS lifecycle clone in 2.0)
+
+---
+
+## Phase 4 balance scaffolds (2026-12-12)
+
+Wave 0–2 shells only. **Not** in `shippedCases`. Port queue status: **In progress**.
+
+- [x] `payroll-2-0` — `/case/payroll-2-0` + `PORT_IN_PROGRESS`
+- [x] `nuclear-waste` — `/case/nuclear-waste` + `PORT_IN_PROGRESS`
+- [x] `house-plans` — `/case/house-plans` + `PORT_IN_PROGRESS`
+- [x] `travel-planner` — `/case/travel-planner` + `PORT_IN_PROGRESS`
+- [x] `cinema` — `/case/cinema` + `PORT_IN_PROGRESS`
 
 ---
 

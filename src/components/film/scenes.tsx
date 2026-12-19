@@ -5,6 +5,17 @@ import { CoachBeat, CoachTwistBeat } from "./coachFigures";
 import { CodebreakerBeat, CodebreakerTwistBeat } from "./codebreakerFigures";
 import { ColdChainBeat, ColdChainTwistBeat } from "./coldChainFigures";
 import { NavigationBeat, NavigationTwistBeat } from "./navigationFigures";
+import { RoboticsEngineerBeat, RoboticsEngineerTwistBeat } from "./roboticsEngineerFigures";
+import { AirplaneManufacturerBeat, AirplaneManufacturerTwistBeat } from "./airplaneManufacturerFigures";
+import { ElectoralCollegeBeat, ElectoralCollegeTwistBeat } from "./electoralCollegeFigures";
+import { GerrymanderingBeat, GerrymanderingTwistBeat } from "./gerrymanderingFigures";
+import { FamilyTripBeat, FamilyTripTwistBeat } from "./familyTripFigures";
+import { WildfireBeat, WildfireTwistBeat } from "./wildfireFigures";
+import { Payroll20Beat, Payroll20TwistBeat } from "./payroll20Figures";
+import { NuclearWasteBeat, NuclearWasteTwistBeat } from "./nuclearWasteFigures";
+import { HousePlansBeat, HousePlansTwistBeat } from "./housePlansFigures";
+import { TravelPlannerBeat, TravelPlannerTwistBeat } from "./travelPlannerFigures";
+import { CinemaBeat, CinemaTwistBeat } from "./cinemaFigures";
 
 function Adult({
   x,
@@ -86,8 +97,52 @@ export function SceneArt({
     | "cold-chain"
     | "cold-chain-twist"
     | "navigation"
-    | "navigation-twist";
+    | "navigation-twist"
+    | "robotics-engineer"
+    | "robotics-engineer-twist"
+    | "airplane-manufacturer"
+    | "airplane-manufacturer-twist"
+    | "electoral-college"
+    | "electoral-college-twist"
+    | "gerrymandering"
+    | "gerrymandering-twist"
+    | "family-trip"
+    | "family-trip-twist"
+    | "wildfire"
+    | "wildfire-twist"
+    | "payroll-2-0"
+    | "payroll-2-0-twist"
+    | "nuclear-waste"
+    | "nuclear-waste-twist"
+    | "house-plans"
+    | "house-plans-twist"
+    | "travel-planner"
+    | "travel-planner-twist"
+    | "cinema"
+    | "cinema-twist";
 }) {
+  if (film === "payroll-2-0") return <Payroll20Beat index={index} />;
+  if (film === "payroll-2-0-twist") return <Payroll20TwistBeat index={index} />;
+  if (film === "nuclear-waste") return <NuclearWasteBeat index={index} />;
+  if (film === "nuclear-waste-twist") return <NuclearWasteTwistBeat index={index} />;
+  if (film === "house-plans") return <HousePlansBeat index={index} />;
+  if (film === "house-plans-twist") return <HousePlansTwistBeat index={index} />;
+  if (film === "travel-planner") return <TravelPlannerBeat index={index} />;
+  if (film === "travel-planner-twist") return <TravelPlannerTwistBeat index={index} />;
+  if (film === "cinema") return <CinemaBeat index={index} />;
+  if (film === "cinema-twist") return <CinemaTwistBeat index={index} />;
+  if (film === "robotics-engineer") return <RoboticsEngineerBeat index={index} />;
+  if (film === "robotics-engineer-twist") return <RoboticsEngineerTwistBeat index={index} />;
+  if (film === "airplane-manufacturer") return <AirplaneManufacturerBeat index={index} />;
+  if (film === "airplane-manufacturer-twist") return <AirplaneManufacturerTwistBeat index={index} />;
+  if (film === "electoral-college") return <ElectoralCollegeBeat index={index} />;
+  if (film === "electoral-college-twist") return <ElectoralCollegeTwistBeat index={index} />;
+  if (film === "gerrymandering") return <GerrymanderingBeat index={index} />;
+  if (film === "gerrymandering-twist") return <GerrymanderingTwistBeat index={index} />;
+  if (film === "family-trip") return <FamilyTripBeat index={index} />;
+  if (film === "family-trip-twist") return <FamilyTripTwistBeat index={index} />;
+  if (film === "wildfire") return <WildfireBeat index={index} />;
+  if (film === "wildfire-twist") return <WildfireTwistBeat index={index} />;
   if (film === "codebreaker") return <CodebreakerBeat index={index} />;
   if (film === "codebreaker-twist") return <CodebreakerTwistBeat index={index} />;
   if (film === "cold-chain") return <ColdChainBeat index={index} />;

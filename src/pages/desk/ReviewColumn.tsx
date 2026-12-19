@@ -7,6 +7,7 @@ import { openStep, ladder } from "../../desk/place";
 import { probeTally } from "../../desk/probeOverlay";
 import { checkState, type DeskDraft } from "../../desk/rules";
 import { deskMetricsForCase } from "../../desk/caseMetrics";
+import { isPortDeskCaseId } from "../../desk/portDeskProofs";
 import { FormatAndChapters } from "./FormatAndChapters";
 import { useMachineIntake } from "../../desk/useMachineIntake";
 import { HumanReviewForm } from "./HumanReview";
@@ -14,13 +15,13 @@ import styles from "./CaseDesk.module.css";
 
 export function ReviewColumn({ draft }: { draft: DeskDraft }) {
   const navigate = useNavigate();
-  const { gapCount: machineIntakeGaps } = useMachineIntake(draft.id);
+  const { gapCount: machineIntakeGaps, audioLoadError: intakeAudioError } = useMachineIntake(draft.id);
   const [openId, setOpenId] = useState<string | null>(null);
   const [openMetric, setOpenMetric] = useState<string | null>(null);
   const state = checkState(draft);
   const check = state === "stored" ? draft.check : null;
   const probes = draft.probes;
-  const probeCounts = probes ? probeTally(draft) : { recorded: 0, fails: 0 };
+  const probeCounts = check ? probeTally(draft) : { recorded: 0, fails: 0 };
   const recorded = probeCounts.recorded;
   const fails = probeCounts.fails;
   const deskP7 = deskP7Run(draft.id);
@@ -95,6 +96,13 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
       )}
 
       <h2>Case metrics</h2>
+      {isPortDeskCaseId(draft.id) && (
+        <p className={styles.summary}>
+          Blockers, gaps, and margin are from the published pipeline file. Tier 2 probe counts use the desk adjudication
+          overlay when filed (library `probes` on this row may still be null). A classroom run is not on file. Named pipeline
+          gaps are under Stored totals; this app does not name them.
+        </p>
+      )}
       {draft.id === "air-traffic-controller" && (
         <p className={styles.summary}>
           These counts are the stored library record. This rebuild did not refresh them. The chapter passes are a different check. The pipeline row records 9 gaps and does not name them. The case file from 17 Aug 2026 records 2 gaps, T1-10 and T1-18 — a six-probe gate; P7 was added on 3 Sep 2026 and is not in that file.
@@ -235,6 +243,7 @@ export function ReviewColumn({ draft }: { draft: DeskDraft }) {
       <HumanReviewForm
         caseId={draft.id}
         machineIntakeGaps={machineIntakeGaps}
+        intakeAudioError={intakeAudioError}
         onSignedOff={() => navigate("/desk")}
       />
     </div>

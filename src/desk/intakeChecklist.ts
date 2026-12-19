@@ -6,6 +6,7 @@
 
 import type { ChapterGrade } from "./chapterRubric";
 import { caseUsesPhotoFilmBar, photoFilmIntakeStatus, UAT_STORY_FILM_WALK_BAR } from "./caseStoryFilm";
+import { caseTermHoverGaps, caseTermHoverStatus } from "./caseTermHovers";
 import { gradeDilemmaContext } from "./dilemmaContext";
 import { dilemmaContextBundle } from "./dilemmaContextBundles";
 
@@ -45,6 +46,8 @@ export function intakeChecklist(input: {
   const filmResolved = photoFilmIntakeStatus(input.caseId);
   const film = input.film ?? filmResolved.status;
   const dilemmaCtx = gradeDilemmaContext(dilemmaContextBundle(input.caseId));
+  const termHoverGaps = caseTermHoverGaps(input.caseId);
+  const termHovers = caseTermHoverStatus(input.caseId);
   return [
     {
       id: "source",
@@ -94,6 +97,17 @@ export function intakeChecklist(input: {
           : presentation === "gap"
             ? "The next rebuild needs the published pictures, formatted tables, term hovers, and source links."
             : "This case already returned. That bar applies to the next named case.",
+    },
+    {
+      id: "termHovers",
+      label: "Hover and link technical terms",
+      status: termHovers,
+      detail:
+        termHovers === "pass"
+          ? "Technical terms, jargon, and acronyms have hover definitions and source links."
+          : termHovers === "gap"
+            ? `Required terms lack a hover or link: ${termHoverGaps.slice(0, 4).join("; ")}.`
+            : "Term-hover QA is not recorded for this id.",
     },
     {
       id: "film",

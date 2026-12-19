@@ -8,6 +8,17 @@ const BUILT = new Set([
   "codebreaker",
   "cold-chain",
   "navigation",
+  "robotics-engineer",
+  "airplane-manufacturer",
+  "electoral-college",
+  "gerrymandering",
+  "family-trip",
+  "wildfire",
+  "payroll-2-0",
+  "nuclear-waste",
+  "house-plans",
+  "travel-planner",
+  "cinema",
 ]);
 
 export function hasDrivingAgeFormat(caseId: string): boolean {

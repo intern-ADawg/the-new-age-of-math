@@ -7,6 +7,8 @@ import {
   nearCodebreaker,
 } from "../../cases/codebreaker/model";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 
 type Props = {
   fields: Record<string, string>;
@@ -60,24 +62,19 @@ export function CodebreakerNotebook({ fields, marks, onField, onMark }: Props) {
   return (
     <section className={styles.section}>
       <h2>Notebook</h2>
-      <p className={styles.lede}>
-        Stepped deliverables aligned to D1–D8. Checks confirm arithmetic only — they will not tell you which cipher
-        wins or which metric governs D8.
-      </p>
+      <CaseTermGlossary caseId="codebreaker" />
+      <p className={styles.lede}><CaseTerms caseId="codebreaker" text="Stepped deliverables aligned to D1–D8. Checks confirm arithmetic only — they will not tell you which cipher wins or which metric governs D8." /></p>
 
       <div className={styles.stepbox}>
-        <h4>D1 — One-time keyspace</h4>
-        <p className={styles.goal}>
-          Option A: 26! × multiplier search bound. Option B: skip count for the weaker Appendix C message (Convention
-          1).
-        </p>
+        <h4><CaseTerms caseId="codebreaker" text="D1 — One-time keyspace" /></h4>
+        <p className={styles.goal}><CaseTerms caseId="codebreaker" text={"Option A: 26! × multiplier search bound. Option B: skip count for the weaker Appendix C message (Convention 1)."} /></p>
         <div className={styles.fields}>
           <label>
-            Keyspace A (scientific notation OK as coefficient)
+            <CaseTerms caseId="codebreaker" text="Keyspace A (scientific notation OK as coefficient)" />
             <input value={fields.d1_kA ?? ""} onChange={(e) => onField("d1_kA", e.target.value)} />
           </label>
           <label>
-            Keyspace B (weaker message)
+            <CaseTerms caseId="codebreaker" text="Keyspace B (weaker message)" />
             <input value={fields.d1_kB ?? ""} onChange={(e) => onField("d1_kB", e.target.value)} />
             <span>{marks.d1 ?? ""}</span>
           </label>
@@ -88,10 +85,9 @@ export function CodebreakerNotebook({ fields, marks, onField, onMark }: Props) {
       </div>
 
       <div className={styles.stepbox}>
-        <h4>D4 — Handwritten character totals</h4>
+        <h4><CaseTerms caseId="codebreaker" text="D4 — Handwritten character totals" /></h4>
         <p className={styles.goal}>
-          Both Appendix C messages combined. Option A uses multiplier {CODEBREAKER_PARAMS.multiplier}; Option B counts
-          every character including spaces.
+          <CaseTerms caseId="codebreaker" text={`Both Appendix C messages combined. Option A uses multiplier ${CODEBREAKER_PARAMS.multiplier}; Option B counts every character including spaces.`} />
         </p>
         <div className={styles.fields}>
           <label>
@@ -110,7 +106,7 @@ export function CodebreakerNotebook({ fields, marks, onField, onMark }: Props) {
       </div>
 
       <div className={styles.stepbox}>
-        <h4>D7 — Zero-error transcription (Convention 4)</h4>
+        <h4><CaseTerms caseId="codebreaker" text="D7 — Zero-error transcription (Convention 4)" /></h4>
         <p className={styles.goal}>
           Probability both messages arrive with zero character errors at {(CODEBREAKER_PARAMS.char_error_rate * 100).toFixed(2)}%
           per character. Do not confuse this with D8&apos;s metric choice.
@@ -132,17 +128,15 @@ export function CodebreakerNotebook({ fields, marks, onField, onMark }: Props) {
       </div>
 
       <div className={styles.stepbox}>
-        <h4>Twist axis — Security bits (facilitator context)</h4>
-        <p className={styles.goal}>
-          log₂(keyspace) for each option on the disclosed second axis. This is not the graded primary metric.
-        </p>
+        <h4><CaseTerms caseId="codebreaker" text="Twist axis — Security bits (facilitator context)" /></h4>
+        <p className={styles.goal}><CaseTerms caseId="codebreaker" text={"log₂(keyspace) for each option on the disclosed second axis. This is not the graded primary metric."} /></p>
         <div className={styles.fields}>
           <label>
-            Security bits — A
+            <CaseTerms caseId="codebreaker" text="Security bits — A" />
             <input value={fields.twist_bitsA ?? ""} onChange={(e) => onField("twist_bitsA", e.target.value)} />
           </label>
           <label>
-            Security bits — B (weakest)
+            <CaseTerms caseId="codebreaker" text="Security bits — B (weakest)" />
             <input value={fields.twist_bitsB ?? ""} onChange={(e) => onField("twist_bitsB", e.target.value)} />
             <span>{marks.twist ?? ""}</span>
           </label>

@@ -19,7 +19,7 @@ export const NAVIGATION_IMAGES = [
   {
     src: "/images/navigation/modus-route-map.jpg",
     alt: "Stop sign",
-    caption: "Appendix A map pattern — segment log reference, not a GPS capture.",
+    caption: "Stop sign, Wikimedia Commons. Appendix A segment-log stand-in — not a GPS capture of Modus.",
   },
 ] as const;
 

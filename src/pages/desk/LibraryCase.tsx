@@ -6,6 +6,17 @@ import { ActonWork } from "../case/ActonWork";
 import { CodebreakerWork } from "../case/CodebreakerWork";
 import { ColdChainWork } from "../case/ColdChainWork";
 import { NavigationWork } from "../case/NavigationWork";
+import { RoboticsEngineerWork } from "../case/RoboticsEngineerWork";
+import { AirplaneManufacturerWork } from "../case/AirplaneManufacturerWork";
+import { ElectoralCollegeWork } from "../case/ElectoralCollegeWork";
+import { GerrymanderingWork } from "../case/GerrymanderingWork";
+import { FamilyTripWork } from "../case/FamilyTripWork";
+import { WildfireWork } from "../case/WildfireWork";
+import { Payroll20Work } from "../case/Payroll20Work";
+import { NuclearWasteWork } from "../case/NuclearWasteWork";
+import { HousePlansWork } from "../case/HousePlansWork";
+import { TravelPlannerWork } from "../case/TravelPlannerWork";
+import { CinemaWork } from "../case/CinemaWork";
 import { AtcWork } from "../case/AtcWork";
 import { CoachWork } from "../case/CoachWork";
 import { FormatAndChapters } from "./FormatAndChapters";
@@ -57,6 +68,28 @@ export function LibraryCase() {
             <ColdChainWork review />
           ) : id === "navigation" ? (
             <NavigationWork review />
+          ) : id === "robotics-engineer" ? (
+            <RoboticsEngineerWork review />
+          ) : id === "airplane-manufacturer" ? (
+            <AirplaneManufacturerWork review />
+          ) : id === "electoral-college" ? (
+            <ElectoralCollegeWork review />
+          ) : id === "gerrymandering" ? (
+            <GerrymanderingWork review />
+          ) : id === "family-trip" ? (
+            <FamilyTripWork review />
+          ) : id === "wildfire" ? (
+            <WildfireWork review />
+          ) : id === "payroll-2-0" ? (
+            <Payroll20Work review />
+          ) : id === "nuclear-waste" ? (
+            <NuclearWasteWork review />
+          ) : id === "house-plans" ? (
+            <HousePlansWork review />
+          ) : id === "travel-planner" ? (
+            <TravelPlannerWork review />
+          ) : id === "cinema" ? (
+            <CinemaWork review />
           ) : (
             <PublishedCase id={id} title={title} />
           )}

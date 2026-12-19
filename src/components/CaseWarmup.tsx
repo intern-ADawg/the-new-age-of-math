@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
+import { CaseTerms } from "./TermText";
 import { scoreWarmup, WARMUPS } from "../data/warmup";
 import { logEvent } from "../lib/events";
 import { syncProgress } from "../lib/syncProgress";
@@ -114,8 +115,12 @@ export function CaseWarmup({ caseId, learnerName, onDone, quiet = false }: Props
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <p className={styles.skill}>{item.skill}</p>
-        <p className={styles.prompt}>{item.prompt}</p>
+        <p className={styles.skill}>
+          <CaseTerms caseId={caseId} text={item.skill} />
+        </p>
+        <p className={styles.prompt}>
+          <CaseTerms caseId={caseId} text={item.prompt} />
+        </p>
         <div className={styles.choices}>
           {item.choices.map((c, i) => {
             let cls = styles.choice;
@@ -129,7 +134,11 @@ export function CaseWarmup({ caseId, learnerName, onDone, quiet = false }: Props
             );
           })}
         </div>
-        {revealed && <p className={styles.explain}>{item.explain}</p>}
+        {revealed && (
+          <p className={styles.explain}>
+            <CaseTerms caseId={caseId} text={item.explain} />
+          </p>
+        )}
       </motion.div>
       <div className={styles.actions}>
         <button className={styles.btn} type="button" onClick={next} disabled={!revealed}>

@@ -5,6 +5,7 @@
 
 import { loadReadmodel, corpusAvailable } from "./corpus.js";
 import { SHIPPED_CASES } from "./shippedCases.js";
+import { buildApprovedCaseLibrary } from "./approvedCaseLibrary.js";
 
 const SHIPPED_IDS = new Set(SHIPPED_CASES.map((c) => c.id));
 
@@ -420,6 +421,7 @@ export function buildCurriculumMap() {
   const skillIndex = buildSkillIndex(spine);
   const spineExplorer = buildSpineExplorer(spine, idx);
   const interestExplorer = buildInterestExplorer(domainsDoc, idx, skillIndex);
+  const approvedLibrary = buildApprovedCaseLibrary();
 
   return {
     available: true,
@@ -440,8 +442,15 @@ export function buildCurriculumMap() {
         "curriculum_tree.json — 10 MS→HS branches; acton_domains connect interests and careers to the skill spine.",
     },
     skill_heat: skillHeat,
+    approved_library: {
+      total: approvedLibrary.total,
+      published: approvedLibrary.published,
+      legacy: approvedLibrary.legacy,
+      shipped_in_hero_app: approvedLibrary.shipped_in_hero_app,
+    },
     headline: {
-      corpus_cases: dcov?.totals?.corpus_cases ?? null,
+      corpus_cases: approvedLibrary.total || dcov?.totals?.corpus_cases || null,
+      approved_cases: approvedLibrary.total,
       branches: branches.length,
       case_starved_branches: branches.filter((b) => b.case_starved).length,
       domain_starved_branches: branches.filter((b) => b.domain_starved).length,

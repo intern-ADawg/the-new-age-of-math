@@ -78,7 +78,7 @@ The full **lifecycle map** (library Tier 1/Tier 2 vs desk intake, chapters, adju
 
 ## 7. Port concurrency (D-058)
 
-Parallel ports use the wave factory ([`CASE_PORT_TEMPLATE.md`](./CASE_PORT_TEMPLATE.md), [`PROGRESS_WAVES.md`](./PROGRESS_WAVES.md)). Caps are intentional; they do **not** relax **MB2-09** (one **named primary** case per cycle for rebuild/fix return) or **MB2-14** (machine intake before principal sign-off).
+Parallel ports use the wave factory ([`CASE_PORT_TEMPLATE.md`](./CASE_PORT_TEMPLATE.md), [`PROGRESS_WAVES.md`](./PROGRESS_WAVES.md)). **Principal one-pager:** [`PORT_RUNBOOK.md`](./PORT_RUNBOOK.md) (lanes, gates, where-we-are table, WIP). Caps are intentional; they do **not** relax **MB2-09** (one **named primary** case per cycle for rebuild/fix return) or **MB2-14** (machine intake before principal sign-off).
 
 | Wave band | Max concurrent `PORT_IN_PROGRESS` | What runs here |
 |-----------|-----------------------------------|----------------|

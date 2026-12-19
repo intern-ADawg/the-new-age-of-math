@@ -12,11 +12,20 @@ import {
 
 describe("shipped cases ops gate", () => {
   it("lists shipped Hero cases", () => {
-    assert.equal(SHIPPED_CASES.length, 4);
+    assert.equal(SHIPPED_CASES.length, 13);
     assert.ok(isShippedCaseId("driving-age"));
     assert.ok(isShippedCaseId("air-traffic-controller"));
     assert.ok(isShippedCaseId("a-coachs-dilemma"));
     assert.ok(isShippedCaseId("acton-survey"));
+    assert.ok(isShippedCaseId("codebreaker"));
+    assert.ok(isShippedCaseId("cold-chain"));
+    assert.ok(isShippedCaseId("navigation"));
+    assert.ok(isShippedCaseId("robotics-engineer"));
+    assert.ok(isShippedCaseId("airplane-manufacturer"));
+    assert.ok(isShippedCaseId("electoral-college"));
+    assert.ok(isShippedCaseId("gerrymandering"));
+    assert.ok(isShippedCaseId("family-trip"));
+    assert.ok(isShippedCaseId("wildfire"));
   });
 
   it("maps interactive hrefs for Heroes", () => {
@@ -24,19 +33,34 @@ describe("shipped cases ops gate", () => {
     assert.equal(interactiveHref("air-traffic-controller"), "/case/air-traffic-controller");
     assert.equal(interactiveHref("a-coachs-dilemma"), "/case/a-coachs-dilemma");
     assert.equal(interactiveHref("acton-survey"), "/case/acton-survey");
+    assert.equal(interactiveHref("codebreaker"), "/case/codebreaker");
+    assert.equal(interactiveHref("cold-chain"), "/case/cold-chain");
+    assert.equal(interactiveHref("navigation"), "/case/navigation");
+    assert.equal(interactiveHref("robotics-engineer"), "/case/robotics-engineer");
+    assert.equal(interactiveHref("airplane-manufacturer"), "/case/airplane-manufacturer");
+    assert.equal(interactiveHref("electoral-college"), "/case/electoral-college");
+    assert.equal(interactiveHref("gerrymandering"), "/case/gerrymandering");
+    assert.equal(interactiveHref("family-trip"), "/case/family-trip");
+    assert.equal(interactiveHref("wildfire"), "/case/wildfire");
     assert.equal(interactiveHref("unknown"), null);
     assert.equal(shippedCase("air-traffic-controller")?.studentSubmit, true);
+    assert.equal(shippedCase("codebreaker")?.studentSubmit, true);
+    assert.equal(shippedCase("wildfire")?.studentSubmit, true);
   });
 
   it("tracks port-in-progress routes separately from shipped", () => {
-    assert.equal(PORT_IN_PROGRESS.length, 3);
-    assert.ok(isPortInProgressCaseId("codebreaker"));
-    assert.ok(isPortInProgressCaseId("cold-chain"));
-    assert.ok(isPortInProgressCaseId("navigation"));
-    assert.equal(portInProgressRoute("codebreaker"), "/case/codebreaker");
-    assert.equal(isShippedCaseId("codebreaker"), false);
-    assert.equal(interactiveHref("codebreaker"), null);
-    assert.equal(isShippedCaseId("cold-chain"), false);
-    assert.equal(isShippedCaseId("navigation"), false);
+    assert.equal(PORT_IN_PROGRESS.length, 5);
+    assert.equal(isPortInProgressCaseId("robotics-engineer"), false);
+    assert.equal(portInProgressRoute("robotics-engineer"), null);
+    assert.equal(isShippedCaseId("robotics-engineer"), true);
+    assert.equal(portInProgressRoute("codebreaker"), null);
+    assert.equal(isPortInProgressCaseId("payroll-2-0"), true);
+    assert.equal(portInProgressRoute("payroll-2-0"), "/case/payroll-2-0");
+    assert.equal(isShippedCaseId("payroll-2-0"), false);
+    assert.equal(isShippedCaseId("nuclear-waste"), false);
+    assert.equal(isShippedCaseId("house-plans"), false);
+    assert.equal(isShippedCaseId("travel-planner"), false);
+    assert.equal(isShippedCaseId("cinema"), false);
+    assert.equal(interactiveHref("cinema"), null);
   });
 });

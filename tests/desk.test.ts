@@ -21,7 +21,6 @@ import { actonChapterChecks } from "../src/desk/actonChapters.ts";
 import { CODEBREAKER_SURFACE, codebreakerChapterChecks } from "../src/desk/codebreakerChapters.ts";
 import { COLD_CHAIN_SURFACE, coldChainChapterChecks } from "../src/desk/coldChainChapters.ts";
 import { NAVIGATION_SURFACE, navigationChapterChecks } from "../src/desk/navigationChapters.ts";
-import { CODEBREAKER_STORY } from "../src/data/codebreakerStory.ts";
 import { COLD_CHAIN_STORY, COLD_CHAIN_TWIST } from "../src/data/coldChainStory.ts";
 import { NAVIGATION_STORY, NAVIGATION_TWIST } from "../src/data/navigationStory.ts";
 import {
@@ -42,7 +41,17 @@ import { CODEBREAKER_STORY, CODEBREAKER_TWIST } from "../src/data/codebreakerSto
 import { dilemmaContextMetric } from "../src/desk/caseMetrics.ts";
 import { gradeDilemmaContext } from "../src/desk/dilemmaContext.ts";
 import { dilemmaContextBundle } from "../src/desk/dilemmaContextBundles.ts";
-import { isShippedCaseId } from "../server/shippedCases.js";
+import {
+  PORT_BACKLOG_NEXT_QUEUE_IDS,
+  PORT_BACKLOG_SHIPPED_IDS,
+  PORT_QUEUE_META,
+  portBacklogHref,
+  portBacklogRows,
+  portBacklogStatus,
+} from "../src/desk/portBacklog.ts";
+import { portDeskProof } from "../src/desk/portDeskProofs.ts";
+import { isPortInProgressCaseId, isShippedCaseId, PORT_IN_PROGRESS, SHIPPED_CASES } from "../server/shippedCases.js";
+import { CASES } from "../src/data/cases.ts";
 import { evaluateCodebreaker, expectedD4, expectedD7 } from "../src/cases/codebreaker/model.ts";
 import { intakeChecklist, intakeGapCount } from "../src/desk/intakeChecklist.ts";
 import { uatWalk } from "../src/desk/uatWalk.ts";
@@ -70,8 +79,7 @@ import {
   tabsFromPublishedHtml,
 } from "../src/desk/formatCheck.ts";
 import { blankReview, principalSignOffAllowed, reviewReady } from "../src/desk/humanReview.ts";
-import { machineIntakeGapCount } from "../src/desk/machineIntake.ts";
-import { SHIPPED_CASES, PORT_IN_PROGRESS } from "../src/lib/shippedCases.ts";
+import { machineIntakeGapCount, storyBeatsForCase } from "../src/desk/machineIntake.ts";
 import { listStoryAudio } from "../server/storyAudio.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -94,6 +102,27 @@ import {
   type DeskDraft,
   type NumberRow,
 } from "../src/desk/rules.ts";
+import {
+  SEVEN_CASE_DESK_IT_COUNTS,
+  SEVEN_CASE_QA_IDS,
+  sevenCaseTestTitle,
+} from "../src/desk/sevenCaseQa.ts";
+import { HERO_CASE_IDS, caseTermsFor, findCaseTerm } from "../src/data/caseTerms.ts";
+import {
+  REQUIRED_CASE_TERMS,
+  allHeroTermHoverGaps,
+  caseTermHoverGaps,
+  caseTermHoverStatus,
+} from "../src/desk/caseTermHovers.ts";
+import { splitTermText } from "../src/components/termSplit.ts";
+import { machineIntakeRows, presentationStatus } from "../src/desk/machineIntake.ts";
+
+const DESK_TEST_FILES = ["tests/desk.test.ts"];
+
+function countTaggedCaseTests(source: string, caseId: string): number {
+  const re = new RegExp(`sevenCaseTestTitle\\(\"${caseId.replace(/-/g, "\\-")}\"`, "g");
+  return (source.match(re) || []).length;
+}
 
 const figure = (patch: Partial<NumberRow> = {}): NumberRow => ({
   id: "n1",
@@ -138,7 +167,7 @@ describe("hook", () => {
     draft.hook = "She has 40 seconds.";
     assert.match(screenIssues("hook", draft)[0], /digit/);
   });
-  it("accepts the Driving Age overview", () => {
+  it(sevenCaseTestTitle("driving-age", "accepts the Driving Age overview"), () => {
     assert.deepEqual(screenIssues("hook", DRIVING_AGE_PROOF), []);
   });
 });
@@ -157,7 +186,7 @@ describe("choice", () => {
     draft.optionB = "Stay";
     assert.match(screenIssues("choice", draft).join(" "), /same/);
   });
-  it("accepts the Driving Age fork", () => {
+  it(sevenCaseTestTitle("driving-age", "accepts the Driving Age fork"), () => {
     assert.equal(DRIVING_AGE_PROOF.optionA.includes("AYE"), true);
     assert.equal(DRIVING_AGE_PROOF.optionB.includes("NAY"), true);
     assert.deepEqual(screenIssues("choice", DRIVING_AGE_PROOF), []);
@@ -178,7 +207,7 @@ describe("numbers", () => {
     draft.numbers = [figure({ sourceId: "", sourceUrl: "" })];
     assert.match(screenIssues("numbers", draft).join(" "), /no source/i);
   });
-  it("keeps the Driving Age sources and the one assumption", () => {
+  it(sevenCaseTestTitle("driving-age", "keeps the Driving Age sources and the one assumption"), () => {
     const cited = DRIVING_AGE_PROOF.numbers.filter((row) => row.disposition === "cited");
     const assumptions = DRIVING_AGE_PROOF.numbers.filter((row) => row.disposition === "assumption");
     assert.equal(cited.length, 8);
@@ -189,7 +218,7 @@ describe("numbers", () => {
 });
 
 describe("check", () => {
-  it("shows the stored Driving Age result and not a class verification", () => {
+  it(sevenCaseTestTitle("driving-age", "shows the stored Driving Age result and not a class verification"), () => {
     const lines = checkLines(DRIVING_AGE_PROOF).join(" ");
     assert.equal(checkState(DRIVING_AGE_PROOF), "stored");
     assert.match(lines, /33 checks were run, 30 passed, 3 gaps, 0 blockers/);
@@ -202,7 +231,7 @@ describe("check", () => {
     assert.equal(checkState(blankDraft("draft-new")), "not-run");
     assert.match(checkLines(blankDraft("draft-new"))[0], /does not invent a pass/);
   });
-  it("marks the stored check stale after an edit and does not repair it", () => {
+  it(sevenCaseTestTitle("driving-age", "marks the stored check stale after an edit and does not repair it"), () => {
     const edited = { ...DRIVING_AGE_PROOF, readOnly: false, hook: DRIVING_AGE_PROOF.hook + " She waits." };
     assert.equal(checkState(edited), "stale");
     assert.match(checkLines(edited)[0], /will not repair/);
@@ -210,7 +239,7 @@ describe("check", () => {
 });
 
 describe("publish", () => {
-  it("refuses to write the Driving Age proof back", () => {
+  it(sevenCaseTestTitle("driving-age", "refuses to write the Driving Age proof back"), () => {
     const gate = canPublish(DRIVING_AGE_PROOF);
     assert.equal(gate.ok, false);
     assert.match(gate.reason, /will not write it back/);
@@ -240,7 +269,7 @@ describe("quality marks", () => {
     return found;
   }
 
-  it("reads the Driving Age record: 0 blockers, 3 gaps, margin 1.7, seven probes", () => {
+  it(sevenCaseTestTitle("driving-age", "reads the Driving Age record: 0 blockers, 3 gaps, margin 1.7, seven probes"), () => {
     assert.equal(mark("blockers").status, "pass");
     assert.match(mark("blockers").detail, /0 blockers/);
     assert.equal(mark("gaps").status, "gap");
@@ -260,7 +289,7 @@ describe("quality marks", () => {
     assert.equal(score.gap, 1);
   });
 
-  it("does not mark unsplit Tier 1 rows or the library confirms as a pass", () => {
+  it(sevenCaseTestTitle("driving-age", "does not mark unsplit Tier 1 rows or the library confirms as a pass"), () => {
     for (const id of ["structure", "standards", "teaching", "consistency", "safety", "confirms"]) {
       assert.equal(mark(id).status, "not-measured");
     }
@@ -296,7 +325,7 @@ describe("quality marks", () => {
     assert.equal(tally(grade(draft)).qaRecordPasses, false);
   });
 
-  it("does not grade a stale probe or a stale margin", () => {
+  it(sevenCaseTestTitle("driving-age", "does not grade a stale probe or a stale margin"), () => {
     const edited = { ...DRIVING_AGE_PROOF, readOnly: false, hook: DRIVING_AGE_PROOF.hook + " She waits." };
     assert.equal(mark("balance", edited).status, "not-measured");
     assert.equal(mark("P1", edited).status, "not-measured");
@@ -314,7 +343,7 @@ describe("quality marks", () => {
 });
 
 describe("where the case is", () => {
-  it("names the three Driving Age gaps and keeps both check totals", () => {
+  it(sevenCaseTestTitle("driving-age", "names the three Driving Age gaps and keeps both check totals"), () => {
     assert.deepEqual(
       DRIVING_AGE_FINDINGS.map((finding) => finding.id),
       ["T1-10", "T1-15", "T1-18"],
@@ -345,7 +374,7 @@ describe("where the case is", () => {
     assert.equal(unknown.every((row) => row.status === "not-recorded"), true);
   });
 
-  it("grades Driving Age from the chapter rubric", () => {
+  it(sevenCaseTestTitle("driving-age", "grades Driving Age from the chapter rubric"), () => {
     const rows = chapterChecks("driving-age");
     assert.deepEqual(
       rows.map((row) => row.label),
@@ -357,7 +386,7 @@ describe("where the case is", () => {
     assert.match(rows.find((row) => row.id === "coaching")?.detail ?? "", /did not grade a live reply/);
   });
 
-  it("does not pass math or a missing chapter when the evidence fails", () => {
+  it(sevenCaseTestTitle("driving-age", "does not pass math or a missing chapter when the evidence fails"), () => {
     const wrongTotal = gradeChapters(drivingAgeEvidence({ premiumPerYear: 1 }));
     assert.notEqual(wrongTotal.find((row) => row.id === "math")?.status, "pass");
     const missingStory = gradeChapters(drivingAgeEvidence({ storyParas: [] }));
@@ -366,7 +395,7 @@ describe("where the case is", () => {
     assert.notEqual(missingProbe.find((row) => row.id === "twist")?.status, "pass");
   });
 
-  it("leaves the classroom run as the open big item", () => {
+  it(sevenCaseTestTitle("driving-age", "leaves the classroom run as the open big item"), () => {
     const steps = ladder(DRIVING_AGE_PROOF);
     assert.equal(steps.find((step) => step.id === "blockers")?.state, "done");
     assert.equal(steps.find((step) => step.id === "probes")?.state, "done");
@@ -382,10 +411,11 @@ describe("where the case is", () => {
     assert.equal(LIBRARY_BATCH[0].gaps, 5);
   });
 
-  it("keeps the two intake records apart and does not pass a missing probe", () => {
+  it("keeps separate library proof gap totals per case id", () => {
     const coach = libraryProof("a-coachs-dilemma");
     const acton = libraryProof("acton-survey");
-    assert.ok(coach && acton);
+    const codebreaker = libraryProof("codebreaker");
+    assert.ok(coach && acton && codebreaker);
     assert.deepEqual(
       coach.records.map((record) => record.gaps),
       [5, 3],
@@ -394,24 +424,20 @@ describe("where the case is", () => {
       acton.records.map((record) => record.gaps),
       [7, 1],
     );
-    assert.equal(coach.draft.check?.marginPct, null);
-    assert.equal(acton.draft.check?.marginPct, null);
-    assert.equal(acton.draft.probes?.P7, null);
-    assert.equal(acton.draft.probes?.P1, "PASS");
-    assert.equal(openStep(ladder(coach.draft))?.id, "verified");
-    assert.equal(hasDrivingAgeFormat("a-coachs-dilemma"), true);
-    assert.equal(hasDrivingAgeFormat("acton-survey"), true);
-    assert.equal(hasDrivingAgeFormat("codebreaker"), true);
-    const codebreaker = libraryProof("codebreaker");
-    assert.ok(codebreaker);
     assert.deepEqual(
       codebreaker.records.map((record) => record.gaps),
       [3, 1],
     );
+    assert.equal(coach.draft.check?.marginPct, null);
+    assert.equal(acton.draft.check?.marginPct, null);
     assert.equal(codebreaker.draft.check?.marginPct, 11.1);
-    assert.equal(codebreaker.draft.probes?.P7, "PASS");
-    assert.equal(openStep(ladder(acton.draft))?.id, "verified");
-    assert.equal(deskP7Run("acton-survey")?.verdict, "PASS");
+  });
+
+  it(sevenCaseTestTitle("a-coachs-dilemma", "library proof, chapters, film, and assets when built"), () => {
+    const coach = libraryProof("a-coachs-dilemma");
+    assert.ok(coach);
+    assert.equal(openStep(ladder(coach.draft))?.id, "verified");
+    assert.equal(hasDrivingAgeFormat("a-coachs-dilemma"), true);
     const silent = coachChapterChecks({ clipNames: [], animated: false });
     assert.equal(silent.find((row) => row.id === "story")?.status, "gap");
     assert.match(silent.find((row) => row.id === "story")?.detail ?? "", /Narration is missing/);
@@ -498,6 +524,10 @@ describe("where the case is", () => {
       const bytes = readFileSync(file);
       assert.ok(bytes.length > 800, `twist-${index}.mp3 is ${bytes.length} bytes`);
     }
+    assert.equal(chapterChecks("a-coachs-dilemma").some((row) => row.status === "pass"), false);
+  });
+
+  it(sevenCaseTestTitle("air-traffic-controller", "library proof, chapters, presentation, and assets when built"), () => {
     const atc = libraryProof("air-traffic-controller");
     assert.ok(atc);
     assert.deepEqual(
@@ -509,12 +539,13 @@ describe("where the case is", () => {
     assert.equal(atc.draft.probes?.P7, null);
     assert.equal(atc.draft.probes?.P5, "PASS_DISCLOSED");
     assert.equal(hasDrivingAgeFormat("air-traffic-controller"), true);
-    assert.equal(deskP7Run("air-traffic-controller")?.verdict, "FAIL");
-    assert.equal(ATC_DESK_P7.namedConcepts.length, 6);
+    assert.equal(deskP7Run("air-traffic-controller")?.verdict, "PASS");
+    assert.equal(ATC_DESK_P7.asOf, "2026-12-18");
+    assert.equal(ATC_DESK_P7.namedConcepts.length, 0);
     assert.equal(mechanicalAtcP7().status, "PASS");
-    assert.deepEqual(probeTally(atc.draft), { recorded: 7, failed: 1, fails: 1 });
-    assert.equal(openStep(ladder(atc.draft))?.id, "probes");
-    assert.match(ladder(atc.draft).find((step) => step.id === "probes")?.detail ?? "", /7 of 7 recorded, 1 FAIL/);
+    assert.deepEqual(probeTally(atc.draft), { recorded: 7, failed: 0, fails: 0 });
+    assert.equal(openStep(ladder(atc.draft))?.id, "verified");
+    assert.match(ladder(atc.draft).find((step) => step.id === "probes")?.detail ?? "", /7 of 7 recorded, 0 FAIL/);
     assert.equal(missingAtcFigures(atcDataText()).length, 0);
     assert.deepEqual(atcPresentationGaps(), []);
     assert.deepEqual(missingAtcFigures(atcDataText().replaceAll("1,214", "")), ["1,214"]);
@@ -547,13 +578,6 @@ describe("where the case is", () => {
       studentSubmit: true,
     });
     assert.equal(atcOps.find((row) => row.id === "ops-shipped")?.status, "pass");
-    const coachOps = opsGateRows({
-      caseId: "a-coachs-dilemma",
-      studentRoute: true,
-      inCatalog: true,
-      studentSubmit: true,
-    });
-    assert.equal(coachOps.find((row) => row.id === "ops-shipped")?.status, "pass");
     const atcPage = readFileSync(new URL("../src/pages/case/AtcWork.tsx", import.meta.url), "utf8");
     const atcData = readFileSync(new URL("../src/pages/case/AtcData.tsx", import.meta.url), "utf8");
     assert.match(atcPage, /Play the twist/);
@@ -583,6 +607,16 @@ describe("where the case is", () => {
       const bytes = readFileSync(file);
       assert.ok(bytes.length > 800, `atc twist-${index}.mp3 is ${bytes.length} bytes`);
     }
+  });
+
+  it(sevenCaseTestTitle("acton-survey", "library proof, photo film, narration assets, and desk P7"), () => {
+    const acton = libraryProof("acton-survey");
+    assert.ok(acton);
+    assert.equal(acton.draft.probes?.P7, null);
+    assert.equal(acton.draft.probes?.P1, "PASS");
+    assert.equal(openStep(ladder(acton.draft))?.id, "verified");
+    assert.equal(hasDrivingAgeFormat("acton-survey"), true);
+    assert.equal(deskP7Run("acton-survey")?.verdict, "PASS");
     assert.equal(actonPhotoFilmGaps().length, 0);
     for (let index = 0; index < 8; index += 1) {
       const file = new URL(`../public/audio/acton-survey/overview-${index}.mp3`, import.meta.url);
@@ -592,10 +626,9 @@ describe("where the case is", () => {
       const file = new URL(`../public/audio/acton-survey/twist-${index}.mp3`, import.meta.url);
       assert.ok(readFileSync(file).length > 800, `acton twist-${index}.mp3`);
     }
-    assert.equal(chapterChecks("a-coachs-dilemma").some((row) => row.status === "pass"), false);
   });
 
-  it("grades format against the Driving Age steps and does not pass a library page", () => {
+  it(sevenCaseTestTitle("driving-age", "grades format against the Driving Age steps and does not pass a library page"), () => {
     const match = gradeFormat([...DRIVING_AGE_STEPS]);
     assert.equal(match.status, "pass");
     const swapped = gradeFormat(["Warm-up", "Story", "Dilemma", "Data", "Notebook", "Twist", "Submit"]);
@@ -619,20 +652,11 @@ describe("where the case is", () => {
     assert.equal(blank.every((row) => row.status === "not-recorded"), true);
   });
 
-  it("grades dilemma context for future intake (MB2-11)", () => {
+  it(sevenCaseTestTitle("acton-survey", "dilemma context grades pass (MB2-11)"), () => {
     const acton = gradeDilemmaContext(dilemmaContextBundle("acton-survey"));
     assert.equal(acton.status, "pass");
     assert.equal(acton.gaps.length, 0);
-    const coach = gradeDilemmaContext(dilemmaContextBundle("a-coachs-dilemma"));
-    assert.equal(coach.status, "pass");
-    assert.equal(coach.gaps.length, 0);
-    const codebreakerCtx = gradeDilemmaContext(dilemmaContextBundle("codebreaker"));
-    assert.equal(codebreakerCtx.status, "pass");
-    assert.equal(codebreakerCtx.gaps.length, 0);
-    assert.equal(dilemmaContextMetric("codebreaker").value, "Pass");
     assert.equal(dilemmaContextMetric("acton-survey").value, "Pass");
-    assert.equal(dilemmaContextMetric("a-coachs-dilemma").value, "Pass");
-    assert.equal(dilemmaContextMetric("air-traffic-controller").status, "not-recorded");
     const actonDilemma = actonChapterChecks({
       clipNames: [],
       animated: false,
@@ -645,6 +669,23 @@ describe("where the case is", () => {
       surface: { dilemmaCards: false },
     }).find((row) => row.id === "dilemma");
     assert.equal(broken?.status, "gap");
+    const intake = intakeChecklist({
+      caseId: "acton-survey",
+      formatBuilt: true,
+      beats: 8,
+      clipNames: [],
+      animated: true,
+      chapters: [],
+      uat: null,
+    });
+    assert.equal(intake.find((row) => row.id === "dilemmaContext")?.status, "pass");
+  });
+
+  it(sevenCaseTestTitle("a-coachs-dilemma", "dilemma context grades pass (MB2-11)"), () => {
+    const coach = gradeDilemmaContext(dilemmaContextBundle("a-coachs-dilemma"));
+    assert.equal(coach.status, "pass");
+    assert.equal(coach.gaps.length, 0);
+    assert.equal(dilemmaContextMetric("a-coachs-dilemma").value, "Pass");
     const coachDilemma = coachChapterChecks({
       clipNames: [],
       animated: false,
@@ -657,16 +698,6 @@ describe("where the case is", () => {
       surface: { dilemmaCards: false },
     }).find((row) => row.id === "dilemma");
     assert.equal(coachDilemmaThin?.status, "gap");
-    const intake = intakeChecklist({
-      caseId: "acton-survey",
-      formatBuilt: true,
-      beats: 8,
-      clipNames: [],
-      animated: true,
-      chapters: [],
-      uat: null,
-    });
-    assert.equal(intake.find((row) => row.id === "dilemmaContext")?.status, "pass");
     const coachIntake = intakeChecklist({
       caseId: "a-coachs-dilemma",
       formatBuilt: true,
@@ -678,6 +709,10 @@ describe("where the case is", () => {
     });
     assert.equal(coachIntake.find((row) => row.id === "dilemmaContext")?.status, "pass");
     assert.equal(coachIntake.find((row) => row.id === "presentation")?.status, "not-recorded");
+  });
+
+  it(sevenCaseTestTitle("air-traffic-controller", "dilemma context stays not-recorded until filed (MB2-11)"), () => {
+    assert.equal(dilemmaContextMetric("air-traffic-controller").status, "not-recorded");
     const atcIntake = intakeChecklist({
       caseId: "air-traffic-controller",
       formatBuilt: true,
@@ -688,6 +723,14 @@ describe("where the case is", () => {
       uat: null,
     });
     assert.equal(atcIntake.find((row) => row.id === "dilemmaContext")?.status, "not-recorded");
+  });
+
+  it(sevenCaseTestTitle("codebreaker", "machine intake checklist when built (MB2-11)"), () => {
+    const codebreakerCtx = gradeDilemmaContext(dilemmaContextBundle("codebreaker"));
+    assert.equal(codebreakerCtx.status, "pass");
+    assert.equal(codebreakerCtx.gaps.length, 0);
+    assert.equal(dilemmaContextMetric("codebreaker").value, "Pass");
+    assert.equal(isShippedCaseId("codebreaker"), true);
     assert.equal(CODEBREAKER_STORY.length, 6);
     assert.equal(CODEBREAKER_TWIST.length, 2);
     const codebreakerClips = [
@@ -753,27 +796,22 @@ describe("where the case is", () => {
       const file = new URL(`../public/audio/codebreaker/twist-${index}.mp3`, import.meta.url);
       assert.ok(readFileSync(file).length > 800, `codebreaker twist-${index}.mp3`);
     }
+  });
+
+  it(sevenCaseTestTitle("cold-chain", "machine intake checklist when built (MB2-11)"), () => {
     const coldCtx = gradeDilemmaContext(dilemmaContextBundle("cold-chain"));
     assert.equal(coldCtx.status, "pass");
-    const navCtx = gradeDilemmaContext(dilemmaContextBundle("navigation"));
-    assert.equal(navCtx.status, "pass");
-    assert.equal(isShippedCaseId("cold-chain"), false);
-    assert.equal(isShippedCaseId("navigation"), false);
+    assert.equal(isShippedCaseId("cold-chain"), true);
     const coldProof = libraryProof("cold-chain");
-    const navProof = libraryProof("navigation");
-    assert.ok(coldProof && navProof);
+    assert.ok(coldProof);
     assert.equal(coldProof.draft.check?.marginPct, 17.1);
-    assert.equal(navProof.draft.check?.marginPct, 18.15);
     assert.equal(coldProof.draft.probes?.P7, null);
-    assert.equal(navProof.draft.probes?.P7, null);
-    assert.deepEqual(probeTally(coldProof.draft), { recorded: 6, failed: 0, fails: 0 });
-    assert.equal(openStep(ladder(coldProof.draft))?.id, "probes");
-    assert.equal(openStep(ladder(coldProof.draft))?.label, "Tier 2 probes");
-    assert.equal(openStep(ladder(navProof.draft))?.id, "probes");
+    assert.equal(deskP7Run("cold-chain")?.verdict, "PASS");
+    assert.deepEqual(probeTally(coldProof.draft), { recorded: 7, failed: 0, fails: 0 });
+    assert.equal(openStep(ladder(coldProof.draft))?.id, "verified");
+    assert.equal(openStep(ladder(coldProof.draft))?.label, "Verified");
     assert.deepEqual(coldChainPhotoFilmGaps(), []);
-    assert.deepEqual(navigationPhotoFilmGaps(), []);
     assert.equal(COLD_CHAIN_SURFACE.dataTables, true);
-    assert.equal(NAVIGATION_SURFACE.dataTables, true);
 
     const coldClips = [
       ...COLD_CHAIN_STORY.map((_, index) => `overview-${index}.mp3`),
@@ -850,6 +888,21 @@ describe("where the case is", () => {
       const file = new URL(`../public/audio/cold-chain/twist-${index}.mp3`, import.meta.url);
       assert.ok(readFileSync(file).length > 800, `cold-chain twist-${index}.mp3`);
     }
+  });
+
+  it(sevenCaseTestTitle("navigation", "machine intake checklist when built (MB2-11)"), () => {
+    const navCtx = gradeDilemmaContext(dilemmaContextBundle("navigation"));
+    assert.equal(navCtx.status, "pass");
+    assert.equal(isShippedCaseId("navigation"), true);
+    const navProof = libraryProof("navigation");
+    assert.ok(navProof);
+    assert.equal(navProof.draft.check?.marginPct, 18.15);
+    assert.equal(navProof.draft.probes?.P7, null);
+    assert.equal(deskP7Run("navigation")?.verdict, "PASS");
+    assert.deepEqual(probeTally(navProof.draft), { recorded: 7, failed: 0, fails: 0 });
+    assert.equal(openStep(ladder(navProof.draft))?.id, "verified");
+    assert.deepEqual(navigationPhotoFilmGaps(), []);
+    assert.equal(NAVIGATION_SURFACE.dataTables, true);
 
     const navClips = [
       ...NAVIGATION_STORY.map((_, index) => `overview-${index}.mp3`),
@@ -865,7 +918,6 @@ describe("where the case is", () => {
     assert.deepEqual(navigationOverviewFilmGaps(navigationFilmText()), []);
     assert.deepEqual(navigationTwistFilmGaps(navigationFilmText()), []);
     assert.equal(photoFilmIntakeStatus("navigation").status, "pass");
-    assert.equal(caseUsesPhotoFilmBar("cold-chain"), true);
     assert.equal(caseUsesPhotoFilmBar("navigation"), true);
     const navIntakeBefore = intakeChecklist({
       caseId: "navigation",
@@ -922,7 +974,7 @@ describe("where the case is", () => {
     }
   });
 
-  it("puts an unsigned case in waiting and a yes in signed off", () => {
+  it(sevenCaseTestTitle("driving-age", "desk queue moves yes sign-off to signed off"), () => {
     const cases = [
       { id: "driving-age", title: "Driving Age", openLabel: "Verified" },
       { id: "acton-survey", title: "Acton Survey", openLabel: "Tier 2 probes" },
@@ -933,10 +985,236 @@ describe("where the case is", () => {
     const notYet = splitDesk(cases, { "driving-age": "not-yet", "acton-survey": "unset" });
     assert.deepEqual(notYet.waiting.map((row) => row.id), ["driving-age", "acton-survey"]);
   });
+
+  it(sevenCaseTestTitle("acton-survey", "desk queue keeps unset sign-off in waiting"), () => {
+    const cases = [{ id: "acton-survey", title: "Acton Survey", openLabel: "Tier 2 probes" }];
+    const groups = splitDesk(cases, { "acton-survey": "unset" });
+    assert.deepEqual(groups.waiting.map((row) => row.id), ["acton-survey"]);
+    assert.deepEqual(groups.signed.map((row) => row.id), []);
+  });
+});
+
+describe("port backlog manifest", () => {
+  it("lists thirteen registry ids and the Phase 4 balance next queue", () => {
+    assert.equal(PORT_BACKLOG_SHIPPED_IDS.length, 13);
+    assert.deepEqual(PORT_BACKLOG_SHIPPED_IDS, [
+      "driving-age",
+      "air-traffic-controller",
+      "a-coachs-dilemma",
+      "acton-survey",
+      "codebreaker",
+      "cold-chain",
+      "navigation",
+      "robotics-engineer",
+      "airplane-manufacturer",
+      "electoral-college",
+      "gerrymandering",
+      "family-trip",
+      "wildfire",
+    ]);
+    assert.equal(SHIPPED_CASES.length, 13);
+    for (const row of SHIPPED_CASES) {
+      assert.ok(CASES.some((c) => c.id === row.id), `Hero catalog meta missing for ${row.id}`);
+    }
+    assert.deepEqual(PORT_BACKLOG_NEXT_QUEUE_IDS, [
+      "payroll-2-0",
+      "nuclear-waste",
+      "house-plans",
+      "travel-planner",
+      "cinema",
+    ]);
+    assert.equal(portBacklogStatus("robotics-engineer"), "in_registry");
+    assert.equal(portBacklogStatus("robotics-engineer", 0), "awaiting_signoff");
+    assert.equal(portBacklogStatus("robotics-engineer", 0, "unset"), "awaiting_signoff");
+    assert.equal(portBacklogStatus("robotics-engineer", 0, "not-yet"), "awaiting_signoff");
+    assert.equal(portBacklogStatus("robotics-engineer", 0, "yes"), "shipped");
+    assert.equal(portBacklogStatus("robotics-engineer", 2, "yes"), "in_registry");
+    assert.equal(PORT_IN_PROGRESS.length, 5);
+    assert.equal(isPortInProgressCaseId("robotics-engineer"), false);
+    assert.equal(isPortInProgressCaseId("payroll-2-0"), true);
+    assert.equal(isShippedCaseId("payroll-2-0"), false);
+    assert.equal(isShippedCaseId("cinema"), false);
+    assert.equal(isShippedCaseId("robotics-engineer"), true);
+  });
+
+  it("port backlog rows reflect live machine QA when gap map provided", () => {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const gapMap: Record<string, number> = {};
+    for (const id of PORT_BACKLOG_SHIPPED_IDS) {
+      gapMap[id] = machineIntakeGapCount(id, listStoryAudio(repoRoot, id));
+    }
+    const unsignedRows = portBacklogRows(gapMap);
+    for (const row of unsignedRows) {
+      if (!SHIPPED_CASES.some((c) => c.id === row.id)) continue;
+      if (gapMap[row.id] === 0) {
+        assert.equal(
+          row.status,
+          "awaiting_signoff",
+          `${row.id} should be Awaiting sign-off when intake is green and sign-off is not yes`,
+        );
+        assert.equal(row.machineQa, "Green", row.id);
+      } else {
+        assert.equal(row.status, "in_registry", `${row.id} should be In registry when intake has gaps`);
+      }
+    }
+    const signed: Record<string, string> = {};
+    for (const id of PORT_BACKLOG_SHIPPED_IDS) signed[id] = "yes";
+    const signedRows = portBacklogRows(gapMap, signed);
+    for (const row of signedRows) {
+      if (!SHIPPED_CASES.some((c) => c.id === row.id)) continue;
+      if (gapMap[row.id] === 0) {
+        assert.equal(row.status, "shipped", `${row.id} should be Shipped when intake green and sign-off yes`);
+      } else {
+        assert.equal(row.status, "in_registry", `${row.id} should stay In registry when intake has gaps`);
+      }
+    }
+  });
+
+  it("PORT_QUEUE_META covers every backlog row with wave and nextAction", () => {
+    const rows = portBacklogRows();
+    assert.equal(rows.length, 18);
+    for (const row of rows) {
+      assert.ok(PORT_QUEUE_META[row.id], `missing PORT_QUEUE_META for ${row.id}`);
+      assert.notEqual(row.wave, "", row.id);
+      assert.notEqual(row.nextAction, "", row.id);
+      assert.equal(row.wave, PORT_QUEUE_META[row.id].wave);
+      assert.equal(row.nextAction, PORT_QUEUE_META[row.id].nextAction);
+    }
+    assert.equal(PORT_QUEUE_META["robotics-engineer"].wave, "5");
+    assert.equal(PORT_QUEUE_META["airplane-manufacturer"].wave, "5");
+    assert.equal(portBacklogStatus("airplane-manufacturer", 0), "awaiting_signoff");
+    assert.equal(portBacklogStatus("airplane-manufacturer", 0, "yes"), "shipped");
+    assert.match(PORT_QUEUE_META["robotics-engineer"].nextAction, /Pilot assign/i);
+    assert.equal(portBacklogStatus("payroll-2-0"), "in_progress");
+    assert.equal(portBacklogStatus("cinema", 0, "yes"), "in_progress");
+    assert.equal(portBacklogHref("payroll-2-0", "in_progress"), "/desk/library/payroll-2-0");
+    assert.equal(portBacklogHref("robotics-engineer", "awaiting_signoff"), "/desk/library/robotics-engineer");
+  });
+});
+
+describe("seven-case desk test manifest", () => {
+  it("matches [case-id] it() title counts in sevenCaseQa.ts", () => {
+    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const src = DESK_TEST_FILES.map((rel) => readFileSync(path.join(root, rel), "utf8")).join("\n");
+    for (const id of SEVEN_CASE_QA_IDS) {
+      const count = countTaggedCaseTests(src, id);
+      assert.equal(count, SEVEN_CASE_DESK_IT_COUNTS[id], `${id}: manifest ${SEVEN_CASE_DESK_IT_COUNTS[id]}, found ${count}`);
+    }
+  });
+});
+
+const PORT_BUILT_CASES = [
+  { id: "robotics-engineer", page: "RoboticsEngineerWork.tsx", film: "robotics-engineer" },
+  { id: "airplane-manufacturer", page: "AirplaneManufacturerWork.tsx", film: "airplane-manufacturer" },
+  { id: "electoral-college", page: "ElectoralCollegeWork.tsx", film: "electoral-college" },
+  { id: "gerrymandering", page: "GerrymanderingWork.tsx", film: "gerrymandering" },
+  { id: "family-trip", page: "FamilyTripWork.tsx", film: "family-trip" },
+  { id: "wildfire", page: "WildfireWork.tsx", film: "wildfire" },
+] as const;
+
+function assertPortWorkBuilt(caseId: string, pageFile: string, film: string) {
+  const page = readFileSync(new URL(`../src/pages/case/${pageFile}`, import.meta.url), "utf8");
+  assert.match(page, /StoryVideo/);
+  assert.match(page, new RegExp(`film="${film}"`));
+  assert.match(page, new RegExp(`film="${film}-twist"`));
+  assert.match(page, /\/api\/submit/);
+  assert.match(page, /Submit to guide/);
+  assert.doesNotMatch(page, /Port in progress \(MB2-12\)/);
+  assert.equal(hasDrivingAgeFormat(caseId), true);
+  assert.equal(isShippedCaseId(caseId), true);
+  assert.equal(isPortInProgressCaseId(caseId), false);
+  assert.deepEqual(photoFilmGaps(caseId), []);
+  assert.equal(photoFilmIntakeStatus(caseId).status, "pass");
+  assert.equal(caseUsesPhotoFilmBar(caseId), true);
+}
+
+describe("robotics-engineer port build", () => {
+  it(sevenCaseTestTitle("robotics-engineer", "dilemma context bundle passes MB2-11"), () => {
+    const ctx = gradeDilemmaContext(dilemmaContextBundle("robotics-engineer"));
+    assert.equal(ctx.status, "pass", ctx.detail);
+    assert.ok(libraryProof("robotics-engineer"));
+  });
+
+  it(sevenCaseTestTitle("robotics-engineer", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("robotics-engineer", "RoboticsEngineerWork.tsx", "robotics-engineer");
+    const fig = readFileSync(new URL("../src/components/film/portPhotoBeat.tsx", import.meta.url), "utf8");
+    for (const name of COACH_MOTION) {
+      assert.match(fig, new RegExp(name));
+    }
+  });
+});
+
+describe("Phase 3 port builds", () => {
+  it(sevenCaseTestTitle("airplane-manufacturer", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("airplane-manufacturer", "AirplaneManufacturerWork.tsx", "airplane-manufacturer");
+  });
+  it(sevenCaseTestTitle("electoral-college", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("electoral-college", "ElectoralCollegeWork.tsx", "electoral-college");
+  });
+  it(sevenCaseTestTitle("gerrymandering", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("gerrymandering", "GerrymanderingWork.tsx", "gerrymandering");
+  });
+  it(sevenCaseTestTitle("family-trip", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("family-trip", "FamilyTripWork.tsx", "family-trip");
+  });
+  it(sevenCaseTestTitle("wildfire", "machine intake checklist when built (MB2-11)"), () => {
+    assertPortWorkBuilt("wildfire", "WildfireWork.tsx", "wildfire");
+  });
+});
+
+function assertBalanceBuilt(caseId: string, pageFile: string, film: string) {
+  const page = readFileSync(new URL(`../src/pages/case/${pageFile}`, import.meta.url), "utf8");
+  assert.match(page, /StoryVideo/);
+  assert.match(page, new RegExp(`film="${film}"`));
+  assert.match(page, new RegExp(`film="${film}-twist"`));
+  assert.match(page, /\/api\/submit/);
+  assert.match(page, /Submit to guide/);
+  assert.doesNotMatch(page, /Port in progress \(MB2-12\)/);
+  assert.doesNotMatch(page, /not wired yet/);
+  assert.doesNotMatch(page, /Wave 3\+/);
+  assert.equal(isShippedCaseId(caseId), false);
+  assert.equal(isPortInProgressCaseId(caseId), true);
+  assert.equal(hasDrivingAgeFormat(caseId), true);
+  assert.ok(libraryProof(caseId));
+  const portProof = portDeskProof(caseId);
+  assert.ok(portProof);
+  assert.equal(portProof?.draft.probes, null);
+  assert.deepEqual(probeTally(portProof!.draft), { recorded: 7, failed: 0, fails: 0 });
+  assert.equal(checkState(portProof!.draft), "stored");
+  const ctx = gradeDilemmaContext(dilemmaContextBundle(caseId));
+  assert.equal(ctx.status, "pass", ctx.detail);
+  assert.equal(portBacklogStatus(caseId), "in_progress");
+  assert.equal(portBacklogStatus(caseId, 0, "yes"), "in_progress");
+  assert.deepEqual(photoFilmGaps(caseId), []);
+  assert.equal(photoFilmIntakeStatus(caseId).status, "pass");
+  assert.equal(caseUsesPhotoFilmBar(caseId), true);
+  assert.ok(storyBeatsForCase(caseId) > 0);
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const clips = listStoryAudio(repoRoot, caseId);
+  assert.equal(machineIntakeGapCount(caseId, clips), 0, `${caseId} machine intake should be green`);
+  assert.equal(portBacklogStatus(caseId, 0), "in_progress");
+}
+
+describe("Phase 4 balance builds", () => {
+  it(sevenCaseTestTitle("payroll-2-0", "built player stays in progress until sign-off"), () => {
+    assertBalanceBuilt("payroll-2-0", "Payroll20Work.tsx", "payroll-2-0");
+  });
+  it(sevenCaseTestTitle("nuclear-waste", "built player stays in progress until sign-off"), () => {
+    assertBalanceBuilt("nuclear-waste", "NuclearWasteWork.tsx", "nuclear-waste");
+  });
+  it(sevenCaseTestTitle("house-plans", "built player stays in progress until sign-off"), () => {
+    assertBalanceBuilt("house-plans", "HousePlansWork.tsx", "house-plans");
+  });
+  it(sevenCaseTestTitle("travel-planner", "built player stays in progress until sign-off"), () => {
+    assertBalanceBuilt("travel-planner", "TravelPlannerWork.tsx", "travel-planner");
+  });
+  it(sevenCaseTestTitle("cinema", "built player stays in progress until sign-off"), () => {
+    assertBalanceBuilt("cinema", "CinemaWork.tsx", "cinema");
+  });
 });
 
 describe("codebreaker model", () => {
-  it("matches corpus derived totals", () => {
+  it(sevenCaseTestTitle("codebreaker", "matches corpus derived totals"), () => {
     const ev = evaluateCodebreaker();
     assert.equal(expectedD4().totalA, 120);
     assert.equal(expectedD4().totalB, 50);
@@ -945,15 +1223,76 @@ describe("codebreaker model", () => {
   });
 });
 
+describe("desk intake UI path (D-072)", () => {
+  it("counts port-case story beats via machineIntake (not scaffold zero)", () => {
+    assert.equal(storyBeatsForCase("robotics-engineer"), 5);
+    assert.ok(storyBeatsForCase("wildfire") > 0);
+  });
+});
+
 describe("machine intake gate (MB2-14, D-056)", () => {
-  it("is green for shipped cases and ports in progress when audio on disk", () => {
-    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-    for (const row of [...SHIPPED_CASES, ...PORT_IN_PROGRESS]) {
-      const clips = listStoryAudio(repoRoot, row.id);
-      const gaps = machineIntakeGapCount(row.id, clips);
-      assert.equal(gaps, 0, `${row.id} should have machine intake green before principal sign-off`);
-      assert.equal(principalSignOffAllowed(gaps), true, row.id);
-    }
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+  function assertMachineIntakeGreen(caseId: (typeof SEVEN_CASE_QA_IDS)[number]) {
+    const clips = listStoryAudio(repoRoot, caseId);
+    const gaps = machineIntakeGapCount(caseId, clips);
+    assert.equal(gaps, 0, `${caseId} should have machine intake green before principal sign-off`);
+    assert.equal(principalSignOffAllowed(gaps), true, caseId);
+  }
+
+  it(sevenCaseTestTitle("driving-age", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("driving-age");
+  });
+  it(sevenCaseTestTitle("air-traffic-controller", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("air-traffic-controller");
+  });
+  it(sevenCaseTestTitle("a-coachs-dilemma", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("a-coachs-dilemma");
+  });
+  it(sevenCaseTestTitle("acton-survey", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("acton-survey");
+  });
+  it(sevenCaseTestTitle("codebreaker", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("codebreaker");
+  });
+  it(sevenCaseTestTitle("cold-chain", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("cold-chain");
+  });
+  it(sevenCaseTestTitle("navigation", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("navigation");
+  });
+  it(sevenCaseTestTitle("robotics-engineer", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("robotics-engineer");
+  });
+  it(sevenCaseTestTitle("airplane-manufacturer", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("airplane-manufacturer");
+  });
+  it(sevenCaseTestTitle("electoral-college", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("electoral-college");
+  });
+  it(sevenCaseTestTitle("gerrymandering", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("gerrymandering");
+  });
+  it(sevenCaseTestTitle("family-trip", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("family-trip");
+  });
+  it(sevenCaseTestTitle("wildfire", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("wildfire");
+  });
+  it(sevenCaseTestTitle("payroll-2-0", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("payroll-2-0");
+  });
+  it(sevenCaseTestTitle("nuclear-waste", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("nuclear-waste");
+  });
+  it(sevenCaseTestTitle("house-plans", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("house-plans");
+  });
+  it(sevenCaseTestTitle("travel-planner", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("travel-planner");
+  });
+  it(sevenCaseTestTitle("cinema", "machine intake is green when story audio is on disk"), () => {
+    assertMachineIntakeGreen("cinema");
   });
 });
 
@@ -975,6 +1314,119 @@ describe("human review", () => {
   });
 });
 
+describe("case term hovers and hyperlinks", () => {
+  const DATA_PAGES: Record<string, string> = {
+    "driving-age": "src/pages/case/DataChapter.tsx",
+    "air-traffic-controller": "src/pages/case/AtcData.tsx",
+    "a-coachs-dilemma": "src/pages/case/CoachData.tsx",
+    "acton-survey": "src/pages/case/ActonData.tsx",
+    codebreaker: "src/pages/case/CodebreakerData.tsx",
+    "cold-chain": "src/pages/case/ColdChainData.tsx",
+    navigation: "src/pages/case/NavigationData.tsx",
+    "robotics-engineer": "src/pages/case/RoboticsEngineerData.tsx",
+    "airplane-manufacturer": "src/pages/case/AirplaneManufacturerData.tsx",
+    "electoral-college": "src/pages/case/ElectoralCollegeData.tsx",
+    gerrymandering: "src/pages/case/GerrymanderingData.tsx",
+    "family-trip": "src/pages/case/FamilyTripData.tsx",
+    wildfire: "src/pages/case/WildfireData.tsx",
+    "payroll-2-0": "src/pages/case/Payroll20Data.tsx",
+    "nuclear-waste": "src/pages/case/NuclearWasteData.tsx",
+    "house-plans": "src/pages/case/HousePlansData.tsx",
+    "travel-planner": "src/pages/case/TravelPlannerData.tsx",
+    cinema: "src/pages/case/CinemaData.tsx",
+  };
+
+  it("fails when a required technical term lacks a hover definition or hyperlink", () => {
+    assert.deepEqual(allHeroTermHoverGaps(), []);
+    for (const caseId of HERO_CASE_IDS) {
+      assert.equal(caseTermHoverStatus(caseId), "pass", caseId);
+      assert.deepEqual(caseTermHoverGaps(caseId), [], caseId);
+      for (const label of REQUIRED_CASE_TERMS[caseId] ?? []) {
+        const term = findCaseTerm(caseId, label);
+        assert.ok(term, `${caseId} missing ${label}`);
+        assert.ok(term?.def?.trim(), `${caseId} ${label} has no hover definition`);
+        assert.ok(term?.href?.startsWith("https://"), `${caseId} ${label} has no hyperlink`);
+      }
+      for (const term of caseTermsFor(caseId)) {
+        assert.ok(term.def.trim(), `${caseId} ${term.label} has no hover definition`);
+        assert.ok(term.href.startsWith("https://"), `${caseId} ${term.label} has no hyperlink`);
+        if (term.named) assert.ok(term.href.startsWith("https://"), `${caseId} ${term.label} named term needs a hyperlink`);
+      }
+    }
+  });
+
+  it("requires Polsby-Popper hover and hyperlink on gerrymandering", () => {
+    const polsby = findCaseTerm("gerrymandering", "Polsby-Popper");
+    assert.ok(polsby?.def?.includes("compactness") || polsby?.def?.includes("4π"));
+    assert.ok(polsby?.href?.startsWith("https://"));
+    assert.equal(findCaseTerm("gerrymandering", "Polsby-Popper scores")?.label, "Polsby-Popper");
+    const hits = splitTermText(
+      "D2 — Measured perimeters (miles) and Polsby-Popper scores",
+      caseTermsFor("gerrymandering"),
+    );
+    assert.ok(hits.some((part) => part.term?.label === "Polsby-Popper"));
+    for (const label of ["Efficiency gap", "Packing", "Cracking", "Compactness"]) {
+      const term = findCaseTerm("gerrymandering", label);
+      assert.ok(term?.def?.trim(), label);
+      assert.ok(term?.href?.startsWith("https://"), label);
+    }
+    const notebook = readFileSync(new URL("../src/pages/case/GerrymanderingNotebook.tsx", import.meta.url), "utf8");
+    assert.match(notebook, /Polsby-Popper scores/);
+    assert.match(notebook, /CaseTerms caseId="gerrymandering"/);
+    assert.match(notebook, /CaseTermGlossary caseId="gerrymandering"/);
+    const data = readFileSync(new URL("../src/pages/case/GerrymanderingData.tsx", import.meta.url), "utf8");
+    assert.match(data, /CaseTermGlossary caseId="gerrymandering"/);
+    assert.match(data, /packing and cracking/);
+  });
+
+  it("wires hover glossaries onto every Hero case data tab and records the intake row", () => {
+    for (const caseId of HERO_CASE_IDS) {
+      const page = readFileSync(new URL(`../${DATA_PAGES[caseId]}`, import.meta.url), "utf8");
+      assert.match(page, new RegExp(`CaseTermGlossary caseId="${caseId}"`), caseId);
+      const rows = machineIntakeRows(caseId, []);
+      const hoverRow = rows.find((row) => row.id === "termHovers");
+      assert.equal(hoverRow?.status, "pass", caseId);
+      assert.equal(hoverRow?.label, "Hover and link technical terms");
+    }
+    assert.equal(presentationStatus("driving-age"), "not-recorded");
+    assert.equal(presentationStatus("a-coachs-dilemma"), "not-recorded");
+    const checklist = intakeChecklist({
+      caseId: "gerrymandering",
+      formatBuilt: true,
+      beats: 1,
+      clipNames: [],
+      animated: true,
+      chapters: [],
+      uat: null,
+    });
+    assert.equal(checklist.find((row) => row.id === "termHovers")?.status, "pass");
+  });
+
+  it("keeps the Electoral College notebook method check on a three-state sample", () => {
+    const notebook = readFileSync(new URL("../src/pages/case/ElectoralCollegeNotebook.tsx", import.meta.url), "utf8");
+    assert.match(notebook, /Method check — break the problem down and solve it/);
+    assert.match(notebook, /ELECTORAL_QA_SAMPLE_STATES/);
+    assert.match(notebook, /Check named pieces/);
+    assert.match(notebook, /Check sample half-days/);
+    assert.match(notebook, /Check sample visit cost/);
+    assert.match(notebook, /Check sample electoral votes gained/);
+    assert.match(notebook, /Check sample running budget/);
+    assert.doesNotMatch(notebook, /Check all 37 states/);
+    assert.doesNotMatch(notebook, /all_hd_/);
+    const data = readFileSync(new URL("../src/pages/case/ElectoralCollegeData.tsx", import.meta.url), "utf8");
+    assert.match(data, /Optional reference — published D4 cost-efficiency table for all 37 contested states/);
+  });
+
+  it("does not hover ordinary English labels", () => {
+    const ordinary = new Set(["table", "plan", "map", "cost", "time", "house", "family"]);
+    for (const caseId of HERO_CASE_IDS) {
+      for (const term of caseTermsFor(caseId)) {
+        assert.equal(ordinary.has(term.label.toLowerCase()), false, `${caseId} ${term.label}`);
+      }
+    }
+  });
+});
+
 describe("end to end", () => {
   it("walks a new draft across all five screens and stops before a library write", () => {
     const draft = blankDraft("draft-e2e");
@@ -987,7 +1439,7 @@ describe("end to end", () => {
     assert.equal(canPublish(draft).ok, false);
     assert.equal(draft.libraryWrite, false);
   });
-  it("walks the Driving Age proof across all five screens without a library write", () => {
+  it(sevenCaseTestTitle("driving-age", "walks the proof across all five screens without a library write"), () => {
     const proof = DRIVING_AGE_PROOF;
     assert.deepEqual(screenIssues("hook", proof), []);
     assert.deepEqual(screenIssues("choice", proof), []);

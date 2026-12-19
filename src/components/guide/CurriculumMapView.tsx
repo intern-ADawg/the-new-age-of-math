@@ -130,6 +130,13 @@ function CaseChip({ c }: { c: CaseRef }) {
       </Link>
     );
   }
+  if (c.case_id) {
+    return (
+      <Link className={styles.caseChip} to={`/guide/library/${c.case_id}`}>
+        {inner}
+      </Link>
+    );
+  }
   return (
     <span className={`${styles.caseChip} ${c.shipped_in_hero_app ? styles.caseChipHero : ""}`}>{inner}</span>
   );

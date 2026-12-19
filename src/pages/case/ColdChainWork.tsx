@@ -23,6 +23,7 @@ import { COLD_CHAIN_STORY, COLD_CHAIN_TWIST } from "../../data/coldChainStory";
 import { ColdChainData } from "./ColdChainData";
 import { ColdChainNotebook } from "./ColdChainNotebook";
 import styles from "./CaseWork.module.css";
+import { CaseTerms } from "../../components/TermText";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -36,7 +37,6 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-/** Phase 2 port. Not assignable until Wave 5 desk intake + ops gate pass. */
 export function ColdChainWork({ review = false }: { review?: boolean }) {
   const { user, isLoaded } = useUser();
   const learnerName =
@@ -128,26 +128,14 @@ export function ColdChainWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to={review ? "/desk" : "/home"}>
             ← {review ? "Case desk" : "Home"}
           </Link>
-          <p className={styles.meta}>HS · Calculus branch · Tier T3 · Port in progress</p>
-          <h1>Case Study: Cold Chain</h1>
+          <p className={styles.meta}>HS · Calculus branch · Tier T3</p>
+          <h1><CaseTerms caseId="cold-chain" text="Case Study: Cold Chain" /></h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>Adaeze Okonkwo · Gomba District</span>
             <span className={styles.pill}>{pick ? `Studio lean: ${pick}` : "No lean yet"}</span>
           </div>
         </div>
       </header>
-      {!review && (
-        <div className={styles.portBanner} role="status">
-          <div className={styles.portBannerInner}>
-            <strong>Not assignable — Wave 5 ops gate not cleared.</strong>
-            <span>
-              {" "}
-              Story film, warm-up, twist narration, data, notebook, and Submit (Neon in dev) are on this rebuild.
-              Verified classroom run and shippedCases wait on principal sign-off — not faked here.
-            </span>
-          </div>
-        </div>
-      )}
       <nav className={styles.tabs} aria-label="Case chapters">
         <div className={styles.tabsInner}>
           {TABS.map((item) => (
@@ -194,12 +182,12 @@ export function ColdChainWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>The dilemma</h2>
           <div className={styles.card}>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COLD_CHAIN_ADAEZE_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COLD_CHAIN_PHYSICS_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{COLD_CHAIN_NOT_DECIDING}</p>
-            <p className={styles.lede}>{COLD_CHAIN_DECISION_QUESTION}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{COLD_CHAIN_DESIGN_QUESTION}</p>
-            <p style={{ margin: 0, fontSize: "0.88rem" }}>{COLD_CHAIN_STAKES_MATH}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_ADAEZE_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_PHYSICS_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_NOT_DECIDING} /></p>
+            <p className={styles.lede}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_DECISION_QUESTION} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_DESIGN_QUESTION} /></p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}><CaseTerms caseId="cold-chain" text={COLD_CHAIN_STAKES_MATH} /></p>
           </div>
           <div className={styles.grid2}>
             <article className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}>

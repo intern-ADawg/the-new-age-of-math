@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { CASES } from "../data/cases";
+import { getCase } from "../data/cases";
 import { flagsFromProgress } from "../components/JourneyStrip";
 import { useStudent } from "../lib/StudentContext";
 import styles from "./Catalog.module.css";
@@ -12,9 +12,7 @@ export function Catalog() {
     return <p className={styles.sub}>Loading cases…</p>;
   }
 
-  const assigned = new Map(
-    (state?.assignments || []).map((a) => [a.case_id, a] as const),
-  );
+  const assigned = state?.assignments || [];
 
   return (
     <div>
@@ -28,34 +26,35 @@ export function Catalog() {
       </header>
       <h2 className={styles.week}>Assigned</h2>
       <div className={styles.grid}>
-        {CASES.filter((c) => assigned.has(c.id)).map((c, i) => {
-          const a = assigned.get(c.id)!;
+        {assigned.map((a, i) => {
+          const meta = getCase(a.case_id);
           const flags = flagsFromProgress(a.progress);
           const label = a.progress.submitted
             ? "Submitted"
             : flags.count
               ? "In progress"
               : "Not started";
+          const href = a.interactiveHref || meta?.interactiveHref || `/case/${a.case_id}`;
           return (
             <motion.div
-              key={c.id}
+              key={a.case_id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.06 * i }}
             >
-              <Link className={styles.card} to={`/case/${c.id}`}>
-                <span className={styles.tag}>{c.tag}</span>
-                <h3>{c.title}</h3>
-                <p className={styles.ask}>{c.ask}</p>
+              <Link className={styles.card} to={href}>
+                <span className={styles.tag}>{meta?.tag || "Case"}</span>
+                <h3>{a.case_title}</h3>
+                <p className={styles.ask}>{meta?.ask || "Open this case in the Hero player."}</p>
                 <div className={styles.foot}>
                   <span>{label}</span>
-                  <span className={styles.go}>Open →</span>
+                  <span className={styles.go}>{a.interactiveHref ? "Open →" : "Materials pending"}</span>
                 </div>
               </Link>
             </motion.div>
           );
         })}
-        {!CASES.some((c) => assigned.has(c.id)) && (
+        {assigned.length === 0 && (
           <p className={styles.sub}>No cases assigned yet. Check back with your guide.</p>
         )}
       </div>

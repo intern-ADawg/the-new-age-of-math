@@ -11,7 +11,7 @@
     "lint": "oxlint",
     "sync:readmodel": "node scripts/sync-readmodel.mjs",
     "verify:deploy": "node scripts/verify-deploy-env.mjs",
-    "test:desk": "tsx --test tests/desk.test.ts && node --test tests/desk-store.test.js tests/review-store.test.js tests/case-page.test.js tests/corpus-root.test.js tests/shipped-cases.test.js tests/suggest-cases.test.js tests/exceptions.test.js tests/guide-exceptions.test.js tests/curriculum-map.test.js tests/data-stores.test.js tests/grader.test.js",
+    "test:desk": "tsx --test tests/desk.test.ts && node --test tests/desk-store.test.js tests/review-store.test.js tests/case-page.test.js tests/corpus-root.test.js tests/shipped-cases.test.js tests/suggest-cases.test.js tests/exceptions.test.js tests/guide-exceptions.test.js tests/curriculum-map.test.js tests/approved-case-library.test.js tests/data-stores.test.js tests/grader.test.js tests/learner-pathway.test.js",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "preview": "vite preview",
@@ -33,7 +33,8 @@
     "multer": "^2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.5"
+    "react-router-dom": "^7.18.5",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
@@ -46,7 +47,6 @@
     "concurrently": "^10.0.6",
     "@playwright/test": "^1.58.2",
     "oxlint": "^1.90.0",
-    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   }

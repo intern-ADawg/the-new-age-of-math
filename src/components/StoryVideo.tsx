@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CaseTerms } from "./TermText";
 import { SceneArt } from "./film/scenes";
 import styles from "./StoryFilm.module.css";
 
@@ -21,7 +22,29 @@ type Props = {
     | "cold-chain"
     | "cold-chain-twist"
     | "navigation"
-    | "navigation-twist";
+    | "navigation-twist"
+    | "robotics-engineer"
+    | "robotics-engineer-twist"
+    | "airplane-manufacturer"
+    | "airplane-manufacturer-twist"
+    | "electoral-college"
+    | "electoral-college-twist"
+    | "gerrymandering"
+    | "gerrymandering-twist"
+    | "family-trip"
+    | "family-trip-twist"
+    | "wildfire"
+    | "wildfire-twist"
+    | "payroll-2-0"
+    | "payroll-2-0-twist"
+    | "nuclear-waste"
+    | "nuclear-waste-twist"
+    | "house-plans"
+    | "house-plans-twist"
+    | "travel-planner"
+    | "travel-planner-twist"
+    | "cinema"
+    | "cinema-twist";
   /** File prefix inside audioBase. Defaults to the film name. */
   clip?: string;
   /** Null plays the illustrated scenes with no audio track. */
@@ -30,6 +53,10 @@ type Props = {
 };
 
 /** Photo-film cases use a case slug as `film` but mp3s are named overview-0 / twist-0. */
+function caseIdFromSeed(seed: string): string {
+  return seed.replace(/-twist$/, "");
+}
+
 function narrationClipName(film: string, seed: string, clip?: string): string {
   if (clip) return clip;
   if (film === "overview" || film === "twist") return film;
@@ -198,8 +225,10 @@ export function StoryVideo({
         />
       </div>
       <div className={styles.caption}>
-        <span className={styles.kicker}>{label}</span>
-        {caption}
+        <span className={styles.kicker}>
+          <CaseTerms caseId={caseIdFromSeed(seed)} text={label} />
+        </span>
+        <CaseTerms caseId={caseIdFromSeed(seed)} text={caption} />
       </div>
       <div className={styles.controls}>
         <button type="button" className={styles.ctl} onClick={() => (playing ? setPlaying(false) : play())}>
@@ -243,7 +272,9 @@ export function StoryVideo({
       {(showText || reduced) && (
         <div className={styles.transcript} style={{ padding: "4px 20px 12px" }}>
           {paragraphs.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
+            <p key={p.slice(0, 40)}>
+              <CaseTerms caseId={caseIdFromSeed(seed)} text={p} />
+            </p>
           ))}
         </div>
       )}

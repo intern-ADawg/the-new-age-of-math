@@ -9,6 +9,8 @@ import { evaluateCoach, nearCoach } from "../../cases/a-coachs-dilemma/model";
 import { BarChart } from "../../components/Charts";
 import { CaseWarmup } from "../../components/CaseWarmup";
 import { CoachDrawer } from "../../components/CoachDrawer";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 import { StoryVideo } from "../../components/StoryVideo";
 import { Term } from "../../components/Term";
 import termStyles from "../../components/Term.module.css";
@@ -231,7 +233,9 @@ export function CoachWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to={review ? "/desk" : "/home"}>
             ← {review ? "Case desk" : "Home"}
           </Link>
-          <p className={styles.meta}>MS · Math · Case Study · Percent · Probability · Expected value</p>
+          <p className={styles.meta}>
+            <CaseTerms caseId="a-coachs-dilemma" text="MS · Math · Case Study · Percent · Probability · Expected value" />
+          </p>
           <h1>Case Study: A Coach's Dilemma</h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>Analytics coordinator</span>
@@ -289,25 +293,27 @@ export function CoachWork({ review = false }: { review?: boolean }) {
           <h2>The dilemma</h2>
           <div className={styles.card}>
             <h3 style={{ margin: "0 0 10px", fontSize: "1.05rem" }}>Locker-room context</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COACH_ROLE_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{COACH_TIMELINE_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{COACH_APPENDIX_BOUNDARY}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{COACH_NOT_DECIDING}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_ROLE_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_TIMELINE_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_APPENDIX_BOUNDARY} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_NOT_DECIDING} /></p>
             <h3 style={{ margin: "16px 0 8px", fontSize: "1.05rem" }}>McHale&apos;s decision</h3>
             <p className={styles.lede} style={{ marginBottom: 10 }}>
-              {COACH_DECISION_QUESTION}
+              <CaseTerms caseId="a-coachs-dilemma" text={COACH_DECISION_QUESTION} />
             </p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{COACH_DESIGN_QUESTION}</p>
-            <p style={{ margin: 0, fontSize: "0.88rem" }}>{COACH_STAKES_MATH}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_DESIGN_QUESTION} /></p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}><CaseTerms caseId="a-coachs-dilemma" text={COACH_STAKES_MATH} /></p>
           </div>
           <h3>Why the notebook depends on the insight you need</h3>
           <ul className={styles.implications}>
             {COACH_WHY_MATH_MATTERS.map((line) => (
-              <li key={line.slice(0, 40)}>{line}</li>
+              <li key={line.slice(0, 40)}>
+                <CaseTerms caseId="a-coachs-dilemma" text={line} />
+              </li>
             ))}
           </ul>
           <p className={styles.lede}>
-            Pick hack-a-Jordan or play it straight for your submit record. Neither card says which memo is the better one.
+            <CaseTerms caseId="a-coachs-dilemma" text="Pick hack-a-Jordan or play it straight for your submit record. Neither card says which memo is the better one." />
           </p>
           <div className={styles.grid2}>
             <article className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}>
@@ -324,7 +330,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
                   <EvidenceLink anchor="appendix-b" onOpen={openEvidence}>
                     Appendix B
                   </EvidenceLink>
-                  . The two-shot rule is in{" "}
+                  . The <CaseTerms caseId="a-coachs-dilemma" text="two-shot" /> rule is in{" "}
                   <EvidenceLink anchor="appendix-c" onOpen={openEvidence}>
                     Appendix C
                   </EvidenceLink>
@@ -338,7 +344,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
                   .
                 </li>
                 <li>
-                  The rebound and <Term entry={TRANSITION}>transition</Term> costs are stated in{" "}
+                  The <CaseTerms caseId="a-coachs-dilemma" text="rebound" /> and <Term entry={TRANSITION}>transition</Term> costs are stated in{" "}
                   <EvidenceLink anchor="appendix-d" onOpen={openEvidence}>
                     Appendix D
                   </EvidenceLink>
@@ -363,8 +369,12 @@ export function CoachWork({ review = false }: { review?: boolean }) {
                   </EvidenceLink>
                   .
                 </li>
-                <li>Pace is context. It is not one of the notebook calculations.</li>
-                <li>This card does not say the possession is worth more or less than two free throws.</li>
+                <li>
+                  <CaseTerms caseId="a-coachs-dilemma" text="Pace is context. It is not one of the notebook calculations." />
+                </li>
+                <li>
+                  <CaseTerms caseId="a-coachs-dilemma" text="This card does not say the possession is worth more or less than two free throws." />
+                </li>
               </ul>
             </article>
           </div>
@@ -376,27 +386,33 @@ export function CoachWork({ review = false }: { review?: boolean }) {
       {tab === "notebook" && (
         <section className={styles.section}>
           <h2>Notebook</h2>
+          <CaseTermGlossary caseId="a-coachs-dilemma" />
           <p className={styles.lede}>
             Type your own numbers, then check. A mark does not show the answer, and it does not pick the memo.
           </p>
           <div className={styles.stepbox}>
-            <h4>Step 1 — Real splits and points per possession</h4>
+            <h4>
+              <CaseTerms caseId="a-coachs-dilemma" text="Step 1 — Real splits and points per possession" />
+            </h4>
             <p className={styles.goal}>
-              From Appendix B, Jordan’s season free-throw percent is 187 divided by 471, as a percent to one decimal. The playoff free-throw percent is 28 divided by 73, the same way. The Clippers’ points per possession are 112.4 divided by 100.
+              <CaseTerms
+                caseId="a-coachs-dilemma"
+                text="From Appendix B, Jordan’s season free-throw percent is 187 divided by 471, as a percent to one decimal. The playoff free-throw percent is 28 divided by 73, the same way. The Clippers’ points per possession are 112.4 divided by 100."
+              />
             </p>
             <div className={styles.fields}>
               <label>
-                Jordan season free-throw percent, one decimal
+                <CaseTerms caseId="a-coachs-dilemma" text="Jordan season free-throw percent, one decimal" />
                 <input value={fields.d1ft ?? ""} onChange={(event) => setField("d1ft", event.target.value)} />
                 <span>{marks.d1ft ?? ""}</span>
               </label>
               <label>
-                Jordan playoff free-throw percent, one decimal
+                <CaseTerms caseId="a-coachs-dilemma" text="Jordan playoff free-throw percent, one decimal" />
                 <input value={fields.d1playoff ?? ""} onChange={(event) => setField("d1playoff", event.target.value)} />
                 <span>{marks.d1playoff ?? ""}</span>
               </label>
               <label>
-                Clippers points per possession
+                <CaseTerms caseId="a-coachs-dilemma" text="Clippers points per possession" />
                 <input value={fields.d1ppp ?? ""} onChange={(event) => setField("d1ppp", event.target.value)} />
                 <span>{marks.d1ppp ?? ""}</span>
               </label>
@@ -406,18 +422,23 @@ export function CoachWork({ review = false }: { review?: boolean }) {
             </div>
           </div>
           <div className={styles.stepbox}>
-            <h4>Step 2 — Gut check</h4>
+            <h4>
+              <CaseTerms caseId="a-coachs-dilemma" text="Step 2 — Gut check" />
+            </h4>
             <p className={styles.goal}>
-              Expected points from two free throws at the season rate you found, set next to points per possession if Houston plays it straight. No adjustments yet. This step does not print either figure.
+              <CaseTerms
+                caseId="a-coachs-dilemma"
+                text="Expected points from two free throws at the season rate you found, set next to points per possession if Houston plays it straight. No adjustments yet. This step does not print either figure."
+              />
             </p>
             <div className={styles.fields}>
               <label>
-                Expected points, two free throws
+                <CaseTerms caseId="a-coachs-dilemma" text="Expected points, two free throws" />
                 <input value={fields.d2a ?? ""} onChange={(event) => setField("d2a", event.target.value)} />
                 <span>{marks.d2a ?? ""}</span>
               </label>
               <label>
-                Points per possession, play it straight
+                <CaseTerms caseId="a-coachs-dilemma" text="Points per possession, play it straight" />
                 <input value={fields.d2b ?? ""} onChange={(event) => setField("d2b", event.target.value)} />
                 <span>{marks.d2b ?? ""}</span>
               </label>
@@ -427,18 +448,23 @@ export function CoachWork({ review = false }: { review?: boolean }) {
             </div>
           </div>
           <div className={styles.stepbox}>
-            <h4>Step 3 — Corrected comparison</h4>
+            <h4>
+              <CaseTerms caseId="a-coachs-dilemma" text="Step 3 — Corrected comparison" />
+            </h4>
             <p className={styles.goal}>
-              Start from the two-shot figure. Add the rebound risk and the transition cost stated in Appendix D. The rebound risk uses the chance of a miss, the stated rebound rate, and the points per possession. This step does not print the sum.
+              <CaseTerms
+                caseId="a-coachs-dilemma"
+                text="Start from the two-shot figure. Add the rebound risk and the transition cost stated in Appendix D. The rebound risk uses the chance of a miss, the stated rebound rate, and the points per possession. This step does not print the sum."
+              />
             </p>
             <div className={styles.fields}>
               <label>
-                Rebound-risk extra points
+                <CaseTerms caseId="a-coachs-dilemma" text="Rebound-risk extra points" />
                 <input value={fields.d3ma2 ?? ""} onChange={(event) => setField("d3ma2", event.target.value)} />
                 <span>{marks.d3ma2 ?? ""}</span>
               </label>
               <label>
-                Transition points given up
+                <CaseTerms caseId="a-coachs-dilemma" text="Transition points given up" />
                 <input value={fields.d3ma3 ?? ""} onChange={(event) => setField("d3ma3", event.target.value)} />
                 <span>{marks.d3ma3 ?? ""}</span>
               </label>
@@ -453,9 +479,11 @@ export function CoachWork({ review = false }: { review?: boolean }) {
             </div>
           </div>
           <div className={styles.stepbox}>
-            <h4>Step 4 — Foul budget</h4>
+            <h4>
+              <CaseTerms caseId="a-coachs-dilemma" text="Step 4 — Foul budget" />
+            </h4>
             <p className={styles.goal}>
-              Appendix C starts the fourth quarter with 4 personal fouls, and a player fouls out on the 6th. Fouls remaining is the difference. The backup rating adds Appendix D’s stated points-per-100 adjustment to the points per possession, after the unit change. This step does not print either result.
+              <CaseTerms caseId="a-coachs-dilemma" text="Appendix C starts the fourth quarter with 4 personal fouls, and a player fouls out on the 6th. Fouls remaining is the difference. The backup rating adds Appendix D’s stated points-per-100 adjustment to the points per possession, after the unit change. This step does not print either result." />
             </p>
             <div className={styles.fields}>
               <label>
@@ -464,7 +492,7 @@ export function CoachWork({ review = false }: { review?: boolean }) {
                 <span>{marks.d4room ?? ""}</span>
               </label>
               <label>
-                Points per possession with the backup center
+                <CaseTerms caseId="a-coachs-dilemma" text="Points per possession with the backup center" />
                 <input value={fields.d4backup ?? ""} onChange={(event) => setField("d4backup", event.target.value)} />
                 <span>{marks.d4backup ?? ""}</span>
               </label>
@@ -476,11 +504,11 @@ export function CoachWork({ review = false }: { review?: boolean }) {
           <div className={styles.stepbox}>
             <h4>Step 5 — Your visual</h4>
             <p className={styles.goal}>
-              The bars use the numbers you typed for the two-shot gut check, play-it-straight, the corrected total, and the backup rating. Empty fields stay at zero. This is not an answer key.
+              <CaseTerms caseId="a-coachs-dilemma" text="The bars use the numbers you typed for the two-shot gut check, play-it-straight, the corrected total, and the backup rating. Empty fields stay at zero. This is not an answer key." />
             </p>
             <BarChart
               yLabel="Your entries"
-              note="Your notebook entries. The case does not draw the official answer."
+              note={<CaseTerms caseId="a-coachs-dilemma" text="Your notebook entries. The case does not draw the official answer." />}
               items={[
                 { label: "Two shots", value: Number(fields.d2a) || 0 },
                 { label: "Straight", value: Number(fields.d2b) || 0 },

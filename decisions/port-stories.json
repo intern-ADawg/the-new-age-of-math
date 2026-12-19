@@ -1,0 +1,84 @@
+{
+  "robotics-engineer": {
+    "overview": [
+      "Buzz, buzz, buzz. Spencer Tollson's phone vibrates across his bedside table. He wakes to red alarm-clock digits piercing the dark of the bedroom. Picking up the phone, he hears an urgent but familiar voice. \"Spencer, it's Harriet \u2014 there's been a train crash and we need your team on site.\" Harriet Griggs is a FEMA agent Spencer's team has worked with before.",
+      "\"There's an SUV outside your home. Your team's already begun loading Ultron.\" Spencer rubs his eyes. \"What's the situation on the ground?\"",
+      "\"DOD has classified cargo they need recovered fast. No one's being allowed near the crash site until it's clear. We'll brief you on the plane \u2014 hurry.\"",
+      "By the time Spencer lands, his team has already reached the staging area. Ultron \u2014 seven feet of hazard-rated recovery robot \u2014 is powered up and waiting. Spencer pulls up the drone survey of the wreckage on his tablet: three sealed containers, scattered debris, and a decision he has to make before Ultron takes its first step.",
+      "He has already sent Ultron to the nearest container. Now, with two more still out there, he has to choose which one to reach first."
+    ],
+    "twist": [
+      "Ultron has just started moving. A secondary explosion sends debris flying across the site \u2014 the direct path between Site C and Site B is now blocked. A drone resurvey finds a real detour route around the debris field: 15 extra meters, whenever that leg is used."
+    ]
+  },
+  "airplane-manufacturer": {
+    "overview": [
+      "The laser cutter isn't even bolted to the floor yet, and Drew Larson is already staring at two spec sheets. Sparks from the neighboring bay throw orange light across the shop as a tech runs cable to the new machine \u2014 eight thousand watts of fiber laser, sitting in its packaging like a racehorse still in the trailer. Drew's phone buzzes on the workbench, face down, for the third time in ten minutes. Boeing again, probably. Or the CFO, who has asked twice this week when the new line starts paying for itself.",
+      "Drew turns back to the two folders spread across a steel table still tacky with cutting oil. One holds a spec sheet for a turbine disk \u2014 flat, toothed, unglamorous. The other holds a spec sheet for an inlet O-ring \u2014 the polished band that caps a jet engine's nacelle, the part passengers actually see through the window. Both folders end in the same number Drew keeps circling: how many of these, cut from the same sheets of aircraft aluminum, on the same machine, can this company actually produce.",
+      "The tech gives a thumbs up \u2014 the machine is live. Drew picks up both folders, walks toward the office where the pitch has to be written by Friday, and doesn't put the phone away."
+    ],
+    "twist": [
+      "A parts-manufacturing facility in China has just burned to the ground. A Boeing representative calls: can Stout Aviation start production immediately on the component Boeing was sourcing from the destroyed facility? Boeing will pay $114.00 per part, plus a $200,000 bonus if Stout Aviation delivers more than 5,000 units within 10 days, running the machine up to 20 hours a day for the whole sprint.",
+      "Boeing needs whichever component your pitch chose. Does Drew take the deal?"
+    ]
+  },
+  "electoral-college": {
+    "overview": [
+      "The conference room smells like burnt coffee and dry-erase marker. Six screens glow along the back wall, each one locked on a different cable-news poll tracker, and none of them agree with each other. A map of the United States takes up the whole far wall, half of it already shaded in \u2014 the easy half.",
+      "\"Alright, folks, listen up.\" Jane Earl doesn't raise her voice. She doesn't have to. \"Let's focus on the battleground states. Mark, give us the breakdown.\"",
+      "Mark Onerog clicks to the next slide without looking away from it. Sarah Theopolis is already talking over him about the ads running in Florida. James Beeson cuts back in about the Rust Belt. Oscar Newsom's phone buzzes twice on the table and he ignores it both times, still describing what the volunteers are hearing at the doors.",
+      "Jane lets it run for a few seconds \u2014 the noise is useful, it's how she finds out what she doesn't know yet \u2014 and then holds up one hand. The room quiets.",
+      "She looks at the map. Then at the spreadsheet open in front of her, the one with a single cell highlighted in yellow: a dollar figure, and next to it, a countdown that reads in days, not weeks.",
+      "Someone has to tell Paul Peaken where to fly first.",
+      "Jane pulls the spreadsheet closer and reaches for her laptop."
+    ],
+    "twist": [
+      "\"Indiana just released a corrected poll.\" A follow-up verification round found that 4 points of Indiana's previously counted \"undecided\" voters had already committed to Farnsworth before November 1 \u2014 undecided isn't 23%, it's 19%, and Farnsworth's share rises from 48% to 52%. (Peaken's 29% is unchanged \u2014 Indiana's row still sums to 100%.)",
+      "Does this change your plan? You have 60 seconds \u2014 are you changing your states, or not?"
+    ]
+  },
+  "gerrymandering": {
+    "overview": [
+      "The Boise conference room smells like burnt coffee and dry-erase marker. Commissioner Dana Whitfield spreads two printouts across the table, smoothing each one flat with the side of her hand \u2014 two Idahos, drawn in three colors instead of two.",
+      "It's 11:40 p.m. The filing deadline for the Commission for Reapportionment's public draft is midnight tomorrow. Her phone, face-down by her elbow, has buzzed four times in the last twenty minutes \u2014 a reporter, twice, and two of the five other commissioners, wanting to know which map she's bringing to the 9:00 a.m. vote.",
+      "On the left printout, the Treasure Valley sits nearly whole \u2014 one district anchored on Boise, with only a trimmed edge of Canyon County peeled away. On the right, that same valley is cut clean through, its population divided between two of the state's three new districts, the line running wherever the population numbers said it should.",
+      "Both maps clear the commission's own tolerance, or so the commission's own lawyers keep telling her \u2014 though they are careful never to say which one a court would like better. Both maps, her gut tells her, will get accused of gerrymandering the moment either one becomes public \u2014 just from opposite directions.",
+      "She picks up her red pen. She doesn't uncap it yet.",
+      "Whichever line she recommends at tomorrow morning's vote, six commissioners \u2014 three Republicans, three Democrats, evenly split by law \u2014 will have to look at the same two maps.",
+      "This is a hypothetical scenario built on real Idaho data. Idaho has not gained a third seat \u2014 see Background."
+    ],
+    "twist": [
+      "Whichever plan you picked, line up your D3 efficiency-gap numbers (the baseline and the projection for your plan) next to a neighbor who picked the other plan. What do you notice?",
+      "Modeling Assumption MA2 gives every region the same vote share and the same turnout rate. Under that assumption the projected efficiency gap depends only on the statewide vote share \u2014 not on which people are placed in which district \u2014 so, if your arithmetic is right, your D3 number comes out the same for both plans, and equal to the baseline. That is a consequence of the case's simplifying assumption, not a finding about Idaho: with real county-level votes the two maps would generally differ, and this case does not claim to know which would score better on this measure.",
+      "So what does that mean for your recommendation? If D3 cannot tell the plans apart here, your recommendation has to stand on what can: D1 (how far each plan sits from the ideal, and whether the extra deviation is paid for by keeping more of the valley together and one fewer county whole), the number of counties divided, and D2 (compactness). Neither plan wins on every axis. That is the real dilemma. Which number in your own pitch was actually carrying your argument?"
+    ]
+  },
+  "family-trip": {
+    "overview": [
+      "Boise     Las Vegas     Gilbert          the Odyssey, with an overnight stop          Allegiant nonstop to Phoenix-Mesa Gateway      The phone buzzes face-down on the kitchen counter, next to a coffee mug that went cold an hour ago. Patricia Jackson doesn't reach for it \u2014 Suzanna has just, finally, fallen asleep against her shoulder, and some sounds aren't worth the tradeoff.",
+      "Across the kitchen, Tom is hunched over his laptop, a browser tab refreshed four times in the last ten minutes. A countdown banner blinks in the corner of the page: SALE ENDS TONIGHT. His thumb hovers near the trackpad.",
+      "Down the hall, Ronaldo and Cedric are arguing about a Nerf dart, the kind of noise that used to mean nothing and now means everything \u2014 because by the time this house empties out for the holidays, it'll either be loaded into a minivan for a stretch of highway that doesn't end, or squeezed into a strip of airport seats with a diaper bag apiece.",
+      "\"Hey babe,\" Tom says, not looking up. \"Allegiant's got a sale. Ends tonight.\"",
+      "Patricia doesn't answer right away. She already said her piece over dinner \u2014 the money, the drive, the baby, all of it circling the table twice.",
+      "Tom glances at her. She looks back and says nothing new.",
+      "Somewhere in his back pocket, the calculator app is still open from an hour ago, its last line unfinished. The cursor blinks over the browser tab.",
+      "Someone has to close it."
+    ],
+    "twist": [
+      "Tom stops over the number he just wrote under driving. \"That is what leaves our account at the pump,\" he says. \"The Odyssey does not run for free, though.\" Patricia has found a figure the federal government publishes: the IRS standard mileage rate, an estimate of what each mile of running your own vehicle costs, covering fuel, maintenance, tires and the loss in value from putting more miles on it. The IRS sets it for business driving, so it is not a bill the Jacksons will ever receive for a family holiday; it is an outside, widely used estimate of what a mile really costs. From July 1, 2026 that rate is $0.76 per mile.",
+      "Price every one of the round trip's miles at that rate and add the same Las Vegas hotel cost as before. That is Option B's second total. Put it beside Option A's and beside the cash totals you already have, then answer D3: which basis (a basis is the rule for which costs count) do you decide on, and why do Option B's two totals differ? Does this change your recommendation? Part of your reasoning is whether a rate set for business driving is a fair measure of what this trip costs the family."
+    ]
+  },
+  "wildfire": {
+    "overview": [
+      "The wall-sized video board in the National Interagency Fire Center's command operations room is a wall of red. Satellite thermal overlays crawl across it, on top of a live news feed showing a hillside glowing orange against a pre-dawn sky. Response Commander Rex Dobson hasn't sat down in six hours.",
+      "\"Sir, the governor is ready to deploy the National Guard \u2014 he's on line two.\" A voice cuts across the room. Dobson doesn't look up from the map table, where two grease-pencil arrows are still drying: one pointed at San Fernando, one at Santa Clarita.",
+      "Overnight reports just confirmed the fire tore through the town of Agua Dulce faster than anyone on shift expected. The smokejumper teams radioed in fresh spread numbers off both flanks twenty minutes ago. Somewhere in this room is the answer to where the rapid response force should go \u2014 and Dobson has line two waiting.",
+      "\"I'll take it in my office,\" he says, and starts walking."
+    ],
+    "twist": [
+      "Central Command radios in: \"Sir, San Fernando city manager wants to know \u2014 does the fire reach us tonight?\"",
+      "Once you actually compute D3/D4 against the real route distances, both towns turn out to be more than two full days away at the reported 05:00 rates \u2014 not hours, and not \"tonight.\" If real wind-driven fire behavior accelerates the way Appendix A's forecast suggests, that timeline shrinks \u2014 but even then, neither town is realistically reached before midnight."
+    ]
+  }
+}

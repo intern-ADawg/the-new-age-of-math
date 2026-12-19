@@ -43,7 +43,7 @@ export const NAVIGATION_FILM_ASSETS = {
   },
   routeMap: {
     src: "/images/navigation/modus-route-map.jpg",
-    credit: "Corpus route still (Modus appendix pattern). Teaching reference only — not a beat still.",
+    credit: "Stop sign, Wikimedia Commons. Appendix A segment-log stand-in — not a GPS capture of Modus, and not a beat still.",
     kind: "wikimedia" as const,
   },
   routeNineClosed: {

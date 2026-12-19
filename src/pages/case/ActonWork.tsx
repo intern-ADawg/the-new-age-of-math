@@ -26,6 +26,7 @@ import { ACTON_STORY, ACTON_TWIST } from "../../data/actonStory";
 import { ActonData } from "./ActonData";
 import { ActonNotebook } from "./ActonNotebook";
 import styles from "./CaseWork.module.css";
+import { CaseTerms } from "../../components/TermText";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -139,7 +140,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to={review ? "/desk" : "/home"}>
             ← {review ? "Case desk" : "Home"}
           </Link>
-          <p className={styles.meta}>MS/HS stretch · Sampling · Probability · Statistics · Tier T4</p>
+          <p className={styles.meta}><CaseTerms caseId="acton-survey" text="MS/HS stretch · Sampling · Probability · Statistics · Tier T4" /></p>
           <h1>Case Study: Acton Survey</h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>Xander Morgan · survey design</span>
@@ -182,7 +183,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>Skill warm-up</h2>
           <p className={styles.lede}>
-            Four quick drills on percent, proportion, time, and what a simple random sample means — the same ideas you use to defend a sample of{" "}
+            <CaseTerms caseId="acton-survey" text="Four quick drills on percent, proportion, time, and what a simple random sample means — the same ideas you use to defend a sample of " />
             <strong>142</strong> learners and Jeff&apos;s call schedule. Answer each question, then continue to the dilemma.
           </p>
           <CaseWarmup
@@ -199,20 +200,22 @@ export function ActonWork({ review = false }: { review?: boolean }) {
           <h2>The dilemma</h2>
           <div className={styles.card}>
             <h3 style={{ margin: "0 0 10px", fontSize: "1.05rem" }}>Network context</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{ACTON_NICKNAME_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{ACTON_MASCOT_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{ACTON_SURVEY_QUESTIONS}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="acton-survey" text={ACTON_NICKNAME_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="acton-survey" text={ACTON_MASCOT_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="acton-survey" text={ACTON_SURVEY_QUESTIONS} /></p>
             <h3 style={{ margin: "16px 0 8px", fontSize: "1.05rem" }}>Jeff&apos;s decision</h3>
             <p className={styles.lede} style={{ marginBottom: 10 }}>
-              {ACTON_DECISION_QUESTION}
+              <CaseTerms caseId="acton-survey" text={ACTON_DECISION_QUESTION} />
             </p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{ACTON_DESIGN_QUESTION}</p>
-            <p style={{ margin: 0, fontSize: "0.88rem" }}>{ACTON_STAKES_MATH}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}><CaseTerms caseId="acton-survey" text={ACTON_DESIGN_QUESTION} /></p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}><CaseTerms caseId="acton-survey" text={ACTON_STAKES_MATH} /></p>
           </div>
           <h3>Why the method depends on the insight you need</h3>
           <ul className={styles.implications}>
             {ACTON_WHY_METHOD_MATTERS.map((line) => (
-              <li key={line.slice(0, 40)}>{line}</li>
+              <li key={line.slice(0, 40)}>
+                <CaseTerms caseId="acton-survey" text={line} />
+              </li>
             ))}
           </ul>
           <p className={styles.lede}>Pick the method you would defend to Jeff. This only records your position — it does not grade you.</p>
@@ -235,7 +238,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
                   ) : (
                     "simple random sample"
                   )}{" "}
-                  can shut out small campuses by chance — see Appendix C on the data tab.
+                  <CaseTerms caseId="acton-survey" text="can shut out small campuses by chance — see Appendix C on the data tab." />
                 </li>
                 <li>Guide-coordination calls depend on how many campuses are reached — your D3 estimate feeds D5.</li>
               </ul>
@@ -258,7 +261,7 @@ export function ActonWork({ review = false }: { review?: boolean }) {
                   ) : (
                     "Stratified sampling"
                   )}{" "}
-                  uses Hamilton allocation in Appendix B — 142 interviews split across campuses.
+                  uses <CaseTerms caseId="acton-survey" text="Hamilton allocation" /> in Appendix B — 142 interviews split across campuses.
                 </li>
                 <li>
                   The{" "}

@@ -12,10 +12,12 @@ import styles from "./CaseDesk.module.css";
 export function HumanReviewForm({
   caseId,
   machineIntakeGaps,
+  intakeAudioError = false,
   onSignedOff,
 }: {
   caseId: string;
   machineIntakeGaps: number | null;
+  intakeAudioError?: boolean;
   onSignedOff?: () => void;
 }) {
   const [review, setReview] = useState<HumanReview>(blankReview(caseId));
@@ -86,9 +88,11 @@ export function HumanReviewForm({
       <p className={styles.detail}>Have you reviewed these findings? This does not publish the library.</p>
       {!machineGreen && (
         <p className={styles.notice} role="status">
-          {machineIntakeGaps === null
-            ? "Checking machine intake… Principal sign-off stays off until every intake row passes (D-056)."
-            : `Not ready for principal review — ${machineIntakeGaps} machine intake gap${machineIntakeGaps === 1 ? "" : "s"} remain. Fix them in Intake above first.`}
+          {intakeAudioError
+            ? "Story audio could not be loaded — intake is not graded. Sign in to desk, run npm run dev locally, then refresh. Do not treat the port queue as Shipped/Green until audio loads."
+            : machineIntakeGaps === null
+              ? "Checking machine intake… Principal sign-off stays off until every intake row passes (D-056)."
+              : `Not ready for principal review — ${machineIntakeGaps} machine intake gap${machineIntakeGaps === 1 ? "" : "s"} remain. Fix them in Intake above first.`}
         </p>
       )}
       <div className={styles.choices}>

@@ -1,4 +1,5 @@
 import { Term } from "../../components/Term";
+import { CaseTerms } from "../../components/TermText";
 import { DILEMMA } from "../../data/drivingAgeDilemma";
 import termStyles from "../../components/Term.module.css";
 import styles from "./CaseWork.module.css";
@@ -13,8 +14,9 @@ export function DilemmaCards({ pick, onChoose, onJump }: Props) {
   return (
     <>
       <p>
-        {DILEMMA.promptLead} <Term id="Graduated Driver License (GDL)">{DILEMMA.gdl}</Term>{" "}
-        {DILEMMA.promptMid} <Term id="AYE">{DILEMMA.aye}</Term> {DILEMMA.promptEnd}{" "}
+        <CaseTerms caseId="driving-age" text={DILEMMA.promptLead} /> <Term id="Graduated Driver License (GDL)">{DILEMMA.gdl}</Term>{" "}
+        <CaseTerms caseId="driving-age" text={DILEMMA.promptMid} /> <Term id="AYE">{DILEMMA.aye}</Term>{" "}
+        <CaseTerms caseId="driving-age" text={DILEMMA.promptEnd} />{" "}
         <Term id="NAY">{DILEMMA.nay}</Term>?
       </p>
       <div className={styles.grid2}>
@@ -37,7 +39,7 @@ export function DilemmaCards({ pick, onChoose, onJump }: Props) {
               </Jump>
             </li>
             <li>
-              {DILEMMA.ayeMiles}
+              <CaseTerms caseId="driving-age" text={DILEMMA.ayeMiles} />
               <Jump onJump={onJump} anchor="appendix-c">
                 See the two figures
               </Jump>
@@ -69,13 +71,13 @@ export function DilemmaCards({ pick, onChoose, onJump }: Props) {
               </Jump>
             </li>
             <li>
-              {DILEMMA.nayMiles}
+              <CaseTerms caseId="driving-age" text={DILEMMA.nayMiles} />
               <Jump onJump={onJump} anchor="appendix-f">
                 The mileage assumption
               </Jump>
             </li>
             <li>
-              {DILEMMA.nayTable}
+              <CaseTerms caseId="driving-age" text={DILEMMA.nayTable} />
               <Jump onJump={onJump} anchor="appendix-b">
                 Appendix B
               </Jump>
@@ -84,7 +86,7 @@ export function DilemmaCards({ pick, onChoose, onJump }: Props) {
         </article>
       </div>
       <p className={styles.toolnote}>
-        {DILEMMA.note}
+        <CaseTerms caseId="driving-age" text={DILEMMA.note} />
       </p>
     </>
   );

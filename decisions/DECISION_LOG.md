@@ -432,3 +432,100 @@ Principal sequencing (D-016): guide work after cases. No new surrogate vote; imp
 |---|---|---|---|---|---|---|---|---|---|
 | D-063 | D-059 implementation sequencing | Standard; moderate | modified A / modified A / modified A. Moderate ×3. Conf 5/4/5 | Unanimous: decide | **Three tracks** in `decisions/CLOUD_DEPLOY_PLAN.md` (Cloud-1/2/3); cycles 26–28; parallel Wave 5. **Cloud-1 built:** bundled readmodel path, sync script, health fields, Vercel `caseLibraryRoot` guard, tests. | Executable plan + first track delivery. | Pack 1–8; raters | Revert CLOUD_DEPLOY_PLAN + Cloud-1 | decided; Cloud-1 built |
 | D-064 | Desk persistence on serverless until Track 3 | Standard; moderate | modified C / C / modified C. R1a red_flag mitigated in Track 3 step 1 (503 guard — planned cycle 28) | Unanimous modified C: decide | **Defer** hosted desk SoR to **Cloud-3**; **git + local** workflow now; implement **Neon JSONB** for drafts/reviews when Track 3 starts (not Vercel Blob unless size forces). Add **503 guard** on desk POST when `VERCEL` && !`DESK_FS_OK` in Cloud-3 step 1. | Avoid dual vendor; integrity until migration. | Pack 4; raters | Use Blob instead | decided |
+
+## Surrogate run 2026-12-11, cycle 28 primary build (D-065)
+
+**Plan:** Type scope/process + coding; size **moderate**; tier **Standard**. **Deciding facts:** Cycle A done (c27); trio Wave 5 open; shippedCases still 4; Cloud-2 UAT unchecked; MB2-09 primary name. **Rater context:** `STATE.md` c27/c28, `server/shippedCases.js`, `PROGRESS_WAVES.md` Wave 5, `FEEDBACK_ASSESSMENT_SPEC.md` §5–7, `CLOUD_DEPLOY_UAT.md`, `CASE_PORT_BACKLOG.md`. **Output:** D-065 log + STATE pointer. **Batch:** one question. No FMP.
+
+**Evidence pack (as-of 2026-12-11 evening):** (1) c27 closed submit on codebreaker/cold-chain/navigation + Cycle A grader/guide draft. (2) Trio machine intake green; **not** in `shippedCases`. (3) MB2-09 / D-037 one named primary per cycle — Wave 5 return. (4) D-058: Wave 0–2 scaffolds parallel only; robotics **after** trio ship in backlog text. (5) Cycle B next in assessment spec; T2 = confirmed `outcome` only. (6) Cloud-2 checklist 8 steps open — manual on Vercel. (7) MB2-14 principal sign-off before honest ship label. (8) Four shipped cases = Cycle B test audience. (9) D-063 parallel tracks OK. (10) Port media commit hygiene noted in STATE.
+
+**Q — Cycle 28 primary (A Wave 5 ship codebreaker / B Cycle B Hero T2 / C Cloud-2 UAT / D robotics scaffold primary):**
+
+**R1a:** A · red_flag yes (no shippedCases before principal) · moderate · 4. **R1b:** B · no · moderate · 4. **R1c:** modified A · red_flag yes (principal timing) · moderate · 4 — eng prep + sign-off gate; parallel Cloud-2 + Cycle B secondary.
+
+**Bar:** Moderate split + red_flag on premature ship → surrogate **modified A + B** (ordered).
+
+| ID | Question | Tier / reason | Votes (R1a / R1b / R1c) | Bar applied | Action | Rationale | Sources (as-of 2026-12-11) | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-065 | Cycle 28 primary build slice | Standard; moderate | A / B / modified A. Red flags on ship-without-sign-off. Moderate ×3. Conf 4 | Split + red_flag: surrogate modified A+B | **Named return (MB2-09):** **codebreaker Wave 5** — engineering checklist: live Neon submit UAT, commit port assets, `test:desk` green, ops/catalog **ready**; add to `shippedCases` + drop `PORT_IN_PROGRESS` **only after** principal desk sign-off. **Main agent code slice (parallel):** **Track C Cycle B** — Hero T2 confirmed-feedback UI on 4 shipped cases. **Parallel validation:** Cloud-2 [`CLOUD_DEPLOY_UAT.md`](./CLOUD_DEPLOY_UAT.md) (principal). **Reject D** as primary. Secondary Wave 5: cold-chain/navigation after codebreaker flip. | Principal gates ship flip; agent work shouldn’t idle — Cycle B closes assessment loop for live cases while trio awaits sign-off. | Pack 1–10; R1a R1b R1c | Rescope cycle | decided |
+
+## Surrogate run 2026-12-11, cycle 28 primary build slice
+
+**Plan:** Type scope/process + sequencing; size **moderate**; tier **Standard** (STATE, D-058/D-062/D-063, FEEDBACK §7, CLOUD_DEPLOY_PLAN, PROGRESS_WAVES, MB2-09/14). **Deciding facts:** what is code-complete vs principal-gated; Cycle A done; trio submit wired but not in `shippedCases`; staged assets uncommitted; Cloud-2 UAT manual. **Output:** D-065 log + STATE pointer. **Batch:** D-065 only.
+
+**Evidence pack (as-of 2026-12-11):** (1) Cycle A complete (grader, guide grade, K1–K6 confirm). (2) D-062: Cycle B Hero T2 is next in Track C sequence. (3) Wave 5 submit wired for codebreaker/cold-chain/navigation; **assign** still requires `shippedCases` + principal sign-off (MB2-14, STATE). (4) Machine intake 9/9 on trio; ship blocked on human ladder/sign-off not agent code. (5) Cloud-2 `verify:deploy` built; **CLOUD_DEPLOY_UAT** checklist open — principal/preview session. (6) D-058: may open ≤2 new ports at Waves 0–2 but trio at Wave 5 — breadth vs ship tension. (7) Staged media not committed (STATE) — deploy clone risk. (8) Cloud-3 desk Neon partially started (503 guard); full store not next product milestone. (9) R5 consent not started — gates external children not Cycle B. (10) Acton/Coach sign-off open — principal REVIEW not build.
+
+**Question:** Cycle 28 **primary** build? **A** Track C **Cycle B** only (Hero T2 confirmed feedback). **B** Wave 5 **ship** (add case to `shippedCases`) as primary. **C** New backlog port scaffold (`robotics-engineer` etc.). **D** **Modified parallel:** Cycle B primary + Wave 5 **readiness** (commit staged assets, optional API test for submit outcome on assignments); defer `shippedCases` until principal desk yes; defer new ports until one trio ship.
+
+**R1a:** modified D · no · moderate · 5 — B without principal sign-off violates MB2-14; Hero T2 must read `outcome` not `provisional_feedback` (D-060 T2). sources 2,3,10.
+
+**R1b:** modified D · no · moderate · 4 — Cycle B closes guide→hero loop from Cycle A; C dilutes Wave 5; asset commit is deploy hygiene. sources 1,6,7.
+
+**R1c:** modified D · no · moderate · 5 — D-062 order; Cloud-2 UAT parallel principal; Cloud-3 Neon desk after Cycle B or after preview live. sources 2,5,8.
+
+| ID | Question | Tier / reason | Votes | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-065 | Cycle 28 primary build slice | Standard; moderate sequencing | modified D / modified D / modified D. Moderate ×3. Conf 5/4/5 | Unanimous modified D: decide | **Build Cycle B first** (Hero view of confirmed `outcome` + `guide_note`; tier-gated T2). **Same cycle hygiene:** commit staged port media + readmodel if needed; optional automated submit→confirm→Hero smoke test. **Principal parallel (not primary build):** CLOUD_DEPLOY_UAT + desk sign-off for one case (codebreaker primary per backlog) → then ops adds `shippedCases`. **Defer:** new port scaffolds (C) until one trio ships; Cloud-3 Neon desk to following cycle; R5 until pilot gate. | Maximizes shipped learning loop without faking sign-off; follows D-062/D-063 parallel discipline. | Pack 1–10; R1a R1b R1c | Reorder in STATE only | decided |
+
+| ID | Question | Tier / reason | Votes | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-066 | Wave 5 ship codebreaker + cold-chain + navigation | Principal directive (cycle 27); no surrogate | — | Principal verbal | **Ship all three:** add to `shippedCases` + `studentSubmit: true`; clear `PORT_IN_PROGRESS`; remove student port banners; guide assign via existing `isShippedCaseId` gate. Do **not** fake Verified classroom or library P7 in ladder data. | Machine intake 9/9 green on trio; submit wired c27; principal signed off Wave 5 — treat like the prior four hero cases. | STATE c27; `shippedCases.js`; principal 2026-12-11 | Remove trio from `shippedCases` | decided; built |
+
+| ID | Question | Tier / reason | Votes | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-069 | Six-case port ship sprint (scaffold 5 + ship all in-flight) | Principal directive; supersedes D-058 WIP cap for this sprint | — | Principal verbal | **Phase A:** add airplane-manufacturer, electoral-college, gerrymandering, family-trip, wildfire to `PORT_IN_PROGRESS` with Wave **0–2** shells (robotics pattern). **Phase B:** drive each to Wave 5 only when `machineIntakeGapCount === 0` (MB2-14). **Do not** add to `shippedCases` with intake gaps. Report honest blockers per case when full ship not achievable in one run. | Principal ordered maximize progress toward 13 shipped; D-015 forbids corpus writes; Wave 4 media (mp3/film/UAT) is the binding constraint on ship-all. | Principal 2026-12-11; PORT_RUNBOOK; CASE_PORT_TEMPLATE | Remove scaffolds from `PORT_IN_PROGRESS` | decided; Phase A built |
+
+## Surrogate run 2026-12-11, Wave 5 six-port ship gate (D-070)
+
+**Plan:** Type scope/process + coding; size **moderate** (ops gate, reversible registry edit); tier **Standard**. **Deciding facts:** whether principal desk sign-off is required before `shippedCases` (MB2-14, D-065/D-066); whether machine QA green alone satisfies “do them all”; whether a pilot-assign flag exists without shipping. **Rater context:** `DOCTRINE.md` MB2-14, `PORT_RUNBOOK.md` W5 lane, `shippedCases.ts`, `npm run test:desk`, browser UAT 2026-12-11 on six `PORT_IN_PROGRESS` routes + desk sign-off UI. **Batch:** D-070 only. **Output:** log row; no `shippedCases` edit without principal. No FMP.
+
+**Evidence pack (as-of 2026-12-11 night):** (1) **7** cases in `shippedCases`; **6** in `PORT_IN_PROGRESS` (robotics-engineer … wildfire). (2) `npm run test:desk` green — **71** desk + **38** node tests; `machineIntakeGapCount === 0` for all six. (3) Browser UAT (signed-in dev): Story play, Twist reveal + “Play the twist”, Submit tab + “Submit to guide” on all six `/case/{id}`; desk `/desk/library/robotics-engineer` shows sign-off UI **not** blocked by machine intake. (4) D-065 red-flagged ship without principal sign-off; D-066 trio flipped only after principal verbal Wave 5. (5) MB2-14 blocks sign-off until machine green — does **not** auto-ship. (6) No separate “pilot assignable” flag in repo — assign uses `isShippedCaseId` only. (7) Backlog order: robotics-engineer first (`PORT_BACKLOG_NEXT_QUEUE_IDS`). (8) User intent “do them all” = build + QA complete; conflicts with honest ship without desk yes. (9) Library ladder GAP rows (P7/pipeline) remain on desk — not machine intake blockers. (10) Live Neon submit click not exercised this run (smoke UI only).
+
+**R1a (integrity):** pick: **B** · red_flag: **yes** (if A) · materiality: moderate · confidence: 5 — **A** would mirror D-066 without principal yes and violate MB2-14 doctrine. Machine green enables sign-off UI only. sources: pack 2,4,5.
+
+**R1b (scope/goals):** pick: **B** · red_flag: no · materiality: moderate · confidence: 4 — QA + machine green meets “done” for engineering; Hero assign requires registry flip principal controls. **C** needs new surface not in codebase. sources: pack 1,6,8.
+
+**R1c (sequencing):** pick: **B** · red_flag: no · materiality: moderate · confidence: 5 — Ship **one-by-one** in backlog order after desk sign-off (robotics-engineer first), same pattern as codebreaker→cold-chain→navigation. sources: pack 7,4.
+
+| ID | Question | Tier / reason | Votes (R1a / R1b / R1c) | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-070 | Wave 5: add all six `PORT_IN_PROGRESS` to `shippedCases` now vs one-by-one after principal sign-off vs pilot flag only | Standard; moderate; reversible registry | B / B / B. R1a red_flag on A only. Moderate ×3. Conf 5/4/5 | Moderate, unanimous: decide | **Pick B.** Complete machine + browser QA; **do not** add to `shippedCases` until principal desk sign-off per case (start **robotics-engineer**). Reject **A** (no principal yes). Reject **C** (no pilot flag — would be new product decision). Agent may prep Wave 5 flip checklist per case after each yes. | Aligns user “all six” with D-069 Phase B and D-065/D-066 ship discipline. | Pack 1–10; R1a R1b R1c | Add to `shippedCases` after principal sign-off per D-066 pattern | decided |
+
+## Principal override — Wave 5 parallel ship (D-071)
+
+**Plan:** Principal/user explicit override of D-070 wait state; tier Standard; reversible registry edit. **Deciding facts:** machine intake green on all six; browser UAT PASS cycle 29; user mandate parallel ship for catalog visibility. **Output:** D-071 log + `shippedCases` flip for all six + docs/tests.
+
+| ID | Question | Tier / reason | Votes | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-071 | Parallel Wave 5 ship of six `PORT_IN_PROGRESS` cases (override D-070 wait) | Principal/user directive; moderate; reversible | — | Principal override | **Ship all six** (`robotics-engineer`, `airplane-manufacturer`, `electoral-college`, `gerrymandering`, `family-trip`, `wildfire`): add to `shippedCases` + `cases.ts` catalog; clear `PORT_IN_PROGRESS`; remove MB2-12 student banners; update backlog docs/tests. `syncShippedAssignments` assigns on next state load. | D-070 required desk sign-off one-by-one; principal/user directed immediate ship after machine + browser QA green — same pattern as D-066 trio. | D-070; D-066; cycle 29 UAT; user mandate 2026-12-11 | Remove six from `shippedCases` | decided; built |
+
+## Surrogate run 2026-12-11 — desk intake red vs shipped registry (D-072, D-073)
+
+**Plan:** Type scope/process + coding; size **moderate** (registry + UI + assign gate; reversible); tier **Standard**. **Deciding facts:** whether mp3s missing or desk UI diverged from `machineIntake.ts`; whether to revert D-071 six from `shippedCases`; whether port queue label can stay registry-only. **Rater context:** `FormatAndChapters.tsx` (scaffold `beats=0`), `machineIntake.ts`, `listStoryAudio`, D-070/D-071/MB2-14, `portBacklog.ts`, `npm run test:desk` MB2-14 block. **Batch:** D-072 + D-073. **Output:** code + docs; no registry revert when assets green. No FMP.
+
+**Evidence pack (as-of 2026-12-11 night, cycle 30):** (1) `public/audio/robotics-engineer/` has `overview-0`…`overview-4` + `twist-0` on disk. (2) `listStoryAudio` + `machineIntakeGapCount("robotics-engineer", clips)` → **0** gaps in `tests/desk.test.ts` (all **13** cases green when audio present). (3) Desk UI `FormatAndChapters` used `isPortWaveScaffoldCaseId` → **`beats=0`**, `expectedClips` → **[]**, presentation hardcoded **gap** — false red while tests/server POST reviews used `machineIntake.ts`. (4) `portBacklogStatus` returned **Shipped** from `shippedCases` only; `PORT_QUEUE_META.machineQa: Green` static for six Wave 5 ids. (5) D-070 unanimous **B** (no registry flip without principal sign-off); D-071 principal override added six anyway. (6) `principalSignOffAllowed(0)` true but user had not signed off — separate from machine intake. (7) `assignCase` / `syncShippedAssignments` keyed on `isShippedCaseId` only (no intake check). (8) User intent: close gaps **and** fix process honesty.
+
+**Question D-072:** Failed desk intake display + no sign-off — **A** revert six from `shippedCases` · **B** keep registry, mark not assignable until green · **C** fix intake detection first, tighten ship/assign when `machineIntakeGapCount===0`.
+
+**R1a (integrity):** pick: **modified C** · red_flag: no · moderate · 5 — Root cause is UI drift, not missing corpus; revert A punishes correct `machineIntake` tests; require port queue + desk UI use same module. sources: pack 1–3.
+
+**R1b (scope):** pick: **modified C** · no · moderate · 4 — Delivers user “fix gaps + process” without undoing D-071 catalog visibility; **B** alone leaves false desk red. sources: pack 8.
+
+**R1c (sequencing):** pick: **C** · no · moderate · 5 — Fix `FormatAndChapters` + port status first; optional assign gate second (D-073). sources: pack 7, 3.
+
+| ID | Question | Tier / votes | Bar | Action | Rationale | Reverse |
+|---|---|---|---|---|---|---|
+| D-072 | Registry vs desk intake honesty after D-071 | Standard; modified C / modified C / C | Moderate unanimous | **Pick modified C.** Point desk intake UI at `machineIntakeRows` + `/api/desk/story-audio`; split port queue **Shipped** vs **In registry** from live gap counts; **do not** revert six while on-disk audio passes tests. Principal sign-off remains optional per D-071, separate from machine gate. | False “0 of 0” was detection bug; assets not absent. | Revert `FormatAndChapters` refactor |
+| D-073 | Guide assign when `shippedCases` but intake gaps | Standard; modified C / B / modified C | Moderate 3/3 hybrid | **Pick modified C.** Add `caseAssignGate.js`: `assignCase` + `syncShippedAssignments` skip/throw when `machineIntakeGapCount > 0`. Port queue fetches `GET /api/desk/port-intake-gaps`. | Aligns assign with MB2-14 evidence on disk; registry can list ahead of assign. | Remove gate; registry-only assign |
+
+**Outcome:** built pending `npm run test:desk` green.
+
+## Next-wave curriculum balance (D-074) — 2026-12-12
+
+**Plan:** Type scope/process; size moderate (reversible scaffolds); tier Standard. **Deciding facts:** remaining hero_gap cases per branch; Phase 4 named ids; D-058 Wave 0–2 cap of 5. **Output:** recommendation + Wave 0–2 scaffolds, not shippedCases. **Rater votes:** not run (not found). Do not treat this row as a three-rater decision.
+
+**Evidence (as-of 2026-12-12):** (1) Current 13 registry ids cover prob-stats (10), discrete (10), algebra-1 (11), pre-algebra (9). (2) Starved/thin remaining gaps: calculus (cold-chain only; gaps nuclear-waste, payroll, payroll-2-0), precalc (bathroom-problems, carpenter, house-plans), linear-algebra (cinema, foreign-travel, travel-planner), number-theory (foreign-travel, travel-planner), algebra-2 (7 gaps including payroll cases and nuclear-waste). (3) Phase 4 names archery-camp, baseball-lineup, college-admissions, urban-planner sit mainly on already-covered branches. (4) payroll-2-0 is both a Phase 4 name and a calculus gap.
+
+| ID | Question | Tier / reason | Votes | Bar applied | Action | Rationale | Sources | Reverse by | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| D-074 | Next scaffold wave: Phase 4 prob-stats names vs starved-branch balance picks | Standard; moderate; reversible | not run | Incomplete without raters; recommendation only | Recommend and scaffold **payroll-2-0**, **nuclear-waste**, **house-plans**, **travel-planner**, **cinema** as Wave 0–2 `PORT_IN_PROGRESS`. Do not add to `shippedCases`. Keep original Phase 4 names queued. | Balance remaining hero gaps on calculus, precalc, linear algebra, and number theory rather than deepening already-covered prob-stats. | CASE_PORT_BACKLOG Phase 4; curriculumMap hero_gap; cases_index; domain_coverage; D-058 | Remove five from PORT_IN_PROGRESS and delete scaffold routes | recommended; scaffolds started; principal may override the set |

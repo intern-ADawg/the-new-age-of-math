@@ -3,10 +3,10 @@
  * Does not read or write the Math Builder library. MCS-48 shape: mechanical pre-screen + cold-read.
  */
 
-import { ATC_BACKGROUND, ATC_GLOSSARY, ATC_IMAGES, atcDataText } from "../data/atcCase";
-import { ATC_STORY, ATC_TWIST } from "../data/atcStory";
-import { WARMUPS } from "../data/warmup";
-import type { ProbeCode } from "./rules";
+import { ATC_IMAGES } from "../data/atcCase";
+import { buildDeskP7Packet } from "./deskP7Packet";
+import type { DeskP7Mechanical } from "./deskP7Common";
+export type { DeskP7Mechanical, DeskP7Run } from "./deskP7Common";
 
 const VISUAL_KEYWORD =
   /\b(sketch|diagram|draw|plot|graph of|bar graph|bar chart|pie chart|histogram|scatter plot|line graph)\b/i;
@@ -35,56 +35,12 @@ export const ATC_DELIVERABLES: { id: string; text: string }[] = [
   },
 ];
 
-function glossInline(text: string): string {
-  let out = text;
-  const used = new Set<string>();
-  for (const term of ATC_GLOSSARY) {
-    if (used.has(term.label)) continue;
-    const re = new RegExp(`\\b${term.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    if (!re.test(out)) continue;
-    used.add(term.label);
-    out = out.replace(re, `${term.label} (${term.def})`);
-  }
-  return out;
-}
-
-/** Student-facing packet from this app's published surfaces (story, data, warm-up, notebook prompts, twist). */
+/** Student-facing packet — CaseTerms gloss on the Hero route (desk P7 re-run 2026-12-18). */
 export function buildAtcP7Packet(): string {
-  const warmup = (WARMUPS["air-traffic-controller"] ?? []).map((item) =>
-    [item.skill, item.prompt, ...item.choices, item.explain].join(" "),
-  );
-  const notebook = ATC_DELIVERABLES.map((d) => `${d.id}: ${d.text}`).join("\n");
-  const blocks = [
-    "# Air Traffic Controller — student packet (Math Builder 2.0 desk build)",
-    "",
-    "## Overview",
-    ...ATC_STORY.map((p) => glossInline(p)),
-    "",
-    "## Background and data",
-    ...ATC_BACKGROUND.map((p) => glossInline(p)),
-    glossInline(atcDataText()),
-    "",
-    "## Warm-up",
-    ...warmup.map(glossInline),
-    "",
-    "## Notebook deliverables",
-    notebook,
-    "",
-    "## Twist",
-    ...ATC_TWIST.map((p) => glossInline(p)),
-    "",
-    "## Visuals present in this app build",
-    `Photographs and diagrams: ${ATC_IMAGES.length} credited images on the data and story surfaces; route track map; instrument and cruise tables; bar chart on the data page; animated story and twist frames with airport and aircraft photographs.`,
-  ];
-  return blocks.join("\n");
+  return buildDeskP7Packet("air-traffic-controller");
 }
 
-export type AtcP7Mechanical = {
-  status: "PASS" | "FAIL";
-  matchedDeliverables: string[];
-  visualCount: number;
-  detail: string;
-};
+export type AtcP7Mechanical = DeskP7Mechanical;
 
 export function mechanicalAtcP7(): AtcP7Mechanical {
   const matched = ATC_DELIVERABLES.filter((d) => VISUAL_KEYWORD.test(d.text)).map((d) => d.id);
@@ -108,16 +64,3 @@ export function mechanicalAtcP7(): AtcP7Mechanical {
   };
 }
 
-export type DeskP7Run = {
-  asOf: string;
-  caseId: "air-traffic-controller" | "acton-survey";
-  source: "math-builder-2.0-desk";
-  libraryProbeAsOf: string;
-  verdict: ProbeCode;
-  mechanical: AtcP7Mechanical;
-  /** Verbatim concepts named by the cold-read (question 1). */
-  namedConcepts: string[];
-  /** MCS-51: central unpicturable mechanism quoted, or null if none. */
-  unpicturableCentral: string | null;
-  coldReadNote: string;
-};

@@ -2,6 +2,8 @@ import { NAVIGATION_CONVENTIONS, NAVIGATION_GLOSSARY, NAVIGATION_IMAGES, NAVIGAT
 import { BarChart } from "../../components/Charts";
 import { Term } from "../../components/Term";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseSourceLink, CaseTerms } from "../../components/TermText";
 
 function glossary(label: string) {
   return NAVIGATION_GLOSSARY.find((t) => t.label === label);
@@ -19,22 +21,19 @@ export function NavigationData() {
   return (
     <section className={styles.section}>
       <h2>Data</h2>
-      <p className={styles.lede}>
-        Appendix A–D segment log, map reference (Portfolio13_Modus03), and modeling assumptions — no winning seconds or run
-        pick on this tab.
-      </p>
+      <p className={styles.lede}><CaseTerms caseId="navigation" text="Appendix A–D segment log, map reference (Portfolio13_Modus03), and modeling assumptions — no winning seconds or run pick on this tab." /></p>
 
-      <h3>Appendix C — Trip segment log</h3>
+      <h3><CaseTerms caseId="navigation" text="Appendix C — Trip segment log" /></h3>
       <div className={styles.scroll}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Segment</th>
-              <th>Street</th>
-              <th>Type</th>
-              <th>Distance (mi)</th>
-              <th>Limit (mph)</th>
-              <th>Stop signs</th>
+              <th><CaseTerms caseId="navigation" text={"Segment"} /></th>
+              <th><CaseTerms caseId="navigation" text={"Street"} /></th>
+              <th><CaseTerms caseId="navigation" text={"Type"} /></th>
+              <th><CaseTerms caseId="navigation" text={"Distance (mi)"} /></th>
+              <th><CaseTerms caseId="navigation" text={"Limit (mph)"} /></th>
+              <th><CaseTerms caseId="navigation" text={"Stop signs"} /></th>
             </tr>
           </thead>
           <tbody>
@@ -42,7 +41,9 @@ export function NavigationData() {
               <tr key={row.seg}>
                 <td>{row.seg}</td>
                 <td>{row.street}</td>
-                <td>{row.type}</td>
+                <td>
+                  <CaseTerms caseId="navigation" text={row.type} />
+                </td>
                 <td>{row.distMi}</td>
                 <td>{row.limitMph}</td>
                 <td>{row.stops}</td>
@@ -56,52 +57,53 @@ export function NavigationData() {
         closure.
       </p>
 
-      <h3>Appendix A map reference</h3>
-      <p className={styles.lede}>
-        Portfolio13_Modus03 layout — stand the segment table over the published map graphic; this rebuild lists segments here for
-        desk D-038 (pictures, tables, term hovers, sources).
-      </p>
+      <h3><CaseTerms caseId="navigation" text="Appendix A map reference" /></h3>
+      <p className={styles.lede}><CaseTerms caseId="navigation" text="Portfolio13_Modus03 layout — stand the segment table over the published map graphic; this rebuild lists segments here for desk D-038 (pictures, tables, term hovers, sources)." /></p>
 
       <div className={styles.chartBlock}>
-        <h3>Segment distances (BarGraph)</h3>
+        <h3><CaseTerms caseId="navigation" text="Segment distances (BarGraph)" /></h3>
         <p className={styles.lede}>
           {clean && <Term entry={clean} />} vs {hot && <Term entry={hot} />} share these distances; speed differs.
         </p>
-        <BarChart items={chartItems} yLabel="Distance ×100 mi" note="Segment distances from Appendix C." color="#1d4ed8" />
+        <BarChart items={chartItems} yLabel="Distance ×100 mi" note={<CaseTerms caseId="navigation" text="Segment distances from Appendix C." />} color="#1d4ed8" />
       </div>
 
       <details className={styles.details} open>
-        <summary>Appendix D — Modeling assumptions</summary>
+        <summary><CaseTerms caseId="navigation" text={"Appendix D — Modeling assumptions"} /></summary>
         <ul>
           {NAVIGATION_CONVENTIONS.map((c) => (
             <li key={c.id}>
-              <strong>{c.name}:</strong> {c.value}
+              <strong>
+                <CaseTerms caseId="navigation" text={c.name} />:
+              </strong>{" "}
+              <CaseTerms caseId="navigation" text={c.value} />
             </li>
           ))}
         </ul>
       </details>
 
-      <h3>Context photographs</h3>
+      <h3><CaseTerms caseId="navigation" text="Context photographs" /></h3>
       <div className={styles.grid2}>
         {NAVIGATION_IMAGES.map((img) => (
           <figure key={img.src}>
             <img src={img.src} alt={img.alt} style={{ width: "100%", borderRadius: 8 }} />
-            <figcaption style={{ fontSize: "0.85rem", color: "var(--sub)" }}>{img.caption}</figcaption>
+            <figcaption style={{ fontSize: "0.85rem", color: "var(--sub)" }}><CaseTerms caseId="navigation" text={img.caption} /></figcaption>
           </figure>
         ))}
       </div>
 
-      <h3>Sources</h3>
+      <h3><CaseTerms caseId="navigation" text="Sources" /></h3>
       <ul>
         {NAVIGATION_SOURCES.map((s) => (
           <li key={s.id}>
-            <a href={s.href} target="_blank" rel="noreferrer">
-              {s.id} — {s.label}
-            </a>{" "}
-            <span style={{ color: "var(--sub)" }}>{s.note}</span>
+            <CaseSourceLink caseId="navigation" text={`${s.id} — ${s.label}`} href={s.href} />{" "}
+            <span style={{ color: "var(--sub)" }}>
+              <CaseTerms caseId="navigation" text={s.note} />
+            </span>
           </li>
         ))}
       </ul>
+          <CaseTermGlossary caseId="navigation" />
     </section>
   );
 }

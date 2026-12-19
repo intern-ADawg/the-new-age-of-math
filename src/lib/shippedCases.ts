@@ -32,24 +32,68 @@ export const SHIPPED_CASES: ShippedCase[] = [
     route: "/case/acton-survey",
     studentSubmit: true,
   },
-];
-
-export const PORT_IN_PROGRESS: Pick<ShippedCase, "id" | "title" | "route">[] = [
   {
     id: "codebreaker",
     title: "Codebreaker",
     route: "/case/codebreaker",
+    studentSubmit: true,
   },
   {
     id: "cold-chain",
     title: "Cold Chain",
     route: "/case/cold-chain",
+    studentSubmit: true,
   },
   {
     id: "navigation",
     title: "Navigation",
     route: "/case/navigation",
+    studentSubmit: true,
   },
+  {
+    id: "robotics-engineer",
+    title: "Robotics Engineer",
+    route: "/case/robotics-engineer",
+    studentSubmit: true,
+  },
+  {
+    id: "airplane-manufacturer",
+    title: "Airplane Manufacturer",
+    route: "/case/airplane-manufacturer",
+    studentSubmit: true,
+  },
+  {
+    id: "electoral-college",
+    title: "Electoral College",
+    route: "/case/electoral-college",
+    studentSubmit: true,
+  },
+  {
+    id: "gerrymandering",
+    title: "Gerrymandering",
+    route: "/case/gerrymandering",
+    studentSubmit: true,
+  },
+  {
+    id: "family-trip",
+    title: "Family Trip",
+    route: "/case/family-trip",
+    studentSubmit: true,
+  },
+  {
+    id: "wildfire",
+    title: "Wildfire",
+    route: "/case/wildfire",
+    studentSubmit: true,
+  },
+];
+
+export const PORT_IN_PROGRESS: Pick<ShippedCase, "id" | "title" | "route">[] = [
+  { id: "payroll-2-0", title: "Payroll 2.0", route: "/case/payroll-2-0" },
+  { id: "nuclear-waste", title: "Nuclear Waste", route: "/case/nuclear-waste" },
+  { id: "house-plans", title: "House Plans", route: "/case/house-plans" },
+  { id: "travel-planner", title: "Travel Planner", route: "/case/travel-planner" },
+  { id: "cinema", title: "Cinema", route: "/case/cinema" },
 ];
 
 const BY_ID = new Map(SHIPPED_CASES.map((c) => [c.id, c]));

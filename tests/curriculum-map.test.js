@@ -43,8 +43,11 @@ describe("buildCurriculumMap", () => {
       return;
     }
     assert.equal(map.branches.length, 10);
-    assert.equal(map.headline.hero_shipped_total, 4);
+    assert.equal(map.headline.hero_shipped_total, 13);
     assert.ok(map.headline.hero_shipped_ids.includes("acton-survey"));
+    assert.ok(map.headline.hero_shipped_ids.includes("codebreaker"));
+    assert.ok(map.headline.hero_shipped_ids.includes("robotics-engineer"));
+    assert.ok(map.headline.hero_shipped_ids.includes("wildfire"));
     const alphaBranch = map.branches[0];
     assert.ok(alphaBranch.spine_by_domain?.length >= 1);
     assert.ok(alphaBranch.case_touch);

@@ -28,24 +28,36 @@ Ordered work to close `hero_gap_count` on `/guide/curriculum` without rewriting 
 
 | Branch | First corpus pick | ID |
 |--------|-------------------|-----|
-| Number Theory Essentials | Codebreaker | codebreaker — 🚧 **Wave 3** data/notebook on desk; [PROGRESS_WAVES.md](./PROGRESS_WAVES.md) → Wave 4–5; [brief](./CODEBREAKER_PORT_BRIEF.md) |
-| Calculus (Single Variable) | Cold Chain | cold-chain — 🚧 Wave 0–1 scaffold; [PROGRESS_WAVES](./PROGRESS_WAVES.md) · [brief](./COLD_CHAIN_PORT_BRIEF.md) |
-| Linear Algebra | Navigation | navigation — 🚧 Wave 0–1 scaffold; [PROGRESS_WAVES](./PROGRESS_WAVES.md) · [brief](./NAVIGATION_PORT_BRIEF.md) |
-| Pre-Calculus & Trigonometry | (second ship) | navigation or robotics-engineer |
+| Number Theory Essentials | Codebreaker | codebreaker — ✅ (Wave 5 shipped 2026-12-11; [brief](./CODEBREAKER_PORT_BRIEF.md)) |
+| Calculus (Single Variable) | Cold Chain | cold-chain — ✅ (Wave 5 shipped 2026-12-11) |
+| Linear Algebra | Navigation | navigation — ✅ (Wave 5 shipped 2026-12-11; D-057 film) |
+| Pre-Calculus & Trigonometry | Robotics Engineer (2nd ship) | **robotics-engineer** ✅ (Wave 5 shipped 2026-12-11; D-071) |
 
 ## Phase 3 — High branch reach (breadth)
 
-| Priority | ID | Title |
-|----------|-----|-------|
-| P1 | airplane-manufacturer | Airplane Manufacturer |
-| P2 | electoral-college | Electoral College |
-| P3 | gerrymandering | Gerrymandering |
-| P4 | family-trip | Family Trip |
-| P5 | wildfire | Wildfire |
+| Priority | ID | Title | Status |
+|----------|-----|-------|--------|
+| P1 | airplane-manufacturer | Airplane Manufacturer | ✅ Wave 5 shipped (D-071) |
+| P2 | electoral-college | Electoral College | ✅ Wave 5 shipped (D-071) |
+| P3 | gerrymandering | Gerrymandering | ✅ Wave 5 shipped (D-071) |
+| P4 | family-trip | Family Trip | ✅ Wave 5 shipped (D-071) |
+| P5 | wildfire | Wildfire | ✅ Wave 5 shipped (D-071) |
 
-## Phase 4 — Prob-stats depth (after Phase 1–3)
+## Phase 4 — Curriculum balance (after Phase 1–3)
 
-Archery Camp, Baseball Lineup, College Admissions, Urban Planner, Payroll / Payroll 2.0 — pick by pilot cohort interests.
+Backlog names originally listed for prob-stats depth: Archery Camp (`archery-camp`), Baseball Lineup (`baseball-lineup`), College Admissions (`college-admissions`), Urban Planner (`urban-planner`), Payroll (`payroll`) / Payroll 2.0 (`payroll-2-0`). Those ids exist in the published corpus and are **not** in the current 13.
+
+They mostly sit on branches that already have many Hero ships (pre-algebra, algebra-1, prob-stats, discrete). A balance wave instead targets remaining **hero_gap** cases on starved or thin branches:
+
+| ID | Title | Branch focus | Status |
+|----|-------|--------------|--------|
+| payroll-2-0 | Payroll 2.0 | Calculus (also Algebra 2, Prob-stats) | ✅ Built, machine green — awaiting principal sign-off (Wave 5); not Shipped |
+| nuclear-waste | Nuclear Waste | Calculus / Algebra 2 / Geometry | ✅ Built, machine green — awaiting principal sign-off (Wave 5); not Shipped |
+| house-plans | House Plans | Pre-Calculus & Trigonometry | ✅ Built, machine green — awaiting principal sign-off (Wave 5); not Shipped |
+| travel-planner | Travel Planner | Number Theory + Linear Algebra | ✅ Built, machine green — awaiting principal sign-off (Wave 5); not Shipped |
+| cinema | Cinema | Linear Algebra | ✅ Built, machine green — awaiting principal sign-off (Wave 5); not Shipped |
+
+`payroll` stays queued as the T2 sibling of Payroll 2.0. Phase 4 original names stay queued for a later interest-led wave. None of these five are in `shippedCases`.
 
 ## Corpus scale
 
@@ -53,3 +65,5 @@ Archery Camp, Baseball Lineup, College Admissions, Urban Planner, Payroll / Payr
 - Skill spine: 437 skills, all tagged in corpus — ports add **application**, not new spine rows.
 
 _Update this file when a case clears desk intake and `shippedCases` changes._
+
+_Code mirror (ordered queue + status): [`src/desk/portBacklog.ts`](../src/desk/portBacklog.ts) — keep in sync when order changes._

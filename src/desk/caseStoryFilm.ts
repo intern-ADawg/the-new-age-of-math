@@ -5,10 +5,21 @@
 
 import { atcPlaceGaps, atcTwistGaps, atcTwistText, atcFigureText } from "../components/film/atcFigures";
 import { actonPhotoFilmGaps } from "../data/actonFilm";
+import { airplaneManufacturerPhotoFilmGaps } from "../data/airplaneManufacturerFilm";
 import { codebreakerPhotoFilmGaps } from "../data/codebreakerFilm";
 import { coldChainPhotoFilmGaps } from "../data/coldChainFilm";
 import { coachPhotoFilmGaps } from "../data/coachFilm";
+import { electoralCollegePhotoFilmGaps } from "../data/electoralCollegeFilm";
+import { familyTripPhotoFilmGaps } from "../data/familyTripFilm";
+import { gerrymanderingPhotoFilmGaps } from "../data/gerrymanderingFilm";
 import { navigationPhotoFilmGaps } from "../data/navigationFilm";
+import { roboticsEngineerPhotoFilmGaps } from "../data/roboticsEngineerFilm";
+import { wildfirePhotoFilmGaps } from "../data/wildfireFilm";
+import { payroll20PhotoFilmGaps } from "../data/payroll20Film";
+import { nuclearWastePhotoFilmGaps } from "../data/nuclearWasteFilm";
+import { housePlansPhotoFilmGaps } from "../data/housePlansFilm";
+import { travelPlannerPhotoFilmGaps } from "../data/travelPlannerFilm";
+import { cinemaPhotoFilmGaps } from "../data/cinemaFilm";
 import type { IntakeStatus } from "./intakeChecklist";
 
 export type PhotoFilmCaseId =
@@ -17,7 +28,18 @@ export type PhotoFilmCaseId =
   | "acton-survey"
   | "codebreaker"
   | "cold-chain"
-  | "navigation";
+  | "navigation"
+  | "robotics-engineer"
+  | "airplane-manufacturer"
+  | "electoral-college"
+  | "gerrymandering"
+  | "family-trip"
+  | "wildfire"
+  | "payroll-2-0"
+  | "nuclear-waste"
+  | "house-plans"
+  | "travel-planner"
+  | "cinema";
 
 export function caseUsesPhotoFilmBar(caseId: string): caseId is PhotoFilmCaseId {
   return (
@@ -26,7 +48,18 @@ export function caseUsesPhotoFilmBar(caseId: string): caseId is PhotoFilmCaseId 
     caseId === "acton-survey" ||
     caseId === "codebreaker" ||
     caseId === "cold-chain" ||
-    caseId === "navigation"
+    caseId === "navigation" ||
+    caseId === "robotics-engineer" ||
+    caseId === "airplane-manufacturer" ||
+    caseId === "electoral-college" ||
+    caseId === "gerrymandering" ||
+    caseId === "family-trip" ||
+    caseId === "wildfire" ||
+    caseId === "payroll-2-0" ||
+    caseId === "nuclear-waste" ||
+    caseId === "house-plans" ||
+    caseId === "travel-planner" ||
+    caseId === "cinema"
   );
 }
 
@@ -52,6 +85,39 @@ export function photoFilmGaps(caseId: string): string[] {
   }
   if (caseId === "navigation") {
     return navigationPhotoFilmGaps();
+  }
+  if (caseId === "robotics-engineer") {
+    return roboticsEngineerPhotoFilmGaps();
+  }
+  if (caseId === "airplane-manufacturer") {
+    return airplaneManufacturerPhotoFilmGaps();
+  }
+  if (caseId === "electoral-college") {
+    return electoralCollegePhotoFilmGaps();
+  }
+  if (caseId === "gerrymandering") {
+    return gerrymanderingPhotoFilmGaps();
+  }
+  if (caseId === "family-trip") {
+    return familyTripPhotoFilmGaps();
+  }
+  if (caseId === "wildfire") {
+    return wildfirePhotoFilmGaps();
+  }
+  if (caseId === "payroll-2-0") {
+    return payroll20PhotoFilmGaps();
+  }
+  if (caseId === "nuclear-waste") {
+    return nuclearWastePhotoFilmGaps();
+  }
+  if (caseId === "house-plans") {
+    return housePlansPhotoFilmGaps();
+  }
+  if (caseId === "travel-planner") {
+    return travelPlannerPhotoFilmGaps();
+  }
+  if (caseId === "cinema") {
+    return cinemaPhotoFilmGaps();
   }
   return [];
 }

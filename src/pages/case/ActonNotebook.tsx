@@ -7,6 +7,8 @@ import {
 } from "../../cases/acton-survey/model";
 import { BarChart } from "../../components/Charts";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 
 type Props = {
   fields: Record<string, string>;
@@ -66,24 +68,23 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
   return (
     <section className={styles.section}>
       <h2>Notebook</h2>
-      <p className={styles.lede}>
-        This is a calculator, not an answer key. Type your numbers, then check. It will not tell you which option to choose.
-      </p>
+      <CaseTermGlossary caseId="acton-survey" />
+      <p className={styles.lede}><CaseTerms caseId="acton-survey" text="This is a calculator, not an answer key. Type your numbers, then check. It will not tell you which option to choose." /></p>
 
       <div className={styles.stepbox}>
-        <h4>Step 1 — D1: Population and sample</h4>
-        <p className={styles.goal}>State total population, target sample size, and percent of population.</p>
+        <h4><CaseTerms caseId="acton-survey" text="Step 1 — D1: Population and sample" /></h4>
+        <p className={styles.goal}><CaseTerms caseId="acton-survey" text={"State total population, target sample size, and percent of population."} /></p>
         <div className={styles.fields}>
           <label>
-            Total population
+            <CaseTerms caseId="acton-survey" text="Total population" />
             <input value={fields.d1_pop ?? ""} onChange={(e) => onField("d1_pop", e.target.value)} />
           </label>
           <label>
-            Target sample size n
+            <CaseTerms caseId="acton-survey" text="Target sample size n" />
             <input value={fields.d1_n ?? ""} onChange={(e) => onField("d1_n", e.target.value)} />
           </label>
           <label>
-            Percent of population
+            <CaseTerms caseId="acton-survey" text="Percent of population" />
             <input value={fields.d1_pct ?? ""} onChange={(e) => onField("d1_pct", e.target.value)} />
             <span>{marks.d1 ?? ""}</span>
           </label>
@@ -94,15 +95,12 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
       </div>
 
       <div className={styles.stepbox}>
-        <h4>Step 2 — D3: Simple random shutout risk</h4>
-        <p className={styles.goal}>
-          Pick three campuses of different sizes (e.g. Nᵢ = 12, 28, and 168 from Appendix B) and compute P(zero) for each
-          under n = 142.
-        </p>
+        <h4><CaseTerms caseId="acton-survey" text="Step 2 — D3: Simple random shutout risk" /></h4>
+        <p className={styles.goal}><CaseTerms caseId="acton-survey" text={"Pick three campuses of different sizes (e.g. Nᵢ = 12, 28, and 168 from Appendix B) and compute P(zero) for each under n = 142."} /></p>
         <BarChart
           items={shutoutChart}
           yLabel="P(zero) %"
-          note="Reference curve for four campus sizes — your three picks can differ."
+          note={<CaseTerms caseId="acton-survey" text="Reference curve for four campus sizes — your three picks can differ." />}
           color="#c9a227"
         />
         {([1, 2, 3] as const).map((i) => (
@@ -124,15 +122,15 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
       </div>
 
       <div className={styles.stepbox}>
-        <h4>Step 3 — D5: Total call-time comparison</h4>
+        <h4><CaseTerms caseId="acton-survey" text="Step 3 — D5: Total call-time comparison" /></h4>
         <p className={styles.goal}>
           {twistApplied
-            ? "Twist applied — coordination calls at 20 minutes (MA1 top of range)."
-            : "Base case — coordination calls at 15 minutes (MA1)."}
+            ? <CaseTerms caseId="acton-survey" text="Twist applied — coordination calls at 20 minutes (MA1 top of range)." />
+            : <CaseTerms caseId="acton-survey" text="Base case — coordination calls at 15 minutes (MA1)." />}
         </p>
         <div className={styles.fields}>
           <label>
-            Campuses reached under Option A
+            <CaseTerms caseId="acton-survey" text="Campuses reached under Option A" />
             <input value={fields.d5_reachedA ?? ""} onChange={(e) => onField("d5_reachedA", e.target.value)} />
           </label>
         </div>
@@ -141,12 +139,12 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
             <tr>
               <th />
               <th>Option A</th>
-              <th>Option B</th>
+              <th><CaseTerms caseId="acton-survey" text={"Option B"} /></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Learner-interview minutes</td>
+              <td><CaseTerms caseId="acton-survey" text={"Learner-interview minutes"} /></td>
               <td>
                 <input value={fields.d5_learnA ?? ""} onChange={(e) => onField("d5_learnA", e.target.value)} />
               </td>
@@ -155,7 +153,7 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
               </td>
             </tr>
             <tr>
-              <td>Guide-coordination minutes</td>
+              <td><CaseTerms caseId="acton-survey" text={"Guide-coordination minutes"} /></td>
               <td>
                 <input value={fields.d5_coordA ?? ""} onChange={(e) => onField("d5_coordA", e.target.value)} />
               </td>
@@ -164,7 +162,7 @@ export function ActonNotebook({ fields, marks, twistApplied, onField, onMark }: 
               </td>
             </tr>
             <tr>
-              <td>Total hours</td>
+              <td><CaseTerms caseId="acton-survey" text={"Total hours"} /></td>
               <td>
                 <input value={fields.d5_hoursA ?? ""} onChange={(e) => onField("d5_hoursA", e.target.value)} />
               </td>

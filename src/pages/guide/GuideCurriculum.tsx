@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { PortQueueTable } from "../../components/desk/PortQueueTable";
 import { CurriculumMapView } from "../../components/guide/CurriculumMapView";
+import { GuideCaseLibrary } from "../../components/guide/GuideCaseLibrary";
 import { api } from "../../lib/api";
 import styles from "./GuideCurriculum.module.css";
 
@@ -82,6 +84,7 @@ type MapData = {
     case_starved_branches: number;
     domain_starved_branches: number;
     corpus_cases: number;
+    approved_cases?: number;
     hero_shipped_total: number;
     spine_skills: number;
     spine_uncovered: number;
@@ -163,11 +166,14 @@ type ExplorerInterest = {
 };
 
 export function GuideCurriculum() {
+  const [searchParams] = useSearchParams();
   const [data, setData] = useState<MapData | null>(null);
   const [err, setErr] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "gaps">("all");
-  const [view, setView] = useState<"map" | "ops">("map");
+  const [view, setView] = useState<"map" | "ops">(() =>
+    searchParams.get("view") === "ops" ? "ops" : "map",
+  );
 
   useEffect(() => {
     api<MapData>("/api/guide/curriculum-map")
@@ -280,8 +286,17 @@ export function GuideCurriculum() {
 
       {view === "ops" && (
         <Fragment>
+      <section className={styles.section}>
+        <h2>Next ports</h2>
+        <p className={styles.sub}>
+          Human-ordered backlog (not the per-branch <strong>Rebuild queue</strong> below). Code mirror:{" "}
+          <code>src/desk/portBacklog.ts</code>. Process one-pager: <code>decisions/PORT_RUNBOOK.md</code>.
+        </p>
+        <PortQueueTable variant="guide" />
+      </section>
+
       <details className={styles.details}>
-        <summary>How to read this map</summary>
+        <summary>How to read this map (vs port backlog)</summary>
         {data.pedagogy && (
           <ul className={styles.pedagogy}>
             <li>{data.pedagogy.spine}</li>
@@ -290,6 +305,11 @@ export function GuideCurriculum() {
             <li>{data.pedagogy.branches}</li>
           </ul>
         )}
+        <p className={styles.sub}>
+          <strong>Port backlog</strong> table above is the ordered next-port list. Branch <strong>Rebuild queue</strong> rows below are corpus hero gaps
+          by math branch, not that list. Desk <strong>Not opened</strong> is an alphabetical corpus sample with pipeline
+          blockers/gaps.
+        </p>
         <CoverageRules rules={data.ensure_coverage} embedded />
       </details>
 
@@ -437,8 +457,11 @@ export function GuideCurriculum() {
         </Fragment>
       )}
 
+      <GuideCaseLibrary />
+
       <p className={styles.nav}>
-        <Link to="/guide">Guide operations</Link> · <Link to="/home">Hero desk</Link> · <Link to="/desk">Case desk</Link>
+        <Link to="/guide">Guide operations</Link> · <a href="#approved-case-library">Approved case library</a> ·{" "}
+        <Link to="/home">Hero desk</Link> · <Link to="/desk">Case desk</Link>
       </p>
     </div>
   );
@@ -662,6 +685,11 @@ function BranchDetail({ branch }: { branch: Branch }) {
                       {" "}
                       · <Link to={`/case/${c.case_id}`}>Hero route</Link>
                     </>
+                  ) : c.case_id ? (
+                    <>
+                      {" "}
+                      · <Link to={`/guide/library/${c.case_id}`}>Preview</Link>
+                    </>
                   ) : null}
                 </span>
               )}
@@ -687,6 +715,11 @@ function CaseRow({ c }: { c: BranchCase }) {
               {" "}
               · <Link to={`/case/${c.case_id}`}>Hero</Link>
             </>
+          ) : c.case_id ? (
+            <>
+              {" "}
+              · <Link to={`/guide/library/${c.case_id}`}>Preview</Link>
+            </>
           ) : null}
         </span>
       )}
@@ -699,7 +732,7 @@ function HeadlineStats({ h }: { h: NonNullable<MapData["headline"]> }) {
     <div className={styles.stats}>
       {[
         [h.branches, "branches"],
-        [h.corpus_cases, "corpus cases"],
+        [h.approved_cases ?? h.corpus_cases, "approved cases"],
         [h.hero_shipped_total, "in Hero 2.0"],
         [h.case_starved_branches, "case-starved"],
         [h.domain_starved_branches, "domain-starved"],

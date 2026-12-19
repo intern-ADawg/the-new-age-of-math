@@ -31,12 +31,15 @@ import {
   guideAssignCase,
   getLearnerConsent,
   saveLearnerConsent,
+  loadLearnerPathwayRows,
 } from "./db.js";
 import { corpusAvailable, readmodelSourceKind } from "./corpus.js";
 import { corpusMeta, suggestForUser } from "./studentSuggest.js";
 import { isGuide } from "./guideAuth.js";
 import { buildCurriculumMap } from "./curriculumMap.js";
+import { buildApprovedCaseLibrary, getApprovedCase } from "./approvedCaseLibrary.js";
 import { SHIPPED_CASES } from "./shippedCases.js";
+import { shapeLearnerPathway } from "./learnerPathway.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -116,6 +119,30 @@ app.get("/api/desk/story-audio/:id", requireAuth, (req, res) => {
     res.json({ clips: listStoryAudio(ROOT, req.params.id) });
   } catch (e) {
     res.status(400).json({ error: e instanceof Error ? e.message : "story audio failed" });
+  }
+});
+
+app.get("/api/desk/port-intake-gaps", requireAuth, async (_req, res) => {
+  try {
+    const { machineIntakeGapCountForCase } = await import("./caseAssignGate.js");
+    const { register } = await import("tsx/esm/api");
+    register();
+    const { PORT_BACKLOG_IDS } = await import("../src/desk/portBacklog.ts");
+    const gaps = {};
+    const signOffs = {};
+    for (const id of PORT_BACKLOG_IDS) {
+      gaps[id] = await machineIntakeGapCountForCase(id);
+      try {
+        const review = readReview(ROOT, id);
+        const answer = review?.answer;
+        signOffs[id] = answer === "yes" || answer === "not-yet" ? answer : "unset";
+      } catch {
+        signOffs[id] = "unset";
+      }
+    }
+    res.json({ gaps, signOffs });
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "port intake gaps failed" });
   }
 });
 
@@ -297,6 +324,31 @@ app.get("/api/guide/curriculum-map", requireAuth, requireGuide, (_req, res) => {
   }
 });
 
+app.get("/api/guide/case-library", requireAuth, requireGuide, (_req, res) => {
+  try {
+    res.json(buildApprovedCaseLibrary());
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "case library failed" });
+  }
+});
+
+app.get("/api/guide/case-library/:id", requireAuth, requireGuide, (req, res) => {
+  try {
+    const out = getApprovedCase(req.params.id);
+    if (!out.available) {
+      res.json(out);
+      return;
+    }
+    if (!out.case) {
+      res.status(404).json({ error: "That case is not in the approved library" });
+      return;
+    }
+    res.json(out);
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "case library lookup failed" });
+  }
+});
+
 app.get("/api/guide/exceptions", requireAuth, requireGuide, async (_req, res) => {
   try {
     res.json(await loadGuideExceptions());
@@ -323,9 +375,36 @@ app.get("/api/guide/dashboard", requireAuth, requireGuide, async (_req, res) => 
       })),
       submissions,
       corpus: corpusMeta(),
+      case_library: buildApprovedCaseLibrary(),
     });
   } catch (e) {
     res.status(500).json({ error: e instanceof Error ? e.message : "guide dashboard failed" });
+  }
+});
+
+app.get("/api/guide/learners/:learnerId", requireAuth, requireGuide, async (req, res) => {
+  try {
+    const rows = await loadLearnerPathwayRows(req.params.learnerId);
+    if (!rows) {
+      res.status(404).json({ error: "No profile for that child" });
+      return;
+    }
+    res.json(shapeLearnerPathway({ ...rows, audience: "guide" }));
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "learner profile failed" });
+  }
+});
+
+app.get("/api/student/pathway", requireAuth, async (req, res) => {
+  try {
+    const rows = await loadLearnerPathwayRows(req.userId);
+    if (!rows) {
+      res.status(404).json({ error: "No profile yet" });
+      return;
+    }
+    res.json(shapeLearnerPathway({ ...rows, audience: "hero" }));
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "pathway failed" });
   }
 });
 

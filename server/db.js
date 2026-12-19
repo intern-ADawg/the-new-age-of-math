@@ -101,6 +101,18 @@ export async function ensureSchema() {
     await db`
       ALTER TABLE assignments ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ
     `;
+    await db`
+      ALTER TABLE submissions ADD COLUMN IF NOT EXISTS guide_note TEXT
+    `;
+    await db`
+      ALTER TABLE submissions ADD COLUMN IF NOT EXISTS outcome JSONB
+    `;
+    await db`
+      ALTER TABLE submissions ADD COLUMN IF NOT EXISTS review_status TEXT
+    `;
+    await db`
+      ALTER TABLE submissions ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ
+    `;
   })();
   return ready;
 }
@@ -115,6 +127,25 @@ export const ASSIGNMENT_STATUSES = new Set([
   "complete",
 ]);
 
+/** Ensure every shipped Hero case has an assignment row (Wave 5 backfill on login). */
+export async function syncShippedAssignments(userId) {
+  await ensureSchema();
+  const db = getSql();
+  const { assertHeroCaseAssignable } = await import("./caseAssignGate.js");
+  for (const c of SHIPPED_CASES) {
+    try {
+      await assertHeroCaseAssignable(c.id);
+    } catch {
+      continue;
+    }
+    await db`
+      INSERT INTO assignments (clerk_user_id, case_id, case_title, status)
+      VALUES (${userId}, ${c.id}, ${c.title}, 'assigned')
+      ON CONFLICT (clerk_user_id, case_id) DO NOTHING
+    `;
+  }
+}
+
 export async function ensureLearner(userId, { displayName, email }) {
   await ensureSchema();
   const db = getSql();
@@ -127,19 +158,12 @@ export async function ensureLearner(userId, { displayName, email }) {
       email = COALESCE(${email || null}, learners.email),
       updated_at = now()
   `;
-  for (const c of SHIPPED_CASES) {
-    await db`
-      INSERT INTO assignments (clerk_user_id, case_id, case_title, status)
-      VALUES (${userId}, ${c.id}, ${c.title}, 'assigned')
-      ON CONFLICT (clerk_user_id, case_id) DO NOTHING
-    `;
-  }
+  await syncShippedAssignments(userId);
 }
 
 export async function assignCase(userId, caseId) {
-  if (!isShippedCaseId(caseId)) {
-    throw new Error("That case is not assignable yet");
-  }
+  const { assertHeroCaseAssignable } = await import("./caseAssignGate.js");
+  await assertHeroCaseAssignable(caseId);
   await ensureSchema();
   const meta = SHIPPED_CASES.find((c) => c.id === caseId);
   const db = getSql();
@@ -165,6 +189,8 @@ export async function buildStudentState(userId) {
     FROM learners WHERE clerk_user_id = ${userId}
   `;
   if (!learner) return null;
+
+  await syncShippedAssignments(userId);
 
   const assignments = await db`
     SELECT a.case_id, a.case_title, a.status, a.assigned_on, a.due_on,
@@ -290,6 +316,11 @@ export async function saveSubmission(userId, { caseId, pick, work, note }) {
     RETURNING id, created_at
   `;
   await patchProgress(userId, caseId, { submitted: true, decision: true, pick: pick || undefined });
+  await db`
+    UPDATE assignments SET status = 'submitted'
+    WHERE clerk_user_id = ${userId} AND case_id = ${caseId}
+      AND status IN ('assigned', 'in_progress', 'revise')
+  `;
   return rows[0];
 }
 
@@ -538,12 +569,61 @@ export async function confirmAssignmentOutcome(
     RETURNING *
   `;
   if (!rows.length) throw new Error("No assignment for that learner and case");
+  const stampedId = Number(outcome?.submission_id);
+  const target = Number.isInteger(stampedId) && stampedId > 0
+    ? await db`
+        SELECT id FROM submissions
+        WHERE id = ${stampedId} AND clerk_user_id = ${learnerId} AND case_id = ${caseId}
+      `
+    : await db`
+        SELECT id FROM submissions
+        WHERE clerk_user_id = ${learnerId} AND case_id = ${caseId}
+        ORDER BY created_at DESC, id DESC
+        LIMIT 1
+      `;
+  if (target.length) {
+    await db`
+      UPDATE submissions SET
+        guide_note = ${guideNote || null},
+        outcome = ${outcome ? JSON.stringify(outcome) : null}::jsonb,
+        review_status = ${nextStatus},
+        reviewed_at = now()
+      WHERE id = ${target[0].id}
+    `;
+  }
   await logDbEvent(guideId, {
     caseId,
     type: "guide_confirm",
-    payload: { learner_id: learnerId, status: nextStatus },
+    payload: { learner_id: learnerId, status: nextStatus, submission_id: target[0]?.id || null },
   });
   return rows[0];
+}
+
+export async function loadLearnerPathwayRows(userId) {
+  await ensureSchema();
+  const db = getSql();
+  const [learner] = await db`
+    SELECT clerk_user_id, display_name, email, weekly_goal, self_assessment
+    FROM learners WHERE clerk_user_id = ${userId}
+  `;
+  if (!learner) return null;
+  const assignments = await db`
+    SELECT
+      a.case_id, a.case_title, a.status, a.guide_note, a.outcome, a.provisional_feedback,
+      p.story, p.skill, p.notebook, p.decision, p.submitted, p.updated_at AS progress_updated_at
+    FROM assignments a
+    LEFT JOIN case_progress p
+      ON p.clerk_user_id = a.clerk_user_id AND p.case_id = a.case_id
+    WHERE a.clerk_user_id = ${userId}
+    ORDER BY a.assigned_on ASC, a.id ASC
+  `;
+  const submissions = await db`
+    SELECT id, case_id, pick, work, note, created_at, guide_note, outcome, review_status, reviewed_at
+    FROM submissions
+    WHERE clerk_user_id = ${userId}
+    ORDER BY created_at ASC, id ASC
+  `;
+  return { learner, assignments, submissions };
 }
 
 export async function saveLearnerConsent(userId, patch) {

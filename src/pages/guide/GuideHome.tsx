@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { SHIPPED_CASES } from "../../lib/shippedCases";
+import { GuideCaseLibrary, type ApprovedLibrary } from "../../components/guide/GuideCaseLibrary";
 import { api } from "../../lib/api";
 import styles from "./GuideHome.module.css";
 
@@ -65,6 +65,7 @@ type Dashboard = {
   learners: Learner[];
   submissions: Submission[];
   corpus: { available: boolean; branches?: { id: string; label: string }[]; clusters?: { id: string; label: string }[] };
+  case_library?: ApprovedLibrary;
 };
 
 const COUNT_LABELS: Record<string, string> = {
@@ -162,7 +163,7 @@ export function GuideHome() {
           provisional_feedback: sub.provisional_feedback ?? undefined,
           outcome:
             sub.outcome?.version === 1 && sub.outcome.criteria
-              ? sub.outcome
+              ? { ...sub.outcome, submission_id: sub.id, pick: sub.pick }
               : { pick: sub.pick, submission_id: sub.id },
         },
       });
@@ -263,6 +264,25 @@ export function GuideHome() {
       </p>
       {notice && <p className={styles.notice}>{notice}</p>}
       {err && <p className={styles.err}>{err}</p>}
+
+      <section className={styles.section} aria-label="Children">
+        <h2>Children</h2>
+        <p className={styles.sub}>
+          A profile is created when a child signs in. Open it for saved work, guide feedback, and each submit.
+        </p>
+        {data.learners.length === 0 ? (
+          <p className={styles.sub}>No child profiles yet.</p>
+        ) : (
+          <ul className={styles.list}>
+            {data.learners.map((l) => (
+              <li key={l.id}>
+                <Link to={`/guide/learner/${encodeURIComponent(l.id)}`}>{l.display_name}</Link>
+                {l.email ? <span className={styles.sub}> · {l.email}</span> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section className={styles.section} aria-label="Exception summary">
         <p className={styles.sub}>
@@ -521,14 +541,23 @@ export function GuideHome() {
               {suggestions.length === 0 && <li className={styles.sub}>No suggestions (corpus or interests).</li>}
             </ul>
             <p className={styles.sub}>
-              Shipped cases: {SHIPPED_CASES.map((c) => c.title).join(", ")}
+              Assign from the full approved library below. Only cases shipped in the Hero app can be
+              assigned.
             </p>
           </div>
         </div>
       </section>
 
+      <GuideCaseLibrary
+        library={data.case_library}
+        selectedLearner={selectedLearner}
+        assignBusy={busy}
+        onAssign={(caseId) => void assignCase(selectedLearner, caseId)}
+      />
+
       <p className={styles.sub}>
         <Link to="/guide/curriculum">Curriculum map</Link> (coverage vs dashboard.html) ·{" "}
+        <a href="#approved-case-library">Approved case library</a> ·{" "}
         <Link to="/home">Hero desk</Link> · <Link to="/desk">Case desk</Link>
       </p>
     </div>

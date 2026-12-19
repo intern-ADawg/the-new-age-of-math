@@ -1,5 +1,7 @@
 import { evaluateNavigation, evaluateNavigationTwist, navigationRiskPerMinuteSaved, nearNavigation } from "../../cases/navigation/model";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 
 type Props = {
   fields: Record<string, string>;
@@ -38,19 +40,18 @@ export function NavigationNotebook({ fields, marks, onField, onMark }: Props) {
   return (
     <section className={styles.section}>
       <h2>Notebook</h2>
-      <p className={styles.lede}>
-        D2 drive-time totals and D4 risk-per-minute context. Lower time is better — checks do not print which run wins.
-      </p>
+      <CaseTermGlossary caseId="navigation" />
+      <p className={styles.lede}><CaseTerms caseId="navigation" text="D2 drive-time totals and D4 risk-per-minute context. Lower time is better — checks do not print which run wins." /></p>
 
       <article className={styles.card}>
-        <h3>D2 — Base route (Route 9 open) — total seconds</h3>
+        <h3><CaseTerms caseId="navigation" text="D2 — Base route (Route 9 open) — total seconds" /></h3>
         <div className={styles.grid2}>
           <label>
-            Clean Run seconds
+            <CaseTerms caseId="navigation" text="Clean Run seconds" />
             <input value={fields.d2_timeA ?? ""} onChange={(e) => onField("d2_timeA", e.target.value)} />
           </label>
           <label>
-            Hot Run seconds
+            <CaseTerms caseId="navigation" text="Hot Run seconds" />
             <input value={fields.d2_timeB ?? ""} onChange={(e) => onField("d2_timeB", e.target.value)} />
           </label>
         </div>
@@ -61,14 +62,14 @@ export function NavigationNotebook({ fields, marks, onField, onMark }: Props) {
       </article>
 
       <article className={styles.card}>
-        <h3>Twist — Route 9 closed</h3>
+        <h3><CaseTerms caseId="navigation" text="Twist — Route 9 closed" /></h3>
         <div className={styles.grid2}>
           <label>
-            Clean Run seconds (twist)
+            <CaseTerms caseId="navigation" text="Clean Run seconds (twist)" />
             <input value={fields.twist_timeA ?? ""} onChange={(e) => onField("twist_timeA", e.target.value)} />
           </label>
           <label>
-            Hot Run seconds (twist)
+            <CaseTerms caseId="navigation" text="Hot Run seconds (twist)" />
             <input value={fields.twist_timeB ?? ""} onChange={(e) => onField("twist_timeB", e.target.value)} />
           </label>
         </div>
@@ -79,7 +80,7 @@ export function NavigationNotebook({ fields, marks, onField, onMark }: Props) {
       </article>
 
       <article className={styles.card}>
-        <h3>D4 — Risk per minute saved (context)</h3>
+        <h3><CaseTerms caseId="navigation" text="D4 — Risk per minute saved (context)" /></h3>
         <label>
           Dollars risked per minute saved ($)
           <input value={fields.d4_riskPerMin ?? ""} onChange={(e) => onField("d4_riskPerMin", e.target.value)} />

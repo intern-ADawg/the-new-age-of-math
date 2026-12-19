@@ -4,7 +4,6 @@
  */
 
 import {
-  NAVIGATION_FILM_ASSETS,
   NAVIGATION_OVERVIEW_BEAT_PHOTOS,
   NAVIGATION_TWIST_BEAT_PHOTOS,
 } from "../../data/navigationFilm";

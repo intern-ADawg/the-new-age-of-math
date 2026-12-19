@@ -1,0 +1,74 @@
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.case {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.caseHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.case h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.meta {
+  margin: 4px 0 0;
+  color: var(--muted, var(--sub));
+  font-size: 0.88rem;
+}
+
+.note {
+  margin: 10px 0 0;
+}
+
+.draft {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted, var(--sub));
+}
+
+.evidence {
+  display: block;
+  color: var(--muted, var(--sub));
+  font-weight: 400;
+}
+
+.criteria {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.rounds {
+  margin: 12px 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 12px;
+}
+
+.roundTitle {
+  margin: 0 0 4px;
+  font-weight: 650;
+}
+
+.work {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  font-family: var(--sans, inherit);
+  font-size: 0.88rem;
+}
+
+.empty {
+  color: var(--muted, var(--sub));
+}

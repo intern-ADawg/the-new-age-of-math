@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { CaseTerms } from "./TermText";
 import styles from "./Charts.module.css";
 
 export type BarItem = { label: string; value: number; display?: string };
@@ -7,7 +9,7 @@ type LineProps = {
   series: { name: string; color: string; values: number[] }[];
   xLabel: string;
   yLabel: string;
-  note: string;
+  note: ReactNode;
 };
 
 export function LineChart({ labels, series, xLabel, yLabel, note }: LineProps) {
@@ -28,7 +30,7 @@ export function LineChart({ labels, series, xLabel, yLabel, note }: LineProps) {
 
   return (
     <figure className={styles.figure}>
-      <svg viewBox={`0 0 ${w} ${h}`} className={styles.svg} role="img" aria-label={note}>
+      <svg viewBox={`0 0 ${w} ${h}`} className={styles.svg} role="img" aria-label={typeof note === "string" ? note : "Chart"}>
         {ticks.map((t) => (
           <g key={t}>
             <line
@@ -90,7 +92,7 @@ export function LineChart({ labels, series, xLabel, yLabel, note }: LineProps) {
 type BarProps = {
   items: BarItem[];
   yLabel: string;
-  note: string;
+  note: ReactNode;
   color?: string;
 };
 
@@ -111,7 +113,7 @@ export function BarChart({ items, yLabel, note, color = "#4338ca" }: BarProps) {
 
   return (
     <figure className={styles.figure}>
-      <svg viewBox={`0 0 ${w} ${h}`} className={styles.svg} role="img" aria-label={note}>
+      <svg viewBox={`0 0 ${w} ${h}`} className={styles.svg} role="img" aria-label={typeof note === "string" ? note : "Chart"}>
         <line x1={left} y1={top} x2={left} y2={top + innerH} stroke="#5b6472" />
         <line x1={left} y1={top + innerH} x2={w - right} y2={top + innerH} stroke="#5b6472" />
         {items.map((item, i) => {
@@ -162,8 +164,8 @@ export function UnitCard({
 }: {
   kicker: string;
   value: string;
-  unit: string;
-  detail: string;
+  unit: ReactNode;
+  detail: ReactNode;
 }) {
   return (
     <div className={styles.unit}>
@@ -186,7 +188,7 @@ export function StudentBars({ a, b }: { a: string; b: string }) {
         { label: "Your Option B", value: nb, display: money(nb) },
       ]}
       yLabel="Dollars you entered"
-      note="These bars are the two totals you typed. They are not a verdict, and they are not checked until you press Check."
+      note={<CaseTerms caseId="driving-age" text="These bars are the two totals you typed. They are not a verdict, and they are not checked until you press Check." />}
       color="#6d28d9"
     />
   );
@@ -252,7 +254,7 @@ type ScatterProps = {
   xTicks: number[];
   xLabel: string;
   yLabel: string;
-  note: string;
+  note: ReactNode;
   color?: string;
 };
 
@@ -272,10 +274,11 @@ export function ScatterChart({
       layout.yMin < 0 ? [layout.yMin, 0, layout.yMax / 2, layout.yMax] : [0, layout.yMax / 2, layout.yMax],
     ),
   ];
+  const noteLabel = typeof note === "string" ? note : "Scatter plot";
   const summary =
     points.length === 0
-      ? `${note} Horizontal axis ${xLabel}, ${xMin} through ${xMax}. Vertical axis ${yLabel}.`
-      : `${note} ${points.map((p) => `age ${p.x}: ${p.y}`).join(", ")}.`;
+      ? `${noteLabel} Horizontal axis ${xLabel}, ${xMin} through ${xMax}. Vertical axis ${yLabel}.`
+      : `${noteLabel} ${points.map((p) => `age ${p.x}: ${p.y}`).join(", ")}.`;
 
   return (
     <figure className={styles.figure}>
@@ -361,7 +364,7 @@ export function StudentScatter({ rates }: { rates: Record<number, string> }) {
       xTicks={[14, 15, 16, 17, 18, 19]}
       xLabel="Age (years)"
       yLabel="Deaths per 100,000 people"
-      note={note}
+      note={<CaseTerms caseId="driving-age" text={note} />}
     />
   );
 }

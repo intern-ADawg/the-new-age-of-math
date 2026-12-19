@@ -25,6 +25,7 @@ import {
 } from "../../data/codebreakerDilemma";
 import { CODEBREAKER_STORY, CODEBREAKER_TWIST } from "../../data/codebreakerStory";
 import styles from "./CaseWork.module.css";
+import { CaseTerms } from "../../components/TermText";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -38,7 +39,6 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-/** Phase 2 port (D-050). Not assignable until Wave 5 desk intake + ops gate pass. */
 export function CodebreakerWork({ review = false }: { review?: boolean }) {
   const { user, isLoaded } = useUser();
   const learnerName =
@@ -130,7 +130,7 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to={review ? "/desk" : "/home"}>
             ← {review ? "Case desk" : "Home"}
           </Link>
-          <p className={styles.meta}>HS · Number Theory Essentials · Tier T3 · Port in progress</p>
+          <p className={styles.meta}><CaseTerms caseId="codebreaker" text="HS · Number Theory Essentials · Tier T3" /></p>
           <h1>Case Study: Codebreaker</h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>James Charmichael · Agent 008</span>
@@ -138,18 +138,6 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
           </div>
         </div>
       </header>
-      {!review && (
-        <div className={styles.portBanner} role="status">
-          <div className={styles.portBannerInner}>
-            <strong>Not assignable — Wave 5 ops gate not cleared.</strong>
-            <span>
-              {" "}
-              Story film, warm-up, twist narration, data, notebook, and Submit (Neon in dev) are on this rebuild.
-              Guides cannot assign until principal sign-off and shippedCases — not faked here.
-            </span>
-          </div>
-        </div>
-      )}
       <nav className={styles.tabs} aria-label="Case chapters">
         <div className={styles.tabsInner}>
           {TABS.map((item) => (
@@ -169,7 +157,7 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>The story</h2>
           <p className={styles.lede}>
-            Play the story — Rieterpark, Klaus, and London&apos;s zero-error standard before the cipher arithmetic.
+            <CaseTerms caseId="codebreaker" text="Play the story — Rieterpark, Klaus, and London's zero-error standard before the cipher arithmetic." />
           </p>
           <StoryVideo
             seed="codebreaker"
@@ -187,8 +175,7 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>Skill warm-up</h2>
           <p className={styles.lede}>
-            Four drills on factorial, scientific notation, permutation, and per-character accuracy — skills for D1–D3 and D7,
-            without Appendix C answers or a cipher pick.
+            <CaseTerms caseId="codebreaker" text="Four drills on factorial, scientific notation, permutation, and per-character accuracy — skills for D1–D3 and D7, without Appendix C answers or a cipher pick." />
           </p>
           <CaseWarmup
             caseId="codebreaker"
@@ -204,24 +191,28 @@ export function CodebreakerWork({ review = false }: { review?: boolean }) {
           <h2>The dilemma</h2>
           <div className={styles.card}>
             <h3 style={{ margin: "0 0 10px", fontSize: "1.05rem" }}>London vs Klaus</h3>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{CODEBREAKER_LONDON_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{CODEBREAKER_KLAUS_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{CODEBREAKER_METRIC_LAYERS}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{CODEBREAKER_NOT_DECIDING}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_LONDON_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_KLAUS_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_METRIC_LAYERS} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_NOT_DECIDING} /></p>
             <h3 style={{ margin: "16px 0 8px", fontSize: "1.05rem" }}>London&apos;s decision fork</h3>
             <p className={styles.lede} style={{ marginBottom: 10 }}>
-              {CODEBREAKER_DECISION_QUESTION}
+              <CaseTerms caseId="codebreaker" text={CODEBREAKER_DECISION_QUESTION} />
             </p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{CODEBREAKER_DESIGN_QUESTION}</p>
-            <p style={{ margin: 0, fontSize: "0.88rem" }}>{CODEBREAKER_STAKES_MATH}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_DESIGN_QUESTION} /></p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}><CaseTerms caseId="codebreaker" text={CODEBREAKER_STAKES_MATH} /></p>
           </div>
           <h3>Why the metric choice matters before the arithmetic</h3>
           <ul className={styles.implications}>
             {CODEBREAKER_WHY_MATH_MATTERS.map((line) => (
-              <li key={line.slice(0, 40)}>{line}</li>
+              <li key={line.slice(0, 40)}>
+                <CaseTerms caseId="codebreaker" text={line} />
+              </li>
             ))}
           </ul>
-          <p className={styles.lede}>Record which cipher you lean toward for studio discussion. This tab does not grade you.</p>
+          <p className={styles.lede}>
+            <CaseTerms caseId="codebreaker" text="Record which cipher you lean toward for studio discussion. This tab does not grade you." />
+          </p>
           <div className={styles.grid2}>
             <article className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}>
               <button type="button" className={styles.choose} onClick={() => setPick("A")}>

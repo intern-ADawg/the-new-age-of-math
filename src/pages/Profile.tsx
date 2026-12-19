@@ -1,9 +1,11 @@
 import { useUser } from "@clerk/react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { ConsentR5 } from "../components/ConsentR5";
 import { JourneyInterests } from "../components/JourneyInterests";
+import { LearnerPathway, type PathwayCase } from "../components/LearnerPathway";
 import { getCase } from "../data/cases";
+import { api } from "../lib/api";
 import { useStudent } from "../lib/StudentContext";
 import styles from "./Profile.module.css";
 
@@ -12,6 +14,22 @@ export function Profile() {
   const { state, setGoal, loading } = useStudent();
   const [goal, setGoalDraft] = useState("");
   const [flash, setFlash] = useState("");
+  const [pathway, setPathway] = useState<PathwayCase[] | null>(null);
+  const [pathwayErr, setPathwayErr] = useState("");
+
+  useEffect(() => {
+    let cancel = false;
+    api<{ cases: PathwayCase[] }>("/api/student/pathway")
+      .then((data) => {
+        if (!cancel) setPathway(data.cases);
+      })
+      .catch((e) => {
+        if (!cancel) setPathwayErr(e instanceof Error ? e.message : "Could not load saved work");
+      });
+    return () => {
+      cancel = true;
+    };
+  }, []);
 
   if (loading || !state) {
     return <p className={styles.sub}>Loading journey…</p>;
@@ -111,6 +129,22 @@ export function Profile() {
           </button>
         </form>
         {flash && <p className={styles.sub}>{flash}</p>}
+      </motion.section>
+
+      <motion.section
+        className={styles.card}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.12 }}
+        style={{ marginTop: 16 }}
+      >
+        <h2>Saved work</h2>
+        <p className={styles.sub}>
+          Each submit stays on this profile. When your guide reviews a round, that note stays with the round.
+        </p>
+        {pathwayErr && <p className={styles.sub}>{pathwayErr}</p>}
+        {pathway === null && !pathwayErr && <p className={styles.sub}>Loading saved work…</p>}
+        {pathway && <LearnerPathway cases={pathway} audience="hero" />}
       </motion.section>
 
       <ConsentR5 />

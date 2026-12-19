@@ -13,6 +13,8 @@ import {
   CODEBREAKER_SOURCES,
 } from "../../data/codebreakerCase";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseSourceLink, CaseTerms } from "../../components/TermText";
 
 function glossary(label: string) {
   return CODEBREAKER_GLOSSARY.find((t) => t.label === label);
@@ -33,12 +35,9 @@ export function CodebreakerData() {
   return (
     <section className={styles.section}>
       <h2>Data</h2>
-      <p className={styles.lede}>
-        Appendix A–D tables and modeling conventions for D1–D8. Read message lengths and encoding rules here — this tab
-        does not print which cipher wins D8.
-      </p>
+      <p className={styles.lede}><CaseTerms caseId="codebreaker" text="Appendix A–D tables and modeling conventions for D1–D8. Read message lengths and encoding rules here — this tab does not print which cipher wins D8." /></p>
 
-      <h3>Appendix C — Required messages</h3>
+      <h3><CaseTerms caseId="codebreaker" text="Appendix C — Required messages" /></h3>
       <ul>
         {CODEBREAKER_APPENDIX_MESSAGES.map((line) => (
           <li key={line}>
@@ -48,30 +47,27 @@ export function CodebreakerData() {
       </ul>
 
       <div className={styles.chartBlock}>
-        <h3>Handwritten character load (Convention 2 + 3)</h3>
-        <p className={styles.lede}>
-          Representative multiplier × letter values (Option A) versus 1:1 plaintext length (Option B). Totals feed D4
-          and D7 — not the D8 pick.
-        </p>
+        <h3><CaseTerms caseId="codebreaker" text="Handwritten character load (Convention 2 + 3)" /></h3>
+        <p className={styles.lede}><CaseTerms caseId="codebreaker" text="Representative multiplier × letter values (Option A) versus 1:1 plaintext length (Option B). Totals feed D4 and D7 — not the D8 pick." /></p>
         <BarChart
           items={chartItems.map((c) => ({ label: c.label, value: c.value }))}
           yLabel="Chars — Option A"
-          note={`Option B totals: ${rows.map((r) => r.charsB).join(" + ")} = ${totals.totalCharsB} characters.`}
+          note={<CaseTerms caseId="codebreaker" text={`Option B totals: ${rows.map((r) => r.charsB).join(" + ")} = ${totals.totalCharsB} characters.`} />}
           color="#1a3a5c"
         />
       </div>
 
       <details className={styles.details} open>
-        <summary>Appendix A — Letter-value table</summary>
+        <summary><CaseTerms caseId="codebreaker" text={"Appendix A — Letter-value table"} /></summary>
         <div className={styles.inner}>
           <div className={styles.scroll}>
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th>Letter</th>
-                  <th>Value</th>
-                  <th>Letter</th>
-                  <th>Value</th>
+                  <th><CaseTerms caseId="codebreaker" text={"Letter"} /></th>
+                  <th><CaseTerms caseId="codebreaker" text={"Value"} /></th>
+                  <th><CaseTerms caseId="codebreaker" text={"Letter"} /></th>
+                  <th><CaseTerms caseId="codebreaker" text={"Value"} /></th>
                 </tr>
               </thead>
               <tbody>
@@ -94,14 +90,14 @@ export function CodebreakerData() {
       </details>
 
       <details className={styles.details} open>
-        <summary>Appendix D — Modeling conventions</summary>
+        <summary><CaseTerms caseId="codebreaker" text={"Appendix D — Modeling conventions"} /></summary>
         <div className={styles.inner}>
           <table className={styles.table}>
             <thead>
               <tr>
                 <th>#</th>
-                <th>Convention</th>
-                <th>Stated value</th>
+                <th><CaseTerms caseId="codebreaker" text={"Convention"} /></th>
+                <th><CaseTerms caseId="codebreaker" text={"Stated value"} /></th>
               </tr>
             </thead>
             <tbody>
@@ -109,9 +105,13 @@ export function CodebreakerData() {
                 <tr key={row.id}>
                   <td>{row.id}</td>
                   <td>
-                    {row.id === 4 && conv4 ? <Term entry={conv4}>{row.name}</Term> : row.name}
+                    {row.id === 4 && conv4 ? (
+                      <Term entry={conv4}>{row.name}</Term>
+                    ) : (
+                      <CaseTerms caseId="codebreaker" text={row.name} />
+                    )}
                   </td>
-                  <td>{row.value}</td>
+                  <td><CaseTerms caseId="codebreaker" text={row.value} /></td>
                 </tr>
               ))}
             </tbody>
@@ -119,7 +119,8 @@ export function CodebreakerData() {
           <p className={styles.goal}>
             {kerck ? (
               <>
-                Convention 1 uses <Term entry={kerck}>Kerckhoffs</Term> — count keys as if the cipher type is known.
+                Convention 1 uses <Term entry={kerck}>Kerckhoffs</Term> — count keys as if the{" "}
+                <CaseTerms caseId="codebreaker" text="cipher" /> type is known.
               </>
             ) : null}{" "}
             Twist reading ties to <Term entry={freq!}>Frequency analysis</Term> in Appendix E, not to a notebook winner
@@ -129,13 +130,13 @@ export function CodebreakerData() {
       </details>
 
       <details className={styles.details}>
-        <summary>Place photographs (geography only)</summary>
+        <summary><CaseTerms caseId="codebreaker" text={"Place photographs (geography only)"} /></summary>
         <div className={styles.inner}>
           <div className={styles.photoGrid}>
             {CODEBREAKER_IMAGES.map((img) => (
               <figure key={img.src} className={styles.figure}>
                 <img src={img.src} alt={img.alt} loading="lazy" />
-                <figcaption>{img.caption}</figcaption>
+                <figcaption><CaseTerms caseId="codebreaker" text={img.caption} /></figcaption>
               </figure>
             ))}
           </div>
@@ -143,21 +144,20 @@ export function CodebreakerData() {
       </details>
 
       <details className={styles.details}>
-        <summary>Sources</summary>
+        <summary><CaseTerms caseId="codebreaker" text={"Sources"} /></summary>
         <div className={styles.inner}>
           <ul>
             {CODEBREAKER_SOURCES.map((s) => (
               <li key={s.id}>
                 [{s.id}]{" "}
-                <a href={s.href} target="_blank" rel="noreferrer">
-                  {s.label}
-                </a>{" "}
-                — {s.note}
+                <CaseSourceLink caseId="codebreaker" text={s.label} href={s.href} />{" "}
+                — <CaseTerms caseId="codebreaker" text={s.note} />
               </li>
             ))}
           </ul>
         </div>
       </details>
+          <CaseTermGlossary caseId="codebreaker" />
     </section>
   );
 }

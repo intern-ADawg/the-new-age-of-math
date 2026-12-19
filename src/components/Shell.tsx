@@ -54,15 +54,29 @@ export function Shell() {
                   <>
                     <NavLink
                       to="/guide"
-                      className={({ isActive }) => (isActive ? "active" : undefined)}
+                      end
+                      className={({ isActive }) =>
+                        isActive && !location.hash ? "active" : undefined
+                      }
                     >
                       Guide
                     </NavLink>
                     <NavLink
                       to="/guide/curriculum"
+                      end
                       className={({ isActive }) => (isActive ? "active" : undefined)}
                     >
                       Curriculum
+                    </NavLink>
+                    <NavLink
+                      to="/guide#approved-case-library"
+                      className={() =>
+                        location.pathname === "/guide" && location.hash === "#approved-case-library"
+                          ? "active"
+                          : undefined
+                      }
+                    >
+                      Library
                     </NavLink>
                   </>
                 )}

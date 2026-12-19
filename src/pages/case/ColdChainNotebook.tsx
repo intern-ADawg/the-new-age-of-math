@@ -1,5 +1,7 @@
 import { COLD_CHAIN_PARAMS, evaluateColdChainTwist, expectedColdChainBase, nearColdChain } from "../../cases/cold-chain/model";
 import styles from "./CaseWork.module.css";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 
 type Props = {
   fields: Record<string, string>;
@@ -31,24 +33,22 @@ export function ColdChainNotebook({ fields, marks, onField, onMark }: Props) {
   return (
     <section className={styles.section}>
       <h2>Notebook</h2>
-      <p className={styles.lede}>
-        Stepped checks for D4 in-spec dose totals and twist recomputation. Checks use sensitivity_model rules — they do not tell
-        you which order to pick.
-      </p>
+      <CaseTermGlossary caseId="cold-chain" />
+      <p className={styles.lede}><CaseTerms caseId="cold-chain" text="Stepped checks for D4 in-spec dose totals and twist recomputation. Checks use sensitivity_model rules — they do not tell you which order to pick." /></p>
 
       <article className={styles.card}>
-        <h3>D4 — In-spec doses (base route)</h3>
+        <h3><CaseTerms caseId="cold-chain" text="D4 — In-spec doses (base route)" /></h3>
         <p style={{ fontSize: "0.9rem", color: "var(--sub)" }}>
-          Opening cost {COLD_CHAIN_PARAMS.opening_cost_h} h · volumes from Appendix D ({COLD_CHAIN_PARAMS.vol_per_dose_cm3}{" "}
+          <CaseTerms caseId="cold-chain" text="Opening cost" /> {COLD_CHAIN_PARAMS.opening_cost_h} h · volumes from Appendix D ({COLD_CHAIN_PARAMS.vol_per_dose_cm3}{" "}
           cm³/dose).
         </p>
         <div className={styles.grid2}>
           <label>
-            Order A in-spec doses
+            Order A <CaseTerms caseId="cold-chain" text="in-spec" /> doses
             <input value={fields.d4_inSpecA ?? ""} onChange={(e) => onField("d4_inSpecA", e.target.value)} />
           </label>
           <label>
-            Order B in-spec doses
+            Order B <CaseTerms caseId="cold-chain" text="in-spec" /> doses
             <input value={fields.d4_inSpecB ?? ""} onChange={(e) => onField("d4_inSpecB", e.target.value)} />
           </label>
         </div>
@@ -59,15 +59,17 @@ export function ColdChainNotebook({ fields, marks, onField, onMark }: Props) {
       </article>
 
       <article className={styles.card}>
-        <h3>Twist — After bridge detour</h3>
-        <p style={{ fontSize: "0.9rem", color: "var(--sub)" }}>Motorcycle stops get +{COLD_CHAIN_PARAMS.twist_detour_h} h — excursions only.</p>
+        <h3><CaseTerms caseId="cold-chain" text="Twist — After bridge detour" /></h3>
+        <p style={{ fontSize: "0.9rem", color: "var(--sub)" }}>
+          Motorcycle stops get +{COLD_CHAIN_PARAMS.twist_detour_h} h — <CaseTerms caseId="cold-chain" text="excursions" /> only.
+        </p>
         <div className={styles.grid2}>
           <label>
-            Order A in-spec (twist)
+            Order A <CaseTerms caseId="cold-chain" text="in-spec" /> (twist)
             <input value={fields.twist_inSpecA ?? ""} onChange={(e) => onField("twist_inSpecA", e.target.value)} />
           </label>
           <label>
-            Order B in-spec (twist)
+            Order B <CaseTerms caseId="cold-chain" text="in-spec" /> (twist)
             <input value={fields.twist_inSpecB ?? ""} onChange={(e) => onField("twist_inSpecB", e.target.value)} />
           </label>
         </div>

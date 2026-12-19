@@ -15,6 +15,7 @@ export function DualRoleBar() {
       <span className={styles.links}>
         <Link to="/guide">Operations</Link>
         <Link to="/guide/curriculum">Curriculum map</Link>
+        <Link to="/guide#approved-case-library">Case library</Link>
         <Link to="/home">Hero desk</Link>
       </span>
     </div>

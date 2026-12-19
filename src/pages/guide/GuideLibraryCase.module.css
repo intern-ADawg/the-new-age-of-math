@@ -1,0 +1,44 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin: 0 0 8px;
+}
+
+.page h1 {
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+
+.sub {
+  font-size: 0.88rem;
+  color: var(--sub);
+  margin: 0 0 8px;
+}
+
+.nav {
+  margin: 12px 0 16px;
+  font-size: 0.9rem;
+}
+
+.err {
+  color: var(--bad);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 480px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}

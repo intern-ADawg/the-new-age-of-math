@@ -10,6 +10,8 @@ import {
 import { StudentBars, StudentScatter } from "../../components/Charts";
 import { CaseWarmup } from "../../components/CaseWarmup";
 import { CoachDrawer } from "../../components/CoachDrawer";
+import { CaseTermGlossary } from "../../components/CaseTermGlossary";
+import { CaseTerms } from "../../components/TermText";
 import { StoryVideo } from "../../components/StoryVideo";
 import { COACH_STEPS } from "../../data/drivingAgeCoach";
 import { NOTEBOOK } from "../../data/drivingAgeNotebook";
@@ -254,11 +256,13 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to="/home">
             ← Home
           </Link>
-          <p className={styles.meta}>MS · Math · Case Study · Statistics</p>
+          <p className={styles.meta}><CaseTerms caseId="driving-age" text="MS · Math · Case Study · Statistics" /></p>
           <h1>Case Study: Driving Age</h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>State Legislator</span>
-            <span className={styles.pill}>Scatter · Fit · Slope</span>
+            <span className={styles.pill}>
+              <CaseTerms caseId="driving-age" text="Scatter · Fit · Slope" />
+            </span>
             <span className={styles.pill}>
               {pick ? `Current pick: ${pick}` : "No pick yet"}
             </span>
@@ -371,14 +375,17 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
           <h2>
             <span className={styles.badge}>5</span> Working Notebook
           </h2>
+          <CaseTermGlossary caseId="driving-age" />
           <p className={styles.goal}>
             Enter your numbers, then Check — it won’t tell you which option to choose.
           </p>
 
           <div className={styles.stepbox}>
-            <h4>Step 1 — Transcribe scatterplot data (D1)</h4>
+            <h4>
+              <CaseTerms caseId="driving-age" text="Step 1 — Transcribe scatterplot data (D1)" />
+            </h4>
             <p className={styles.goal}>
-              Copy Appendix B ages 14–19 into the boxes. The scatter plot updates as you type.
+              <CaseTerms caseId="driving-age" text="Copy Appendix B ages 14–19 into the boxes. The scatter plot updates as you type." />
             </p>
             {[14, 15, 16, 17, 18, 19].map((age) => (
               <div className={styles.fields} key={age}>
@@ -403,18 +410,24 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
           </div>
 
           <div className={styles.stepbox}>
-            <h4>Step 2 — Line of best fit predictions (D2)</h4>
+            <h4>
+              <CaseTerms caseId="driving-age" text="Step 2 — Line of best fit predictions (D2)" />
+            </h4>
             <p className={styles.goal}>
-              Read m and b off your graph; predict rates at 15.5 and 18 with y = mx + b.
+              <CaseTerms caseId="driving-age" text="Read m and b off your graph; predict rates at 15.5 and 18 with y = mx + b." />
             </p>
             <div className={styles.fields}>
-              <label>Slope (m)</label>
+              <label>
+                <CaseTerms caseId="driving-age" text="Slope (m)" />
+              </label>
               <input
                 type="number"
                 value={d2.m}
                 onChange={(e) => setD2({ ...d2, m: e.target.value })}
               />
-              <label>Y-intercept (b)</label>
+              <label>
+                <CaseTerms caseId="driving-age" text="Y-intercept (b)" />
+              </label>
               <input
                 type="number"
                 value={d2.b}
@@ -446,8 +459,12 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
           </div>
 
           <div className={styles.stepbox}>
-            <h4>Step 3 — Second equation from two points (D3)</h4>
-            <p className={styles.goal}>Pick any two Appendix B rows; show your slope & intercept math.</p>
+            <h4>
+              <CaseTerms caseId="driving-age" text="Step 3 — Second equation from two points (D3)" />
+            </h4>
+            <p className={styles.goal}>
+              <CaseTerms caseId="driving-age" text="Pick any two Appendix B rows; show your slope & intercept math." />
+            </p>
             <div className={styles.fields}>
               <label>Point 1 age</label>
               <input
@@ -477,13 +494,17 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
               />
             </div>
             <div className={styles.fields}>
-              <label>{NOTEBOOK.slopeLabel}</label>
+              <label>
+                <CaseTerms caseId="driving-age" text={NOTEBOOK.slopeLabel} />
+              </label>
               <input
                 type="number"
                 value={d3.m}
                 onChange={(e) => setD3({ ...d3, m: e.target.value })}
               />
-              <label>{NOTEBOOK.interceptLabel}</label>
+              <label>
+                <CaseTerms caseId="driving-age" text={NOTEBOOK.interceptLabel} />
+              </label>
               <input
                 type="number"
                 value={d3.b}
@@ -501,10 +522,10 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
           </div>
 
           <div className={styles.stepbox}>
-            <h4>{NOTEBOOK.d4Title}</h4>
-            <p className={styles.goal}>{NOTEBOOK.d4Goal}</p>
+            <h4><CaseTerms caseId="driving-age" text={NOTEBOOK.d4Title} /></h4>
+            <p className={styles.goal}><CaseTerms caseId="driving-age" text={NOTEBOOK.d4Goal} /></p>
             <div className={styles.slider}>
-              <span>Chauffeuring miles/year (MA1)</span>
+              <span><CaseTerms caseId="driving-age" text="Chauffeuring miles/year (MA1)" /></span>
               <input
                 type="range"
                 min={1000}

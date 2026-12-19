@@ -8,7 +8,7 @@
 
 import type { DeskP7Run } from "./atcP7";
 import { deskP7Run } from "./atcP7Record";
-import { effectiveProbeCode } from "./probeOverlay";
+import { deskProbeOverlayActive, effectiveProbeCode } from "./probeOverlay";
 import { checkState, numberIssues, type DeskDraft, type ProbeCode, type ScreenId } from "./rules";
 
 export type MarkStatus = "pass" | "not-yet" | "gap" | "not-measured";
@@ -181,7 +181,7 @@ function probeMark(
 ): Mark {
   const copy = PROBE_COPY[id];
   const base = { id, group: "Tier 2" as const, screen: "check" as const, label: copy.label, rule: copy.rule };
-  if (checkState(draft) !== "stored" || !draft.probes || code === null) {
+  if (checkState(draft) !== "stored" || !deskProbeOverlayActive(draft) || code === null) {
     const stale = checkState(draft) === "stale";
     return {
       ...base,

@@ -23,6 +23,7 @@ import { NAVIGATION_STORY, NAVIGATION_TWIST } from "../../data/navigationStory";
 import { NavigationData } from "./NavigationData";
 import { NavigationNotebook } from "./NavigationNotebook";
 import styles from "./CaseWork.module.css";
+import { CaseTerms } from "../../components/TermText";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -36,7 +37,6 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-/** Phase 2 port. Not assignable until Wave 5 ops gate pass. */
 export function NavigationWork({ review = false }: { review?: boolean }) {
   const { user, isLoaded } = useUser();
   const learnerName =
@@ -128,7 +128,7 @@ export function NavigationWork({ review = false }: { review?: boolean }) {
           <Link className={styles.back} to={review ? "/desk" : "/home"}>
             ← {review ? "Case desk" : "Home"}
           </Link>
-          <p className={styles.meta}>MS · Linear Algebra branch · Tier T2 · Port in progress</p>
+          <p className={styles.meta}><CaseTerms caseId="navigation" text="MS · Linear Algebra branch · Tier T2" /></p>
           <h1>Case Study: Navigation</h1>
           <div className={styles.pillbar}>
             <span className={styles.pill}>Filberto · Modus City cab</span>
@@ -136,18 +136,6 @@ export function NavigationWork({ review = false }: { review?: boolean }) {
           </div>
         </div>
       </header>
-      {!review && (
-        <div className={styles.portBanner} role="status">
-          <div className={styles.portBannerInner}>
-            <strong>Not assignable — Wave 5 ops gate not cleared.</strong>
-            <span>
-              {" "}
-              Story film, warm-up, data, notebook, twist narration, and Submit (Neon in dev) are on this rebuild.
-              shippedCases and library P7 wait on principal sign-off — not faked here.
-            </span>
-          </div>
-        </div>
-      )}
       <nav className={styles.tabs} aria-label="Case chapters">
         <div className={styles.tabsInner}>
           {TABS.map((item) => (
@@ -194,12 +182,12 @@ export function NavigationWork({ review = false }: { review?: boolean }) {
         <section className={styles.section}>
           <h2>The dilemma</h2>
           <div className={styles.card}>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{NAV_RACHEL_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}>{NAV_ENFORCEMENT_CONTEXT}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}>{NAV_NOT_DECIDING}</p>
-            <p className={styles.lede}>{NAV_DECISION_QUESTION}</p>
-            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}>{NAV_DESIGN_QUESTION}</p>
-            <p style={{ margin: 0, fontSize: "0.88rem" }}>{NAV_STAKES_MATH}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="navigation" text={NAV_RACHEL_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem" }}><CaseTerms caseId="navigation" text={NAV_ENFORCEMENT_CONTEXT} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "var(--sub)" }}><CaseTerms caseId="navigation" text={NAV_NOT_DECIDING} /></p>
+            <p className={styles.lede}><CaseTerms caseId="navigation" text={NAV_DECISION_QUESTION} /></p>
+            <p style={{ margin: "0 0 10px", fontSize: "0.92rem", color: "var(--sub)" }}><CaseTerms caseId="navigation" text={NAV_DESIGN_QUESTION} /></p>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}><CaseTerms caseId="navigation" text={NAV_STAKES_MATH} /></p>
           </div>
           <div className={styles.grid2}>
             <article className={`${styles.option} ${pick === "A" ? styles.picked : ""}`}>

@@ -18,7 +18,8 @@ export function ladder(draft: DeskDraft): Step[] {
   const current = checkState(draft) === "stored";
   const blockers = current ? draft.check?.blockers : undefined;
   const probes = current ? draft.probes : null;
-  const tally = probes ? probeTally(draft) : { recorded: 0, fails: 0 };
+  const probeOverlay = current && (probes !== null || draft.check);
+  const tally = probeOverlay ? probeTally(draft) : { recorded: 0, fails: 0 };
   const started = draft.hook.trim().length > 0;
 
   return [
@@ -50,10 +51,16 @@ export function ladder(draft: DeskDraft): Step[] {
     {
       id: "probes",
       label: "Tier 2 probes",
-      state: !probes ? "not-recorded" : tally.fails > 0 || tally.recorded < 7 ? "open" : "done",
-      detail: !probes
-        ? "No probes are recorded. A probe that was not run is not a pass."
-        : `${tally.recorded} of 7 recorded, ${tally.fails} FAIL.`,
+      state:
+        !probeOverlay || tally.recorded === 0
+          ? "not-recorded"
+          : tally.fails > 0 || tally.recorded < 7
+            ? "open"
+            : "done",
+      detail:
+        !probeOverlay || tally.recorded === 0
+          ? "No probes are recorded. A probe that was not run is not a pass."
+          : `${tally.recorded} of 7 recorded, ${tally.fails} FAIL.`,
     },
     {
       id: "published",
