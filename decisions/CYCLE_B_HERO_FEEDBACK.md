@@ -42,5 +42,7 @@ Server
 - [x] API + tests for hero-safe outcome and payload merge  
 - [x] Shared `CaseSubmitPanel` on all `*Work.tsx` submit tabs  
 - [x] Notebook autosave + workflow bar on reference cases (driving-age, wildfire, payroll-2-0)  
-- [ ] Browser UAT on local + deploy URL  
+- [x] Browser UAT on local (`wildfire`, `payroll-2-0`)  
+- [x] Deploy bundle on https://the-new-age-of-math-smoky.vercel.app (`db: ok`)  
+- [ ] T2 confirm round-trip UAT (guide confirm → Hero sees criteria) — not walked this cycle  
 - [ ] Principal sign-off not required for this track (assessment UI only)
