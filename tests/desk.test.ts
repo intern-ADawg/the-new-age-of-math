@@ -995,8 +995,8 @@ describe("where the case is", () => {
 });
 
 describe("port backlog manifest", () => {
-  it("lists thirteen registry ids and the Phase 4 balance next queue", () => {
-    assert.equal(PORT_BACKLOG_SHIPPED_IDS.length, 13);
+  it("lists eighteen registry ids and empty Phase 4 next queue", () => {
+    assert.equal(PORT_BACKLOG_SHIPPED_IDS.length, 18);
     assert.deepEqual(PORT_BACKLOG_SHIPPED_IDS, [
       "driving-age",
       "air-traffic-controller",
@@ -1011,29 +1011,28 @@ describe("port backlog manifest", () => {
       "gerrymandering",
       "family-trip",
       "wildfire",
-    ]);
-    assert.equal(SHIPPED_CASES.length, 13);
-    for (const row of SHIPPED_CASES) {
-      assert.ok(CASES.some((c) => c.id === row.id), `Hero catalog meta missing for ${row.id}`);
-    }
-    assert.deepEqual(PORT_BACKLOG_NEXT_QUEUE_IDS, [
       "payroll-2-0",
       "nuclear-waste",
       "house-plans",
       "travel-planner",
       "cinema",
     ]);
+    assert.equal(SHIPPED_CASES.length, 18);
+    for (const row of SHIPPED_CASES) {
+      assert.ok(CASES.some((c) => c.id === row.id), `Hero catalog meta missing for ${row.id}`);
+    }
+    assert.deepEqual(PORT_BACKLOG_NEXT_QUEUE_IDS, []);
     assert.equal(portBacklogStatus("robotics-engineer"), "in_registry");
     assert.equal(portBacklogStatus("robotics-engineer", 0), "awaiting_signoff");
     assert.equal(portBacklogStatus("robotics-engineer", 0, "unset"), "awaiting_signoff");
     assert.equal(portBacklogStatus("robotics-engineer", 0, "not-yet"), "awaiting_signoff");
     assert.equal(portBacklogStatus("robotics-engineer", 0, "yes"), "shipped");
     assert.equal(portBacklogStatus("robotics-engineer", 2, "yes"), "in_registry");
-    assert.equal(PORT_IN_PROGRESS.length, 5);
+    assert.equal(PORT_IN_PROGRESS.length, 0);
     assert.equal(isPortInProgressCaseId("robotics-engineer"), false);
-    assert.equal(isPortInProgressCaseId("payroll-2-0"), true);
-    assert.equal(isShippedCaseId("payroll-2-0"), false);
-    assert.equal(isShippedCaseId("cinema"), false);
+    assert.equal(isPortInProgressCaseId("payroll-2-0"), false);
+    assert.equal(isShippedCaseId("payroll-2-0"), true);
+    assert.equal(isShippedCaseId("cinema"), true);
     assert.equal(isShippedCaseId("robotics-engineer"), true);
   });
 
@@ -1085,9 +1084,10 @@ describe("port backlog manifest", () => {
     assert.equal(portBacklogStatus("airplane-manufacturer", 0), "awaiting_signoff");
     assert.equal(portBacklogStatus("airplane-manufacturer", 0, "yes"), "shipped");
     assert.match(PORT_QUEUE_META["robotics-engineer"].nextAction, /Pilot assign/i);
-    assert.equal(portBacklogStatus("payroll-2-0"), "in_progress");
-    assert.equal(portBacklogStatus("cinema", 0, "yes"), "in_progress");
-    assert.equal(portBacklogHref("payroll-2-0", "in_progress"), "/desk/library/payroll-2-0");
+    assert.equal(portBacklogStatus("payroll-2-0"), "in_registry");
+    assert.equal(portBacklogStatus("payroll-2-0", 0), "awaiting_signoff");
+    assert.equal(portBacklogStatus("cinema", 0, "yes"), "shipped");
+    assert.equal(portBacklogHref("payroll-2-0", "awaiting_signoff"), "/desk/library/payroll-2-0");
     assert.equal(portBacklogHref("robotics-engineer", "awaiting_signoff"), "/desk/library/robotics-engineer");
   });
 });
@@ -1172,8 +1172,8 @@ function assertBalanceBuilt(caseId: string, pageFile: string, film: string) {
   assert.doesNotMatch(page, /Port in progress \(MB2-12\)/);
   assert.doesNotMatch(page, /not wired yet/);
   assert.doesNotMatch(page, /Wave 3\+/);
-  assert.equal(isShippedCaseId(caseId), false);
-  assert.equal(isPortInProgressCaseId(caseId), true);
+  assert.equal(isShippedCaseId(caseId), true);
+  assert.equal(isPortInProgressCaseId(caseId), false);
   assert.equal(hasDrivingAgeFormat(caseId), true);
   assert.ok(libraryProof(caseId));
   const portProof = portDeskProof(caseId);
@@ -1183,8 +1183,8 @@ function assertBalanceBuilt(caseId: string, pageFile: string, film: string) {
   assert.equal(checkState(portProof!.draft), "stored");
   const ctx = gradeDilemmaContext(dilemmaContextBundle(caseId));
   assert.equal(ctx.status, "pass", ctx.detail);
-  assert.equal(portBacklogStatus(caseId), "in_progress");
-  assert.equal(portBacklogStatus(caseId, 0, "yes"), "in_progress");
+  assert.equal(portBacklogStatus(caseId), "in_registry");
+  assert.equal(portBacklogStatus(caseId, 0, "yes"), "shipped");
   assert.deepEqual(photoFilmGaps(caseId), []);
   assert.equal(photoFilmIntakeStatus(caseId).status, "pass");
   assert.equal(caseUsesPhotoFilmBar(caseId), true);
@@ -1192,23 +1192,23 @@ function assertBalanceBuilt(caseId: string, pageFile: string, film: string) {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const clips = listStoryAudio(repoRoot, caseId);
   assert.equal(machineIntakeGapCount(caseId, clips), 0, `${caseId} machine intake should be green`);
-  assert.equal(portBacklogStatus(caseId, 0), "in_progress");
+  assert.equal(portBacklogStatus(caseId, 0), "awaiting_signoff");
 }
 
 describe("Phase 4 balance builds", () => {
-  it(sevenCaseTestTitle("payroll-2-0", "built player stays in progress until sign-off"), () => {
+  it(sevenCaseTestTitle("payroll-2-0", "Wave 5 shipped after principal sign-off"), () => {
     assertBalanceBuilt("payroll-2-0", "Payroll20Work.tsx", "payroll-2-0");
   });
-  it(sevenCaseTestTitle("nuclear-waste", "built player stays in progress until sign-off"), () => {
+  it(sevenCaseTestTitle("nuclear-waste", "Wave 5 shipped after principal sign-off"), () => {
     assertBalanceBuilt("nuclear-waste", "NuclearWasteWork.tsx", "nuclear-waste");
   });
-  it(sevenCaseTestTitle("house-plans", "built player stays in progress until sign-off"), () => {
+  it(sevenCaseTestTitle("house-plans", "Wave 5 shipped after principal sign-off"), () => {
     assertBalanceBuilt("house-plans", "HousePlansWork.tsx", "house-plans");
   });
-  it(sevenCaseTestTitle("travel-planner", "built player stays in progress until sign-off"), () => {
+  it(sevenCaseTestTitle("travel-planner", "Wave 5 shipped after principal sign-off"), () => {
     assertBalanceBuilt("travel-planner", "TravelPlannerWork.tsx", "travel-planner");
   });
-  it(sevenCaseTestTitle("cinema", "built player stays in progress until sign-off"), () => {
+  it(sevenCaseTestTitle("cinema", "Wave 5 shipped after principal sign-off"), () => {
     assertBalanceBuilt("cinema", "CinemaWork.tsx", "cinema");
   });
 });

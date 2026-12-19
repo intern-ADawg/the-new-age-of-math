@@ -1,0 +1,39 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  font-size: 0.9rem;
+}
+
+.save {
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.save[data-state="saved"] {
+  color: var(--good, #15803d);
+}
+
+.save[data-state="error"] {
+  color: var(--bad);
+}
+
+.nudge {
+  margin: 0;
+  color: var(--ink);
+  flex: 1 1 200px;
+}
+
+.checks {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sub);
+  white-space: nowrap;
+}

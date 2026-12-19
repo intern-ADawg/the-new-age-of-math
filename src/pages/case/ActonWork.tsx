@@ -27,6 +27,7 @@ import { ActonData } from "./ActonData";
 import { ActonNotebook } from "./ActonNotebook";
 import styles from "./CaseWork.module.css";
 import { CaseTerms } from "../../components/TermText";
+import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -326,20 +327,16 @@ export function ActonWork({ review = false }: { review?: boolean }) {
       )}
 
       {tab === "submit" && (
-        <section className={styles.section}>
-          <h2>Submit</h2>
-          <p className={styles.lede}>
-            {receipt
-              ? `Submitted. Receipt #${receipt}. Your guide will confirm the outcome.`
-              : "Submit your pick and notebook work. Provisional feedback stays guide-only until calibration (PRD R3)."}
-          </p>
-          {err && <p className={styles.err}>{err}</p>}
-          {!review && !receipt && (
-            <button type="button" className={styles.btn} disabled={busy} onClick={() => void submitWork()}>
-              {busy ? "Sending…" : "Submit to guide"}
-            </button>
-          )}
-        </section>
+        <CaseSubmitPanel
+          caseId="acton-survey"
+          review={review}
+          pick={pick}
+          receipt={receipt}
+          busy={busy}
+          err={err}
+          onSubmit={() => void submitWork()}
+          onClearReceipt={() => setReceipt(null)}
+        />
       )}
     </div>
   );

@@ -65,12 +65,12 @@ export const UAT_WALKS: UatWalk[] = [
   {
     caseId: "wildfire",
     played: true,
-    note: "Browser 11 Dec 2026 /case/wildfire: Story beat 0 played (NIFC briefing photo, drift, overview-0 voice). Previous, Next, and 1.25× exercised. Beat 1 is a Guard helicopter. Twist wildfire-twist: San Fernando vista then smoke column (twist-0/twist-1). Warm-up and empty notebook present. No deployment winner on frames.",
+    note: "Browser 11 Dec 2026 /case/wildfire: Story beat 0 played (NIFC briefing photo, drift, overview-0 voice). Previous, Next, and 1.25× exercised. Beat 1 is a Guard helicopter. Twist wildfire-twist: San Fernando vista then smoke column (twist-0/twist-1). Warm-up and empty notebook present. No deployment winner on frames. Cycle B (19 Dec 2026): Notebook workflow bar + autosave; dilemma pick A; Submit CaseSubmitPanel with T2 copy; receipt #1 and 'With your guide' waiting (no T1 leak).",
   },
   {
     caseId: "payroll-2-0",
     played: true,
-    note: "Browser 17 Dec 2026 /desk/library/payroll-2-0 and /case/payroll-2-0: Story beat 0 played (Nashville skyline, drift, overview-0 voice). Previous, Next, and 1.25× exercised. Twist payroll-2-0-twist: exhibition booth (twist-0). Warm-up, data tables with term hover and sources, notebook intermediate steps with no winner. Intake 10/10 Pass; Yes / Not yet / Sign off enabled (principal did not save yes).",
+    note: "Browser 17 Dec 2026 /desk/library/payroll-2-0 and /case/payroll-2-0: Story beat 0 played (Nashville skyline, drift, overview-0 voice). Previous, Next, and 1.25× exercised. Twist payroll-2-0-twist: exhibition booth (twist-0). Warm-up, data tables with term hover and sources, notebook intermediate steps with no winner. Intake 10/10 Pass; Yes / Not yet / Sign off enabled (principal did not save yes). Cycle B (19 Dec 2026): Notebook workflow bar on balance scaffold; shared Submit panel (submit not re-walked).",
   },
   {
     caseId: "nuclear-waste",

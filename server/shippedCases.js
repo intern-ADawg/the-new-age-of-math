@@ -79,16 +79,40 @@ export const SHIPPED_CASES = [
     route: "/case/wildfire",
     studentSubmit: true,
   },
+  {
+    id: "payroll-2-0",
+    title: "Payroll 2.0",
+    route: "/case/payroll-2-0",
+    studentSubmit: true,
+  },
+  {
+    id: "nuclear-waste",
+    title: "Nuclear Waste",
+    route: "/case/nuclear-waste",
+    studentSubmit: true,
+  },
+  {
+    id: "house-plans",
+    title: "House Plans",
+    route: "/case/house-plans",
+    studentSubmit: true,
+  },
+  {
+    id: "travel-planner",
+    title: "Travel Planner",
+    route: "/case/travel-planner",
+    studentSubmit: true,
+  },
+  {
+    id: "cinema",
+    title: "Cinema",
+    route: "/case/cinema",
+    studentSubmit: true,
+  },
 ];
 
 /** Desk rebuild in progress — not assignable until intake + ops gate pass. */
-export const PORT_IN_PROGRESS = [
-  { id: "payroll-2-0", title: "Payroll 2.0", route: "/case/payroll-2-0" },
-  { id: "nuclear-waste", title: "Nuclear Waste", route: "/case/nuclear-waste" },
-  { id: "house-plans", title: "House Plans", route: "/case/house-plans" },
-  { id: "travel-planner", title: "Travel Planner", route: "/case/travel-planner" },
-  { id: "cinema", title: "Cinema", route: "/case/cinema" },
-];
+export const PORT_IN_PROGRESS = [];
 
 const BY_ID = new Map(SHIPPED_CASES.map((c) => [c.id, c]));
 const PORT_BY_ID = new Map(PORT_IN_PROGRESS.map((c) => [c.id, c]));

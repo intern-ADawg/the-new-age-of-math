@@ -24,6 +24,7 @@ import { FamilyTripData } from "./FamilyTripData";
 import { FamilyTripNotebook } from "./FamilyTripNotebook";
 import styles from "./CaseWork.module.css";
 import { CaseTerms } from "../../components/TermText";
+import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -221,22 +222,16 @@ export function FamilyTripWork({ review = false }: { review?: boolean }) {
         </section>
       )}
       {tab === "submit" && (
-        <section className={styles.section}>
-          <h2>Submit</h2>
-          <p className={styles.lede}>
-            {review
-              ? "Desk review mode does not submit student work."
-              : receipt
-                ? `Submitted. Receipt #${receipt}.`
-                : "Submit your pick and notebook work. Assignments stay blocked until Wave 5 ship."}
-          </p>
-          {err && <p className={styles.err}>{err}</p>}
-          {!review && !receipt && (
-            <button type="button" className={styles.btn} disabled={busy} onClick={() => void submitWork()}>
-              {busy ? "Sending…" : "Submit to guide"}
-            </button>
-          )}
-        </section>
+        <CaseSubmitPanel
+          caseId="family-trip"
+          review={review}
+          pick={pick}
+          receipt={receipt}
+          busy={busy}
+          err={err}
+          onSubmit={() => void submitWork()}
+          onClearReceipt={() => setReceipt(null)}
+        />
       )}
     </div>
   );

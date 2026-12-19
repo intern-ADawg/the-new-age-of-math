@@ -11,6 +11,7 @@ import { CaseWarmup } from "../../components/CaseWarmup";
 import { CoachDrawer } from "../../components/CoachDrawer";
 import { CaseTermGlossary } from "../../components/CaseTermGlossary";
 import { CaseTerms } from "../../components/TermText";
+import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
 import { StoryVideo } from "../../components/StoryVideo";
 import { Term } from "../../components/Term";
 import termStyles from "../../components/Term.module.css";
@@ -543,26 +544,16 @@ export function CoachWork({ review = false }: { review?: boolean }) {
       )}
 
       {tab === "submit" && (
-        <section className={styles.section}>
-          <h2>Submit</h2>
-          <p className={styles.lede}>
-            {review
-              ? "This review does not submit student work."
-              : receipt
-                ? `Submitted. Receipt #${receipt}. Your guide will confirm the outcome.`
-                : "Submit your pick and notebook work. Provisional feedback stays guide-only until calibration (PRD R3)."}
-          </p>
-          {!review && !receipt && (
-            <>
-              {err ? (
-                <p style={{ color: "var(--bad)", fontWeight: 700, marginTop: 12 }}>{err}</p>
-              ) : null}
-              <button type="button" className={styles.btnGold} disabled={busy} onClick={() => void submitWork()}>
-                {busy ? "Submitting…" : "Submit this case"}
-              </button>
-            </>
-          )}
-        </section>
+        <CaseSubmitPanel
+          caseId="a-coachs-dilemma"
+          review={review}
+          pick={pick}
+          receipt={receipt}
+          busy={busy}
+          err={err}
+          onSubmit={() => void submitWork()}
+          onClearReceipt={() => setReceipt(null)}
+        />
       )}
     </div>
   );

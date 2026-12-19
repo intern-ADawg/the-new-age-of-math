@@ -14,7 +14,7 @@ export function workSummary(work) {
   return parts.join("\n");
 }
 
-function publicOutcome(outcome) {
+export function publicOutcome(outcome) {
   if (!outcome || outcome.version !== 1 || !outcome.criteria) return null;
   const criteria = {};
   for (const [key, row] of Object.entries(outcome.criteria)) {

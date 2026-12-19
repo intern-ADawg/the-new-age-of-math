@@ -80,7 +80,7 @@ Assignment status (legacy enum, do not fork): `assigned` → `in_progress` → `
 |------|----------|---------|--------|
 | **T0** | Hero | Coach, warm-up, notebook nudges | Built |
 | **T1** | Guide only | Provisional K1–K6 + evidence quotes + stuck/events context | Stub only |
-| **T2** | Hero | Confirmed rubric + `guide_note` from **`outcome`** | Not built |
+| **T2** | Hero | Confirmed rubric + `guide_note` from **`outcome`** | Built (Cycle B — `CaseSubmitPanel` + `/api/student/case/:caseId/feedback`) |
 | **T3** | Hero | R5 narrative: fields explored, cases + choice, growth, “still wondering” | Not built |
 | **T4** | Hero | Careers/focus hints (readmodel labels); unlock **≥ 2** reviewed cases + reviewed self-assessment (D-045) | Not built |
 | **T5** | Hero | Top `suggest_cases` on `/home`; guide may override assign | Built (gated on corpus + SA) |
@@ -273,7 +273,7 @@ Hero UI reads **`outcome`** + **`guide_note`**, not `provisional_feedback`, unle
 | Cycle | Deliverable | Hero |
 |-------|-------------|------|
 | **A** | Grader + guide review UI + structured confirm + tests + DATA_RECORDS | — |
-| **B** | T2 confirmed feedback view | Yes |
+| **B** | T2 confirmed feedback view | Yes — in-case Submit tab + Profile pathway |
 | **C** | `buildLearnerInsights` + guide aggregates | — |
 | **D** | T3 profile narrative | Yes |
 | **E** | Calibration + T4 careers/focus | Yes |

@@ -46,7 +46,11 @@ export function hydrateProgressFromServer(assignments: ServerAssignmentProgress[
 /** Persist journey locally and to Neon (when signed in). */
 export async function syncProgress(
   caseId: string,
-  patch: Partial<CaseJourney> & { pick?: string | null; submitted?: boolean },
+  patch: Partial<CaseJourney> & {
+    pick?: string | null;
+    submitted?: boolean;
+    payload?: Record<string, unknown>;
+  },
 ) {
   patchCaseJourney(caseId, patch);
   try {

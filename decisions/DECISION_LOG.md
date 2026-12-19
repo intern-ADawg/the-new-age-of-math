@@ -520,6 +520,18 @@ Principal sequencing (D-016): guide work after cases. No new surrogate vote; imp
 
 **Outcome:** built pending `npm run test:desk` green.
 
+## Cycle B Hero feedback (D-075) — 2026-12-19
+
+**Question:** Where to persist notebook-in-progress feedback and how Heroes see T2 after guide confirm without leaking T1?
+
+**Evidence:** FEEDBACK_ASSESSMENT_SPEC §5.2 `case_progress` / `assignments.outcome`; D-065 Cycle B primary; existing `learnerPathway.publicOutcome`; Wave 5 cases share `*Work.tsx` submit pattern.
+
+**Action (engineering — no surrogate raters this slice):** Merge `case_progress.payload` on PATCH; autosave `notebook_draft` from notebook tabs; `GET /api/student/case/:caseId/feedback` for hero-safe assignment state; shared `CaseSubmitPanel` + `NotebookWorkflowBar`. Provisional feedback remains guide-only.
+
+| ID | Question | Outcome |
+|---|---|---|
+| D-075 | Notebook workflow + Hero T2 submit surface | **Built** — see `decisions/CYCLE_B_HERO_FEEDBACK.md` |
+
 ## Next-wave curriculum balance (D-074) — 2026-12-12
 
 **Plan:** Type scope/process; size moderate (reversible scaffolds); tier Standard. **Deciding facts:** remaining hero_gap cases per branch; Phase 4 named ids; D-058 Wave 0–2 cap of 5. **Output:** recommendation + Wave 0–2 scaffolds, not shippedCases. **Rater votes:** not run (not found). Do not treat this row as a three-rater decision.

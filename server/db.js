@@ -262,6 +262,12 @@ export async function patchProgress(userId, caseId, patch) {
   const cur = (
     await db`SELECT * FROM case_progress WHERE clerk_user_id = ${userId} AND case_id = ${caseId}`
   )[0];
+  const prevPayload =
+    cur?.payload && typeof cur.payload === "object" && !Array.isArray(cur.payload) ? cur.payload : {};
+  const nextPayload =
+    patch.payload !== undefined && patch.payload !== null && typeof patch.payload === "object"
+      ? { ...prevPayload, ...patch.payload }
+      : prevPayload;
   const next = {
     story: patch.story ?? cur?.story ?? false,
     skill: patch.skill ?? cur?.skill ?? false,
@@ -270,7 +276,7 @@ export async function patchProgress(userId, caseId, patch) {
     decision: patch.decision ?? cur?.decision ?? false,
     submitted: patch.submitted ?? cur?.submitted ?? false,
     pick: patch.pick ?? cur?.pick ?? null,
-    payload: patch.payload ?? cur?.payload ?? {},
+    payload: nextPayload,
   };
   await db`
     INSERT INTO case_progress (
@@ -597,6 +603,62 @@ export async function confirmAssignmentOutcome(
     payload: { learner_id: learnerId, status: nextStatus, submission_id: target[0]?.id || null },
   });
   return rows[0];
+}
+
+export async function getHeroCaseFeedback(userId, caseId) {
+  await ensureSchema();
+  const db = getSql();
+  const { publicOutcome } = await import("./learnerPathway.js");
+  const [assignment] = await db`
+  SELECT case_id, case_title, status, guide_note, outcome, reviewed_at
+  FROM assignments
+  WHERE clerk_user_id = ${userId} AND case_id = ${caseId}
+  `;
+  if (!assignment) return null;
+  const [progress] = await db`
+    SELECT story, skill, read_chapters, notebook, decision, submitted, pick, payload, updated_at
+    FROM case_progress
+    WHERE clerk_user_id = ${userId} AND case_id = ${caseId}
+  `;
+  const submissions = await db`
+    SELECT id, pick, created_at, review_status, reviewed_at
+    FROM submissions
+    WHERE clerk_user_id = ${userId} AND case_id = ${caseId}
+    ORDER BY created_at DESC, id DESC
+    LIMIT 5
+  `;
+  const official =
+    assignment.status === "reviewed" ||
+    assignment.status === "complete" ||
+    assignment.status === "revise";
+  const latest = submissions[0] || null;
+  return {
+    case_id: assignment.case_id,
+    case_title: assignment.case_title,
+    status: assignment.status,
+    guide_note: official ? assignment.guide_note || null : null,
+    outcome: official ? publicOutcome(assignment.outcome) : null,
+    reviewed_at: official ? assignment.reviewed_at : null,
+    progress: progress
+      ? {
+          story: !!progress.story,
+          skill: !!progress.skill,
+          notebook: !!progress.notebook,
+          decision: !!progress.decision,
+          submitted: !!progress.submitted,
+          pick: progress.pick,
+          notebook_draft:
+            progress.payload && typeof progress.payload === "object"
+              ? progress.payload.notebook_draft ?? null
+              : null,
+          updated_at: progress.updated_at,
+        }
+      : null,
+    latest_submission: latest
+      ? { id: String(latest.id), pick: latest.pick, created_at: latest.created_at }
+      : null,
+    submission_count: submissions.length,
+  };
 }
 
 export async function loadLearnerPathwayRows(userId) {

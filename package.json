@@ -11,7 +11,7 @@
     "lint": "oxlint",
     "sync:readmodel": "node scripts/sync-readmodel.mjs",
     "verify:deploy": "node scripts/verify-deploy-env.mjs",
-    "test:desk": "tsx --test tests/desk.test.ts && node --test tests/desk-store.test.js tests/review-store.test.js tests/case-page.test.js tests/corpus-root.test.js tests/shipped-cases.test.js tests/suggest-cases.test.js tests/exceptions.test.js tests/guide-exceptions.test.js tests/curriculum-map.test.js tests/approved-case-library.test.js tests/data-stores.test.js tests/grader.test.js tests/learner-pathway.test.js",
+    "test:desk": "tsx --test tests/desk.test.ts && node --test tests/desk-store.test.js tests/review-store.test.js tests/case-page.test.js tests/corpus-root.test.js tests/shipped-cases.test.js tests/suggest-cases.test.js tests/exceptions.test.js tests/guide-exceptions.test.js tests/curriculum-map.test.js tests/approved-case-library.test.js tests/data-stores.test.js tests/grader.test.js tests/learner-pathway.test.js tests/hero-case-feedback.test.js tests/notebook-workflow.test.js",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "preview": "vite preview",

@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/react";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { api } from "../../lib/api";
 import { logEvent as writeEvent } from "../../lib/events";
@@ -24,6 +24,10 @@ import { WildfireData } from "./WildfireData";
 import { WildfireNotebook } from "./WildfireNotebook";
 import styles from "./CaseWork.module.css";
 import { CaseTerms } from "../../components/TermText";
+import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
+import { NotebookWorkflowBar } from "../../components/NotebookWorkflowBar";
+import { useNotebookDraft } from "../../hooks/useNotebookDraft";
+import { summarizeNotebookMarks } from "../../lib/notebookWorkflow";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -54,6 +58,20 @@ export function WildfireWork({ review = false }: { review?: boolean }) {
   const [err, setErr] = useState("");
   const [receipt, setReceipt] = useState<string | null>(progress.receiptId ?? null);
   const step = WILDFIRE_CASE_STEPS[tab === "overview" ? "overview" : tab];
+  const notebookDraft = useMemo(() => ({ fields, marks }), [fields, marks]);
+  const onHydrate = useCallback((draft: Record<string, unknown>) => {
+    if (draft.fields && typeof draft.fields === "object") {
+      setFields(draft.fields as Record<string, string>);
+    }
+    if (draft.marks && typeof draft.marks === "object") {
+      setMarks(draft.marks as Record<string, string>);
+    }
+  }, []);
+  const { saveState, savedAt } = useNotebookDraft("wildfire", notebookDraft, {
+    enabled: !review,
+    onHydrate,
+  });
+  const checkSummary = useMemo(() => summarizeNotebookMarks(marks), [marks]);
 
   function onField(id: string, value: string) {
     setFields((current) => ({ ...current, [id]: value }));
@@ -200,7 +218,18 @@ export function WildfireWork({ review = false }: { review?: boolean }) {
         </section>
       )}
       {tab === "data" && <WildfireData />}
-      {tab === "notebook" && <WildfireNotebook fields={fields} marks={marks} onField={onField} onMark={markField} />}
+      {tab === "notebook" && (
+        <>
+          <NotebookWorkflowBar
+            caseId="wildfire"
+            saveState={saveState}
+            savedAt={savedAt}
+            checks={checkSummary}
+            pick={pick}
+          />
+          <WildfireNotebook fields={fields} marks={marks} onField={onField} onMark={markField} />
+        </>
+      )}
       {tab === "twist" && (
         <section className={styles.section}>
           <h2>Twist</h2>
@@ -223,22 +252,17 @@ export function WildfireWork({ review = false }: { review?: boolean }) {
         </section>
       )}
       {tab === "submit" && (
-        <section className={styles.section}>
-          <h2>Submit</h2>
-          <p className={styles.lede}>
-            {review
-              ? "Desk review mode does not submit student work."
-              : receipt
-                ? `Submitted. Receipt #${receipt}.`
-                : "Submit your pick and notebook work. Assignments stay blocked until Wave 5 ship."}
-          </p>
-          {err && <p className={styles.err}>{err}</p>}
-          {!review && !receipt && (
-            <button type="button" className={styles.btn} disabled={busy} onClick={() => void submitWork()}>
-              {busy ? "Sending…" : "Submit to guide"}
-            </button>
-          )}
-        </section>
+        <CaseSubmitPanel
+          caseId="wildfire"
+          review={review}
+          pick={pick}
+          receipt={receipt}
+          busy={busy}
+          err={err}
+          onSubmit={() => void submitWork()}
+          onClearReceipt={() => setReceipt(null)}
+          checksSummary={checkSummary}
+        />
       )}
     </div>
   );

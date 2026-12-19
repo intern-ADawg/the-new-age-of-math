@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/react";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
   APPENDIX_B,
@@ -23,6 +23,10 @@ import { logEvent as writeEvent } from "../../lib/events";
 import { getProgress, markOpened, markSubmitted, updateProgress } from "../../lib/storage";
 import { syncProgress } from "../../lib/syncProgress";
 import styles from "./CaseWork.module.css";
+import { CaseSubmitPanel } from "../../components/CaseSubmitPanel";
+import { NotebookWorkflowBar } from "../../components/NotebookWorkflowBar";
+import { useNotebookDraft } from "../../hooks/useNotebookDraft";
+import { summarizeOkBadChecks } from "../../lib/notebookWorkflow";
 
 const TABS = [
   { id: "overview", label: "Story" },
@@ -81,6 +85,33 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
   const twistNote = useMemo(
     () => (twistOn ? evaluateTwist({}).twist_note : ""),
     [twistOn],
+  );
+  const notebookDraft = useMemo(
+    () => ({ d1, d2, d3, d4: { ...d4, miles }, checks: { d1: d1Fb, d2: d2Fb, d3: d3Fb, d4: d4Fb } }),
+    [d1, d2, d3, d4, miles, d1Fb, d2Fb, d3Fb, d4Fb],
+  );
+  const onHydrate = useCallback((draft: Record<string, unknown>) => {
+    if (draft.d1 && typeof draft.d1 === "object") setD1(draft.d1 as Record<number, string>);
+    if (draft.d2 && typeof draft.d2 === "object") setD2(draft.d2 as typeof d2);
+    if (draft.d3 && typeof draft.d3 === "object") setD3(draft.d3 as typeof d3);
+    if (draft.d4 && typeof draft.d4 === "object") {
+      const d = draft.d4 as { a?: string; b?: string; miles?: number };
+      setD4({ a: d.a ?? NOTEBOOK.empty, b: d.b ?? NOTEBOOK.empty });
+      if (typeof d.miles === "number") setMiles(d.miles);
+    }
+    const checks = draft.checks as Record<string, "ok" | "bad"> | undefined;
+    if (checks?.d1) setD1Fb(checks.d1);
+    if (checks?.d2) setD2Fb(checks.d2);
+    if (checks?.d3) setD3Fb(checks.d3);
+    if (checks?.d4) setD4Fb(checks.d4);
+  }, []);
+  const { saveState, savedAt } = useNotebookDraft("driving-age", notebookDraft, {
+    enabled: !review,
+    onHydrate,
+  });
+  const checkSummary = useMemo(
+    () => summarizeOkBadChecks({ d1: d1Fb, d2: d2Fb, d3: d3Fb, d4: d4Fb }),
+    [d1Fb, d2Fb, d3Fb, d4Fb],
   );
 
   if (!isLoaded) return null;
@@ -372,6 +403,13 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
 
       {tab === "notebook" && (
         <section className={styles.section}>
+          <NotebookWorkflowBar
+            caseId="driving-age"
+            saveState={saveState}
+            savedAt={savedAt}
+            checks={checkSummary}
+            pick={pick}
+          />
           <h2>
             <span className={styles.badge}>5</span> Working Notebook
           </h2>
@@ -622,68 +660,30 @@ export function DrivingAgeWork({ review = false }: { review?: boolean }) {
       )}
 
       {tab === "submit" && (
-        <section className={styles.section}>
-          <h2>
-            <span className={styles.badge}>7</span> Submit
-          </h2>
-          <div className={styles.card}>
-            <p>
-              One click sends your vote and notebook work to your guide. No PDF upload.
-            </p>
-            <ul style={{ margin: "0 0 16px", paddingLeft: 18, color: "var(--sub)" }}>
-              <li>
-                Vote:{" "}
-                <strong>
-                  {pick === "A" ? "AYE (raise to 18)" : pick === "B" ? "NAY (keep 15½)" : "not chosen"}
-                </strong>
-              </li>
-              <li>
-                Notebook checks: D1 {d1Fb || "—"} · D2 {d2Fb || "—"} · D3 {d3Fb || "—"} · D4{" "}
-                {d4Fb || "—"}
-              </li>
-              <li>Twist applied: {twistOn ? "yes" : "no"}</li>
-            </ul>
-
-            {receipt ? (
-              <>
-                <div className={styles.fbOk} style={{ display: "block", padding: 12, marginBottom: 12 }}>
-                  <strong>Submitted.</strong> Receipt: {receipt}
-                </div>
-                <div className={styles.nextBar}>
-                  <Link className={styles.btn} to="/home">
-                    Back to home
-                  </Link>
-                  <button
-                    type="button"
-                    className={styles.btnGhost}
-                    onClick={() => setReceipt(null)}
-                  >
-                    Submit a revision
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className={styles.btn}
-                  disabled={busy}
-                  onClick={submitWork}
-                >
-                  {busy ? "Submitting…" : "Submit"}
-                </button>
-                {err && (
-                  <p style={{ color: "var(--bad)", fontWeight: 700, marginTop: 12 }}>{err}</p>
-                )}
-              </>
-            )}
-          </div>
-          <div className={styles.nextBar}>
+        <>
+          <CaseSubmitPanel
+            caseId="driving-age"
+            review={review}
+            pick={pick}
+            receipt={receipt}
+            busy={busy}
+            err={err}
+            onSubmit={submitWork}
+            onClearReceipt={() => setReceipt(null)}
+            checksSummary={checkSummary}
+            readiness={
+              <p style={{ marginTop: 0 }}>
+                One click sends your vote and notebook work to your guide. No PDF upload. Twist applied:{" "}
+                {twistOn ? "yes" : "no"}.
+              </p>
+            }
+          />
+          <div className={styles.nextBar} style={{ maxWidth: "var(--case-max)", margin: "0 auto", padding: "0 20px" }}>
             <button type="button" className={styles.btnGhost} onClick={() => go("twist")}>
               ← Twist
             </button>
           </div>
-        </section>
+        </>
       )}
 
       <footer className={styles.footer}>

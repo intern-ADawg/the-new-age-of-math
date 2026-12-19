@@ -32,6 +32,7 @@ import {
   getLearnerConsent,
   saveLearnerConsent,
   loadLearnerPathwayRows,
+  getHeroCaseFeedback,
 } from "./db.js";
 import { corpusAvailable, readmodelSourceKind } from "./corpus.js";
 import { corpusMeta, suggestForUser } from "./studentSuggest.js";
@@ -405,6 +406,24 @@ app.get("/api/student/pathway", requireAuth, async (req, res) => {
     res.json(shapeLearnerPathway({ ...rows, audience: "hero" }));
   } catch (e) {
     res.status(500).json({ error: e instanceof Error ? e.message : "pathway failed" });
+  }
+});
+
+app.get("/api/student/case/:caseId/feedback", requireAuth, async (req, res) => {
+  try {
+    const caseId = String(req.params.caseId || "").trim();
+    if (!caseId) {
+      res.status(400).json({ error: "caseId required" });
+      return;
+    }
+    const row = await getHeroCaseFeedback(req.userId, caseId);
+    if (!row) {
+      res.status(404).json({ error: "No assignment for this case" });
+      return;
+    }
+    res.json(row);
+  } catch (e) {
+    res.status(500).json({ error: e instanceof Error ? e.message : "feedback failed" });
   }
 });
 
